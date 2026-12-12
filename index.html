@@ -3,111 +3,180 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>atholhu. Forecasts and maps for the Maldives</title>
+<title>atholhu. Your atoll, in forecasts and maps</title>
 <meta name="description" content="Free wave, weather, sea temperature and satellite tools for the Maldives.">
-<meta property="og:title" content="atholhu. Forecasts and maps for the Maldives">
-<meta property="og:description" content="Daily wave, rain, wind, haze and coral heat-stress forecasts for the Maldives. Free, from The Maldives National University.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23071733'/%3E%3Ccircle cx='12' cy='9' r='1.6' fill='%23cfe1ff'/%3E%3Ccircle cx='17' cy='12' r='1.3' fill='%23cfe1ff'/%3E%3Ccircle cx='14' cy='16' r='1.8' fill='%23cfe1ff'/%3E%3Ccircle cx='19' cy='20' r='1.3' fill='%23cfe1ff'/%3E%3Ccircle cx='16' cy='25' r='1.6' fill='%23cfe1ff'/%3E%3C/svg%3E">
+<meta property="og:title" content="atholhu. Your atoll, in forecasts and maps">
+<meta property="og:description" content="Waves, rain, coral heat stress, shorelines and the seabed in 3D for every Maldivian atoll. Free.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23061638'/%3E%3Cellipse cx='16' cy='16' rx='10' ry='8' fill='%2319c3c9'/%3E%3Cellipse cx='16' cy='16' rx='6' ry='4.5' fill='%23b8fff2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 <style>
 :root{
- --paper:#f3f6fa;--panel:#fff;--ink:#0d1f3c;--ink2:#47597a;--ink3:#7a8aa5;
- --line:#d8e0ec;--link:#1a5fc4;--tint:#eaf0f8;--dot:#2f8ff0;
+ --abyss:#061638;--deep:#0a2a63;--reef:#1479d4;--lagoon:#19c3c9;--shallow:#b8fff2;--sand:#f6e7c1;
+ --paper:#f2f7fc;--panel:#fff;--ink:#0b1c3a;--ink2:#46597b;--ink3:#7b8ba6;--line:#dbe4f0;--link:#1565d8;
+ --c-wave:#1e7bff;--c-storm:#7b4dff;--c-rain:#00a9cc;--c-heat:#ff3d6e;--c-shore:#f2a20c;--c-depth:#10b99a;--c-sea:#3f51e8;--c-green:#3fae49;--c-sun:#f5c400;
  --font:'DM Sans',system-ui,-apple-system,"Segoe UI",sans-serif;
  --headfont:'Manrope','DM Sans',system-ui,sans-serif;
- color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root{
- --paper:#07111f;--panel:#0b192d;--ink:#e9f0fa;--ink2:#a6b6cf;--ink3:#7d8eaa;
- --line:#1c2f4b;--link:#7cbcff;--tint:#10233d;--dot:#5aaeff;color-scheme:dark}}
 *{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
 body{background:var(--paper);color:var(--ink);font:400 15.5px/1.55 var(--font);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 a{color:var(--link);text-underline-offset:2px}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid var(--lagoon);outline-offset:2px}
 
-/* masthead */
-.bar{background:#071733;color:#dfe9f8;border-bottom:1px solid #15294a}
-.bar .wrap{display:flex;align-items:center;gap:20px;min-height:64px;flex-wrap:wrap}
-.brand{color:#fff;text-decoration:none;font:800 24px/1 var(--headfont);letter-spacing:-.07em}
-.brand i{font-style:normal;color:var(--dot)}
+/* bar */
+.bar{position:absolute;top:0;left:0;right:0;z-index:20;color:#e6f0ff}
+.bar .wrap{display:flex;align-items:center;gap:20px;min-height:66px;flex-wrap:wrap}
+.brand{color:#fff;text-decoration:none;font:800 25px/1 var(--headfont);letter-spacing:-.07em}
+.brand i{font-style:normal;color:var(--lagoon)}
 .bar nav{margin-left:auto;display:flex;gap:22px;font-size:14px}
-.bar nav a{color:#b9c9e2;text-decoration:none}
+.bar nav a{color:#c7d8f2;text-decoration:none}
 .bar nav a:hover{color:#fff;text-decoration:underline}
 
-/* hero */
-.hero{background:#071733;color:#dfe9f8;padding:40px 0 48px}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:start}
-.org{font-size:13px;color:#8fa6c8;margin-bottom:14px}
-.hero h1{font:700 clamp(28px,3.4vw,40px)/1.15 var(--headfont);letter-spacing:-.03em;color:#fff;max-width:20ch;margin-bottom:16px}
-.hero p{color:#b9c9e2;max-width:58ch;margin-bottom:12px}
-.hero p a{color:#9fd0ff}
-.status{margin:26px 0 8px;border-top:1px solid #1f3760;max-width:620px}
-.status div{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:11px 0;border-bottom:1px solid #1f3760;font-size:14.5px}
-.status dt{color:#8fa6c8}
-.status dd{margin:0;color:#e6eefb}
-.status dd a{color:#9fd0ff;white-space:nowrap}
-.lvl{display:inline-block;padding:0 6px;border-radius:2px;font-size:12.5px;font-weight:600;margin-right:4px}
-.jump{font-size:14px;color:#8fa6c8;margin-top:18px}
-.jump a{color:#cfe1ff;margin-right:16px}
+/* hero with live 3D atoll */
+.hero{position:relative;min-height:min(820px,100vh);background:radial-gradient(90% 80% at 72% 45%,#0e3f8a 0%,#08245a 45%,#041030 100%);color:#e6f0ff;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+#scene:active{cursor:grabbing}
+.hero-in{position:relative;z-index:2;pointer-events:none;padding-top:120px;padding-bottom:40px;min-height:min(820px,100vh);display:flex;flex-direction:column}
+.hero-in > *{pointer-events:auto}
+.hero-copy{max-width:540px}
+.hero h1{font:800 clamp(34px,4.6vw,58px)/1.02 var(--headfont);letter-spacing:-.045em;color:#fff;margin-bottom:16px;text-shadow:0 2px 24px rgba(4,16,48,.6)}
+.hero h1 span{background:linear-gradient(90deg,#b8fff2,#19c3c9 50%,#5aa8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lede{font-size:17px;color:#c7d8f2;max-width:46ch;margin-bottom:22px;text-shadow:0 1px 12px rgba(4,16,48,.7)}
 
-.key{margin-top:34px;font-size:12.5px;color:#8fa6c8;max-width:520px}
-.key p{margin-bottom:8px;color:#8fa6c8}
-.key span{display:inline-flex;align-items:center;gap:6px;margin:0 14px 6px 0;color:#c9d7ec}
+.search{position:relative;max-width:520px}
+.search label{display:block;font-size:13px;font-weight:600;color:#9fd8ff;margin-bottom:7px;letter-spacing:.01em}
+.search input{width:100%;height:56px;border-radius:14px;border:2px solid rgba(184,255,242,.35);background:rgba(4,16,48,.72);backdrop-filter:blur(6px);color:#fff;padding:0 18px 0 50px;font-size:17px}
+.search input::placeholder{color:#8fa6c8}
+.search input:focus{outline:none;border-color:var(--lagoon);background:rgba(4,16,48,.88)}
+.search svg{position:absolute;left:17px;top:44px;width:20px;height:20px;fill:none;stroke:#b8fff2;stroke-width:2.2;stroke-linecap:round}
+.sugg{position:absolute;left:0;right:0;top:calc(100% + 6px);background:#fff;color:var(--ink);border-radius:12px;box-shadow:0 18px 40px rgba(4,16,48,.35);overflow:hidden;z-index:30;max-height:320px;overflow-y:auto}
+.sugg button{display:flex;width:100%;justify-content:space-between;gap:12px;border:0;background:none;padding:11px 16px;text-align:left;font-size:15px}
+.sugg button small{color:var(--ink3)}
+.sugg button[aria-selected="true"],.sugg button:hover{background:#e8f6fb}
+.tries{margin-top:10px;font-size:13.5px;color:#9fb3d3}
+.tries button{border:0;background:none;color:#d6f6ff;text-decoration:underline;text-underline-offset:2px;padding:0 3px}
+
+.hero-foot{margin-top:auto;padding-top:34px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px}
+.fly{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;color:#9fb3d3}
+.fly button{border:1px solid rgba(184,255,242,.3);background:rgba(4,16,48,.6);color:#e6f0ff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600}
+.fly button[aria-pressed="true"]{background:var(--lagoon);border-color:var(--lagoon);color:#03263a}
+.fly select{border:1px solid rgba(184,255,242,.3);background:rgba(4,16,48,.6);color:#e6f0ff;border-radius:999px;padding:6px 10px;font-size:13px}
+.scene-cap{font-size:12.5px;color:#b9c9e2;text-align:right;max-width:380px;background:rgba(4,16,48,.72);backdrop-filter:blur(6px);padding:10px 14px;border-radius:12px}
+.scene-cap b{color:#fff}
+.scene-cap a{color:#b8fff2}
+.ramp{display:flex;height:8px;border-radius:4px;overflow:hidden;margin:7px 0 3px;width:220px;margin-left:auto}
+.ramp i{flex:1}
+.ramp-l{display:flex;justify-content:space-between;width:220px;margin-left:auto;font-size:11px}
+#loading{position:absolute;right:24px;top:84px;z-index:3;font-size:12.5px;color:#b8fff2;background:rgba(4,16,48,.6);padding:5px 10px;border-radius:999px}
+
+/* island result */
+#island{display:none;background:linear-gradient(180deg,#041030,#08245a);color:#e6f0ff;padding:34px 0 40px}
+#island.on{display:block}
+.is-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;margin-bottom:18px}
+.is-head h2{font:800 32px/1.1 var(--headfont);letter-spacing:-.035em;color:#fff}
+.is-head span{color:#9fb3d3}
+.is-head button{margin-left:auto;border:1px solid rgba(184,255,242,.35);background:none;color:#d6f6ff;border-radius:999px;padding:6px 14px;font-size:13px}
+.is-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.is-card{display:block;text-decoration:none;color:#e6f0ff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-left:5px solid var(--c);border-radius:12px;padding:15px 16px}
+a.is-card:hover,button.is-card:hover{background:rgba(255,255,255,.11)}
+button.is-card{width:100%;text-align:left;font:inherit;cursor:pointer}
+.is-card small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c);filter:brightness(1.35);margin-bottom:4px}
+.is-card b{display:block;font:700 17px/1.25 var(--headfont);color:#fff;margin-bottom:4px}
+.is-card p{font-size:14px;color:#b9c9e2}
+.is-card .go{display:inline-block;margin-top:8px;font-weight:700;font-size:13.5px;color:#fff}
+.is-card.soon{opacity:.7;border-left-style:dashed}
+.lvl{display:inline-block;padding:0 6px;border-radius:3px;font-size:12.5px;font-weight:700}
+
+/* questions */
+section{padding:64px 0 10px}
+.eyeq{font:800 clamp(28px,3.4vw,42px)/1.08 var(--headfont);letter-spacing:-.04em;margin-bottom:10px}
+.sub{color:var(--ink2);max-width:62ch;margin-bottom:22px;font-size:16px}
+.who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:24px}
+.who > span{font-weight:600;margin-right:4px}
+.who button{border:2px solid var(--line);background:var(--panel);border-radius:999px;padding:8px 15px;font-weight:600;font-size:14px;color:var(--ink2)}
+.who button[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:#fff}
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.q{position:relative;display:flex;flex-direction:column;min-height:210px;text-decoration:none;color:#fff;border-radius:18px;padding:20px 20px 18px;background:var(--c);overflow:hidden;transition:opacity .25s,transform .25s}
+.q:after{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 100% 0%,rgba(255,255,255,.28),transparent 55%);pointer-events:none}
+.q .art{position:absolute;right:-10px;bottom:-12px;width:150px;height:110px;opacity:.28}
+.q .art *{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.q small{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
+.q b{display:block;font:800 22px/1.15 var(--headfont);letter-spacing:-.025em;margin:8px 0 8px;max-width:15ch}
+.q p{font-size:14px;opacity:.92;max-width:28ch}
+.q .go{margin-top:auto;padding-top:14px;font-weight:700;font-size:14px;position:relative;z-index:1}
+.q.soon{background:var(--panel);color:var(--ink);border:2px dashed var(--c)}
+.q.soon:after{display:none}
+.q.soon small{color:var(--c);opacity:1}
+.q.soon .art *{stroke:var(--c)}
+.q.soon .go{color:var(--ink3)}
+.q.dim{opacity:.32}
+a.q:hover{transform:translateY(-3px)}
+.q.dark-ink{color:#1d1600}
+.q.dark-ink .art *{stroke:#1d1600}
+
+/* live */
+.live{background:var(--abyss);color:#e6f0ff;margin-top:70px;padding:60px 0}
+.live .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:start}
+.live .eyeq{color:#fff}
+.live .sub{color:#b9c9e2}
+.tiles3{display:grid;grid-template-columns:1fr;gap:10px;max-width:620px}
+.lt{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;padding:14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);text-decoration:none;color:inherit}
+.lt:hover{background:rgba(255,255,255,.09)}
+.lt i{width:52px;height:52px;border-radius:12px;background:var(--c);display:grid;place-items:center;font:800 13px var(--headfont);color:#fff;letter-spacing:-.03em}
+.lt b{display:block;color:#fff;font-weight:700}
+.lt span{font-size:14px;color:#b9c9e2}
+.key{margin-top:22px;font-size:12.5px;color:#9fb3d3}
+.key span{display:inline-flex;align-items:center;gap:6px;margin:0 12px 6px 0;color:#c9d7ec}
 .key i{display:inline-block;width:10px;height:10px}
-.key i.wmk{width:14px;height:10px;border:1.4px solid #5fd4c8;border-radius:2px;vertical-align:-1px;margin-right:6px}
-/* map */
 figure.map{margin:0}
 .map svg{display:block;width:100%;height:auto;max-height:800px}
 .map .isl{fill:none;stroke:#d8e6ff;stroke-linecap:round}
-.map .ab{fill:transparent;stroke:transparent;stroke-width:1;cursor:pointer}
-.map .ab.on{fill:rgba(159,208,255,.08);stroke:#9fd0ff;stroke-dasharray:3 2}
-.map .lead{stroke:#2a4572;stroke-width:.8}
+.map .ab{fill:transparent;stroke:transparent;cursor:pointer}
+.map .ab.on{fill:rgba(25,195,201,.1);stroke:#19c3c9;stroke-dasharray:3 2}
+.map .lead{stroke:#24406e;stroke-width:.8}
 .map .lab{font:500 12px var(--font);fill:#b9c9e2;cursor:pointer}
 .map .lab.on{fill:#fff;font-weight:700}
-.map .sq{stroke:#071733;stroke-width:.6}
-.map .wm{fill:none;stroke:#5fd4c8;stroke-width:1.2}
-.map figcaption{font-size:12.5px;color:#8fa6c8;margin-top:10px;line-height:1.45;min-height:3em}
-.map figcaption b{color:#fff;font-weight:600}
+.map .sq{stroke:#061638;stroke-width:.6}
+.map .wm{fill:none;stroke:#19c3c9;stroke-width:1.4}
+.map .pin{fill:#ff3d6e;stroke:#fff;stroke-width:1.5}
+.map figcaption{font-size:12.5px;color:#9fb3d3;margin-top:10px;min-height:3em}
+.map figcaption b{color:#fff}
 
-/* sections */
-main section{padding:44px 0 4px}
-h2{font:700 22px/1.2 var(--headfont);letter-spacing:-.02em;margin-bottom:6px}
-.sub{color:var(--ink2);max-width:64ch;margin-bottom:18px}
-h3{font-size:12.5px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.07em;margin:26px 0 0;padding-bottom:8px;border-bottom:1px solid var(--line)}
+/* researchers */
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.rbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px;border-top:5px solid var(--c)}
+.rbox h3{font:700 18px/1.25 var(--headfont);margin-bottom:10px}
+.rbox p,.rbox li{font-size:14.5px;color:var(--ink2)}
+.rbox ul{padding-left:18px}
+.rbox li+li{margin-top:5px}
+table.ds{width:100%;border-collapse:collapse;font-size:13.5px}
+table.ds td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink2)}
+table.ds td:first-child{font-weight:600;color:var(--ink);width:38%;padding-right:10px}
+.ref{font-size:14px;color:var(--ink2);margin-bottom:12px}
+.copy{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:4px 10px;font-size:12.5px;font-weight:600;color:var(--ink2);margin-top:6px}
+.copy.ok{background:#dff7ee;border-color:#9fe0c4;color:#11603f}
 
-.dir a,.dir div.row{display:grid;grid-template-columns:170px minmax(0,1fr) 230px;gap:20px;padding:14px 10px;border-bottom:1px solid var(--line);color:inherit;text-decoration:none}
-.dir a:hover{background:var(--tint)}
-.dir .n{font:800 20px/1.1 var(--headfont);letter-spacing:-.06em;color:var(--ink)}
-.dir .n i{font-style:normal;color:var(--dot)}
-.dir .n small{display:block;font:500 12px var(--font);letter-spacing:0;color:var(--ink3);margin-top:3px}
-.dir .d{font-size:14.5px;color:var(--ink2)}
-.dir .d b{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
-.dir .m{font-size:13px;color:var(--ink3)}
-.dir .m em{font-style:normal;color:var(--ink2);font-weight:600}
-.dir a:hover .d b{color:var(--link);text-decoration:underline}
-.dir .dev .n,.dir .dev .d b{color:var(--ink2)}
-
-ul.log{list-style:none;padding:0;max-width:760px}
-ul.log li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
-ul.log time{color:var(--ink3);font-size:13.5px}
-ol.refs{padding-left:20px;max-width:80ch;font-size:14.5px}
-ol.refs li{margin-bottom:10px}
-.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px 40px;max-width:900px}
-.cols h4{font-size:14px;font-weight:600;margin:6px 0}
-.cols ul{padding-left:18px;font-size:14.5px;color:var(--ink2)}
-.cols li{margin-bottom:4px}
-.note{font-size:13px;color:var(--ink3);max-width:80ch}
+/* updates */
+ul.log{list-style:none;padding:0;max-width:780px}
+ul.log li{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
+ul.log time{color:var(--ink3);font-size:14px}
+ul.log b{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--c);border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
 
 /* footer, logos as on raalhu storm */
-footer{margin-top:56px;background:#071733;color:#a6b6cf;font-size:13.5px;padding:28px 0 36px}
-footer a{color:#9fd0ff}
+footer{margin-top:70px;background:var(--abyss);color:#a6b6cf;font-size:13.5px;padding:30px 0 38px}
+footer a{color:#9fd8ff}
 footer b{color:#fff}
 .foot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 30px;align-items:center}
 .foot p+p{margin-top:8px;color:#8296b6}
 .institution-logos{display:flex;align-items:center;gap:10px}
-.institution-logo{display:flex;align-items:center;justify-content:center;flex:none;width:64px;height:54px;padding:4px 6px;background:#fff;border:1px solid rgba(122,145,170,.25);border-radius:5px;overflow:hidden;color:#0b1d38;text-decoration:none;font-size:9px;line-height:1.15;text-align:center;font-weight:600}
+.institution-logo{display:flex;align-items:center;justify-content:center;flex:none;width:64px;height:54px;padding:4px 6px;background:#fff;border-radius:5px;overflow:hidden;color:#0b1d38;text-decoration:none;font-size:9px;line-height:1.15;text-align:center;font-weight:600}
 .institution-logo--imperial{width:134px}
 .institution-logo img{display:block;width:100%;height:100%;object-fit:contain}
 .institution-logo img[hidden]{display:none}
@@ -115,17 +184,21 @@ footer b{color:#fff}
 .institution-logo img[hidden]+.institution-fallback{display:block}
 
 @media (max-width:900px){
- .hero .wrap{grid-template-columns:1fr;gap:30px}
+ .live .wrap{grid-template-columns:1fr}
  figure.map{max-width:400px}
- .dir a,.dir div.row{grid-template-columns:1fr;gap:4px}
  .foot{grid-template-columns:1fr}
+ .hero-in{padding-top:96px}
+ .hero-copy{background:linear-gradient(180deg,rgba(4,16,48,.82),rgba(4,16,48,.6));border-radius:16px;padding:16px;margin:0 -12px}
+ .scene-cap,.ramp,.ramp-l{text-align:left;margin-left:0}
 }
-@media (max-width:560px){
- .bar nav{margin-left:0;width:100%;padding-bottom:12px;gap:16px}
- .status div{grid-template-columns:1fr;gap:2px}
+@media (max-width:600px){
+ .bar nav{display:none}
+ .hero{min-height:760px}
+ .hero h1{font-size:36px}
  ul.log li{grid-template-columns:1fr;gap:0}
  .institution-logo{width:58px;height:49px}.institution-logo--imperial{width:120px}
 }
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.q{transition:none}}
 </style>
 </head>
 <body>
@@ -134,106 +207,156 @@ footer b{color:#fff}
  <div class="wrap">
   <a class="brand" href="./">atholhu<i>.</i></a>
   <nav>
-   <a href="#tools">Tools</a>
+   <a href="#ask">What can I do?</a>
+   <a href="#live">Right now</a>
+   <a href="#research">For researchers</a>
    <a href="#updates">Updates</a>
-   <a href="#papers">Papers</a>
-   <a href="#data">Data and code</a>
   </nav>
  </div>
 </header>
 
-<div class="hero">
- <div class="wrap">
-  <div>
-   <p class="org">Research Development Office, The Maldives National University</p>
-   <h1>Forecasts and maps for the Maldives, free to use</h1>
-   <p>We run a daily wave model for Laamu Atoll, a rain, wind and haze forecast for the whole country, a coral heat-stress monitor for all twenty atolls, and a shoreline change explorer for any island. Satellite tools for vegetation and hazards are on the way.</p>
-   <p>There is no sign-in and no charge, and the code is on <a href="https://github.com/zubba02">GitHub</a>. These are research products, so for official warnings follow the <a href="https://www.meteorology.gov.mv/">Maldives Meteorological Service</a>.</p>
-
-   <dl class="status" aria-live="polite">
-    <div><dt>Waves</dt><dd id="tWaves">Laamu Atoll, updated daily. <a href="https://zubba02.github.io/raalhu-web/">Open raalhu.</a></dd></div>
-    <div><dt>Sea heat</dt><dd id="tSst">Coral heat stress for each atoll. <a href="https://zubba02.github.io/hoonu-web/">Open hoonu.</a></dd></div>
-    <div><dt>Rain and wind</dt><dd>ECMWF 48-hour forecast with haze, refreshed twice a day. <a href="https://zubba02.github.io/vai-web/">Open vai.</a></dd></div>
-   </dl>
-   <p class="jump"><a href="#tools">All tools</a><a href="#updates">What's new</a><a href="#papers">Papers</a></p>
-   <div class="key"><p>Map key, coral heat stress (NOAA Coral Reef Watch levels)</p>
-    <span><i style="background:#d6eedf"></i>No stress</span><span><i style="background:#fff0a6"></i>Watch</span><span><i style="background:#ffc56b"></i>Warning</span><span><i style="background:#ef7440"></i>Alert 1</span><span><i style="background:#c4231b"></i>Alert 2</span>
-    <p style="margin-top:10px"><i class="wmk"></i>Area covered by the daily wave model</p></div>
+<div class="hero" id="top">
+ <canvas id="scene" aria-label="3D model of the seabed around a Maldivian atoll. Drag to turn it, scroll to zoom."></canvas>
+ <div id="loading" hidden>Loading seabed…</div>
+ <div class="wrap hero-in">
+  <div class="hero-copy">
+   <h1>Your atoll, <span>above and below the water</span></h1>
+   <p class="lede">Waves, rain, coral heat, shorelines and the seabed for every island in the Maldives. Free to use.</p>
+   <div class="search">
+    <label for="isl">Start with your island</label>
+    <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
+    <input id="isl" type="text" autocomplete="off" placeholder="Type an island, e.g. Fonadhoo" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+    <div class="sugg" id="sugg" role="listbox" hidden></div>
+   </div>
+   <p class="tries">Try <button data-try="Malé">Malé</button>, <button data-try="Fonadhoo">Fonadhoo</button>, <button data-try="Fuvahmulah">Fuvahmulah</button> or <button data-try="Hithadhoo|S">Hithadhoo</button></p>
   </div>
 
+  <div class="hero-foot">
+   <div class="fly" role="group" aria-label="Show an atoll in 3D">
+    <span>Fly to</span>
+    <button data-atoll="L" aria-pressed="true">Laamu</button>
+    <button data-atoll="K">Malé Atoll</button>
+    <button data-atoll="B">Baa</button>
+    <button data-atoll="S">Addu</button>
+    <button data-atoll="Gn">Fuvahmulah</button>
+    <label class="vh" for="anyAtoll">Any atoll</label>
+    <select id="anyAtoll"><option value="">Any atoll…</option></select>
+   </div>
+   <div class="scene-cap">
+    <b id="capName">Laamu Atoll</b> in 3D from 10 m satellite-derived bathymetry, depths exaggerated. Drag to turn, scroll to zoom. <a href="https://zubba02.github.io/funmin-web/">Explore it properly in funmin.</a>
+    <div class="ramp" aria-hidden="true"><i style="background:#f6e7c1"></i><i style="background:#b8fff2"></i><i style="background:#4fe0d4"></i><i style="background:#19b2c8"></i><i style="background:#1479d4"></i><i style="background:#0d4ea0"></i><i style="background:#0a2f6e"></i><i style="background:#061a40"></i></div>
+    <div class="ramp-l"><span>reef top</span><span>lagoon</span><span>2,000 m+</span></div>
+   </div>
+  </div>
+ </div>
+</div>
+
+<section id="island" aria-live="polite">
+ <div class="wrap">
+  <div class="is-head"><h2 id="isName"></h2><span id="isWhere"></span><button id="isClose">Clear</button></div>
+  <div class="is-grid" id="isGrid"></div>
+ </div>
+</section>
+
+<section id="ask">
+ <div class="wrap">
+  <h2 class="eyeq">What do you want to find out?</h2>
+  <p class="sub">Pick a question and we'll take you to the right tool. Tell us who you are and the most useful ones come first.</p>
+  <div class="who" role="group" aria-label="Who are you?">
+   <span>I'm…</span>
+   <button data-who="all" aria-pressed="true">just curious</button>
+   <button data-who="sea">a fisher or boat crew</button>
+   <button data-who="reef">a diver or at a resort</button>
+   <button data-who="council">on an island council</button>
+   <button data-who="research">a student or researcher</button>
+  </div>
+  <div class="qs" id="qs"></div>
+ </div>
+</section>
+
+<div class="live" id="live">
+ <div class="wrap">
+  <div>
+   <h2 class="eyeq">Right now across the Maldives</h2>
+   <p class="sub">Read live from each tool when you open this page.</p>
+   <div class="tiles3">
+    <a class="lt" href="https://zubba02.github.io/raalhu-web/" style="--c:var(--c-wave)"><i>raalhu</i><span><b>Waves</b><span id="tWaves">Daily SWAN forecast for Laamu Atoll.</span></span></a>
+    <a class="lt" href="https://zubba02.github.io/hoonu-web/" style="--c:var(--c-heat)"><i>hoonu</i><span><b>Coral heat stress</b><span id="tSst">Bleaching alert level for every atoll.</span></span></a>
+    <a class="lt" href="https://zubba02.github.io/vai-web/" style="--c:var(--c-rain)"><i>vai</i><span><b>Rain, wind and haze</b><span>ECMWF 48-hour forecast, refreshed twice a day.</span></span></a>
+   </div>
+   <div class="key">Map colours, coral heat stress (NOAA Coral Reef Watch):<br>
+    <span><i style="background:#d6eedf"></i>No stress</span><span><i style="background:#fff0a6"></i>Watch</span><span><i style="background:#ffc56b"></i>Warning</span><span><i style="background:#ef7440"></i>Alert 1</span><span><i style="background:#c4231b"></i>Alert 2</span><span><i style="width:14px;border:1.5px solid #19c3c9;background:none"></i>Daily wave model</span>
+   </div>
+  </div>
   <figure class="map">
-   <svg id="map" viewBox="0 0 330 860" role="img" aria-label="Map of the Maldives showing every island and each atoll's coral heat-stress level"></svg>
-   <figcaption id="cap">Each dot is an island (OpenStreetMap). The square by each atoll shows today's coral heat-stress level from hoonu. Point at an atoll for details.</figcaption>
+   <svg id="map" viewBox="0 0 330 860" role="img" aria-label="Map of the Maldives with each atoll's coral heat-stress level"></svg>
+   <figcaption id="cap">Every dot is an island. Point at an atoll for its heat stress; click to see it in 3D.</figcaption>
   </figure>
  </div>
 </div>
 
-<main class="wrap">
-
- <section id="tools">
-  <h2>Tools</h2>
-  <p class="sub">Each tool has a Dhivehi name for what it shows. Click a row to open it.</p>
-  <h3>Running now</h3>
-  <div class="dir" id="dirLive"></div>
-  <h3>In development</h3>
-  <div class="dir" id="dirDev"></div>
- </section>
-
- <section id="updates">
-  <h2>Updates</h2>
-  <ul class="log">
-   <li><time datetime="2026-12-12">12 Dec 2026</time><span>vodun. shoreline change explorer made public.</span></li>
-   <li><time datetime="2026-12-11">11 Dec 2026</time><span>Final Kaani storm run with the observed track (IMD Advisory 20).</span></li>
-   <li><time datetime="2026-12-10">10 Dec 2026</time><span>Kaani storm runs repeated as IMD bulletins 17, 20 and 22 changed the forecast track.</span></li>
-   <li><time datetime="2026-12-09">9 Dec 2026</time><span>Storm page opened for Cyclonic Storm Kaani.</span></li>
-   <li><time datetime="2026-11-26">26 Nov 2026</time><span>hoonu. sea temperature site first published.</span></li>
-   <li><time datetime="2026-11-19">19 Nov 2026</time><span>vai. rain and wind forecast first published.</span></li>
-   <li><time datetime="2026-10-13">13 Oct 2026</time><span>First daily raalhu. wave forecast for Laamu Atoll.</span></li>
-  </ul>
- </section>
-
- <section id="papers">
-  <h2>Papers</h2>
-  <ol class="refs">
-   <li>Rasheed, S., Warder, S. C., Plancherel, Y. and Piggott, M. D. (2021). An improved gridded bathymetric data set and tidal model for the Maldives archipelago. <i>Earth and Space Science</i>, 8(5). <a href="https://doi.org/10.1029/2020EA001207">doi:10.1029/2020EA001207</a></li>
-   <li>Tsunami scenarios for the Maldives using high-resolution bathymetry. <i>Natural Hazards and Earth System Sciences</i>, 24, 737 (2024). <a href="https://doi.org/10.5194/nhess-24-737-2024">doi:10.5194/nhess-24-737-2024</a></li>
-  </ol>
-  <p class="note">The wave forecast was funded by MNU University Research Grant URG-2025-C2-L-13, with support from NDMA and Imperial College London.</p>
- </section>
-
- <section id="data">
-  <h2>Data and code</h2>
-  <p class="sub">You can use any of the outputs. Please credit the Research Development Office, The Maldives National University, and the data providers.</p>
-  <div class="cols">
-   <div><h4>Feeds</h4><ul>
-    <li><a href="https://zubba02.github.io/hoonu-web/warnings.json">Heat-stress levels by atoll</a> (JSON)</li>
-    <li><a href="https://zubba02.github.io/vai-web/forecast_point.csv">Rain and wind point forecast</a> (CSV)</li>
-    <li><a href="https://github.com/zubba02/raalhu-web/tree/main/data">Daily wave forecast archive</a></li>
-   </ul></div>
-   <div><h4>Source code</h4><ul>
-    <li><a href="https://github.com/zubba02/raalhu-web">raalhu-web</a></li>
-    <li><a href="https://github.com/zubba02/vai-web">vai-web</a></li>
-    <li><a href="https://github.com/zubba02/hoonu-web">hoonu-web</a></li>
-    <li><a href="https://github.com/zubba02/vodun-web">vodun-web</a></li>
-   </ul></div>
-   <div><h4>Built on</h4><ul>
-    <li>NOAA GFS and GFS-Wave; NOAA Coral Reef Watch</li>
-    <li>ECMWF open data (CC-BY-4.0); Copernicus CAMS and Marine</li>
-    <li>Sentinel-2, Landsat; OpenStreetMap contributors</li>
-   </ul></div>
+<section id="research">
+ <div class="wrap">
+  <h2 class="eyeq">For researchers and students</h2>
+  <p class="sub">The data behind the tools, how it was made, and how to cite it. Everything is open; if you use it in a paper, thesis or class, we'd like to hear about it.</p>
+  <div class="res">
+   <div class="rbox" style="--c:var(--c-depth)">
+    <h3>Datasets</h3>
+    <table class="ds">
+     <tr><td>Bathymetry</td><td>Satellite-derived, ~10.8 m, MSL, EPSG:4326, whole Maldives</td></tr>
+     <tr><td>Waves</td><td>SWAN, unstructured reef mesh, GFS-Wave boundaries; daily archive since Oct 2026</td></tr>
+     <tr><td>Sea temperature</td><td>NOAA CoralTemp 5 km, 1985 to now; DHW and alert levels</td></tr>
+     <tr><td>Rain, wind, haze</td><td>ECMWF IFS 9 km, 48 h; CAMS particulates</td></tr>
+     <tr><td>Shorelines</td><td>Sentinel-2 10 m since 2017, Landsat 30 m since 1990</td></tr>
+    </table>
+   </div>
+   <div class="rbox" style="--c:var(--c-sea)">
+    <h3>Papers</h3>
+    <p class="ref">Rasheed, S., Warder, S. C., Plancherel, Y. and Piggott, M. D. (2021). An improved gridded bathymetric data set and tidal model for the Maldives archipelago. <i>Earth and Space Science</i>, 8(5). <a href="https://doi.org/10.1029/2020EA001207">doi:10.1029/2020EA001207</a><br><button class="copy" data-bib="rasheed2021">Copy BibTeX</button></p>
+    <p class="ref">Tsunami scenarios for the Maldives on high-resolution bathymetry. <i>Natural Hazards and Earth System Sciences</i>, 24, 737 (2024). <a href="https://doi.org/10.5194/nhess-24-737-2024">doi:10.5194/nhess-24-737-2024</a></p>
+    <p class="ref" style="font-size:13px">Wave forecast supported by NDMA and Imperial College London.</p>
+   </div>
+   <div class="rbox" style="--c:var(--c-wave)">
+    <h3>Data feeds and code</h3>
+    <ul>
+     <li><a href="https://zubba02.github.io/hoonu-web/warnings.json">Heat-stress levels by atoll</a> (JSON, daily)</li>
+     <li><a href="https://zubba02.github.io/vai-web/forecast_point.csv">Rain and wind point forecast</a> (CSV)</li>
+     <li><a href="https://github.com/zubba02/raalhu-web/tree/main/data">Wave forecast archive</a></li>
+     <li>Code: <a href="https://github.com/zubba02/raalhu-web">raalhu</a>, <a href="https://github.com/zubba02/vai-web">vai</a>, <a href="https://github.com/zubba02/hoonu-web">hoonu</a>, <a href="https://github.com/zubba02/vodun-web">vodun</a>, <a href="https://github.com/zubba02/funmin-web">funmin</a></li>
+    </ul>
+   </div>
+   <div class="rbox" style="--c:var(--c-shore)">
+    <h3>Help us check the models</h3>
+    <p>Do you have wave or tide records, beach profiles, drone surveys, or photos from a storm? We validate the forecasts against real observations, and every dataset helps. Students looking for a project are welcome too.</p>
+    <p style="margin-top:10px"><a href="mailto:shuaib.rasheed@mnu.edu.mv?subject=atholhu%20observations">Get in touch</a></p>
+   </div>
   </div>
- </section>
+ </div>
+</section>
 
-</main>
+<section id="updates">
+ <div class="wrap">
+  <h2 class="eyeq">Updates</h2>
+  <ul class="log">
+   <li style="--c:var(--c-depth)"><time datetime="2026-12-12">12 Dec 2026</time><span><b style="background:var(--c-depth)">funmin</b>Bathymetry explorer made public.</span></li>
+   <li><time datetime="2026-12-12">12 Dec 2026</time><span><b style="background:var(--c-shore)">vodun</b>Shoreline change explorer made public.</span></li>
+   <li><time datetime="2026-12-11">11 Dec 2026</time><span><b style="background:var(--c-storm)">storm</b>Final Kaani run with the observed track (IMD Advisory 20).</span></li>
+   <li><time datetime="2026-12-10">10 Dec 2026</time><span><b style="background:var(--c-storm)">storm</b>Kaani reruns as IMD bulletins 17, 20 and 22 moved the track.</span></li>
+   <li><time datetime="2026-12-09">9 Dec 2026</time><span><b style="background:var(--c-storm)">storm</b>Storm page opened for Cyclonic Storm Kaani.</span></li>
+   <li><time datetime="2026-11-26">26 Nov 2026</time><span><b style="background:var(--c-heat)">hoonu</b>Sea temperature site first published.</span></li>
+   <li><time datetime="2026-11-19">19 Nov 2026</time><span><b style="background:var(--c-rain)">vai</b>Rain and wind forecast first published.</span></li>
+   <li><time datetime="2026-10-13">13 Oct 2026</time><span><b style="background:var(--c-wave)">raalhu</b>First daily wave forecast for Laamu Atoll.</span></li>
+  </ul>
+ </div>
+</section>
 
 <footer>
  <div class="wrap foot">
   <div>
-   <p><b>atholhu.</b>Contact <a href="mailto:shuaib.rasheed@mnu.edu.mv">shuaib.rasheed@mnu.edu.mv</a></p>
-   <p>Research products for guidance only. Not for navigation or any safety-critical use.</p>
+   <p><b>atholhu.</b> Contact <a href="mailto:shuaib.rasheed@mnu.edu.mv">shuaib.rasheed@mnu.edu.mv</a></p>
+   <p>Research products for guidance only, not for navigation or safety-critical use. For official warnings follow the <a href="https://www.meteorology.gov.mv/">Maldives Meteorological Service</a> and NDMA.</p>
   </div>
   <div class="institution-logos" role="group" aria-label="Institutional references">
-   <a class="institution-logo" href="https://mnu.edu.mv/" target="_blank" rel="noopener noreferrer" aria-label="The Maldives National University"><img src="https://my.mnu.edu.mv/img/mnu-logo.png" alt="The Maldives National University" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true"><span class="institution-fallback" aria-hidden="true">The Maldives National University</span></a>
    <a class="institution-logo institution-logo--imperial" href="https://www.imperial.ac.uk/" target="_blank" rel="noopener noreferrer" aria-label="Imperial College London"><img src="https://upload.wikimedia.org/wikipedia/commons/0/06/Imperial_College_London_new_logo.png" alt="Imperial College London" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true"><span class="institution-fallback" aria-hidden="true">Imperial College London</span></a>
    <a class="institution-logo" href="https://ndma.gov.mv/" target="_blank" rel="noopener noreferrer" aria-label="National Disaster Management Authority"><img src="https://ndma.gov.mv/storage/uploads/M9qaD9Yy/omytbajd.png" alt="National Disaster Management Authority" decoding="async" referrerpolicy="no-referrer" onerror="this.hidden=true"><span class="institution-fallback" aria-hidden="true">National Disaster Management Authority</span></a>
   </div>
@@ -241,52 +364,144 @@ footer b{color:#fff}
 </footer>
 
 <script>
+/* ---------- shared data ---------- */
 const BASE = 'https://zubba02.github.io';
-/* Tools. Leave url '' until a tool is public; its row then shows as "in development". */
-const TOOLS = [
- {n:'raalhu', g:'raalhu, wave', t:'Wave forecast', url:BASE+'/raalhu-web/',
-  d:'Wave height, period and direction inside and around the atoll, hour by hour, from SWAN on a reef-following mesh.',
-  m:'<em>Daily</em> since 13 Oct 2026<br>Laamu Atoll'},
- {n:'raalhu storm', g:'udha, storm surge', t:'Storm runs', url:BASE+'/raalhu-web/storm.html',
-  d:'Sea state and storm-surge risk by island when a cyclone or deep depression is close. Rerun as each IMD bulletin comes in.',
-  m:'<em>During storms</em><br>Last run: Cyclone Kaani, 9 to 11 Dec 2026'},
- {n:'vai', g:'vai, wind', t:'Rain, wind and haze', url:BASE+'/vai-web/',
-  d:'Rain, wind, gusts and particulate haze for the next 48 hours on ECMWF\'s 9 km grid, with a GIF you can share.',
-  m:'<em>Twice daily</em> since 19 Nov 2026<br>Whole country'},
- {n:'hoonu', g:'hoonu, heat', t:'Sea temperature and coral heat stress', url:BASE+'/hoonu-web/',
-  d:'Sea surface temperature, marine heatwaves and NOAA bleaching alert levels, a 10-day outlook and 40 years of history at any point.',
-  m:'<em>Daily</em> since 26 Nov 2026<br>All 20 atolls'},
- {n:'vodun', g:'vodun, shoreline', t:'Shoreline change', url:BASE+'/vodun-web/',
-  d:'Draw a box or outline round any island and see where it has eroded or grown, with vector shorelines and downloads. Runs in your browser.',
-  m:'<em>On demand</em><br>Any island; Sentinel-2 since 2017, Landsat since 1990'},
- {n:'fehi', g:'fehi, green', t:'Vegetation', url:'', d:'How much of each island is vegetated, year by year.'},
- {n:'moodhu', g:'moodhu, sea', t:'Sea-level rise', url:'', d:'IPCC AR6 sea-level scenarios by atoll and decade.'},
- {n:'mausoom', g:'mausoom, weather', t:'Future climate', url:'', d:'Temperature, rainfall and wind projections for each atoll to 2100.'},
- {n:'kurin', g:'kurin, before', t:'Past climate', url:'', d:'Climate since 1940 for any atoll, from ERA5.'},
- {n:'thalhun', g:'thalhun, shaking', t:'Earthquakes and tsunami', url:'', d:'Regional earthquakes and the tsunami scenarios from our 2024 NHESS paper.'},
- {n:'iru', g:'iru, sun', t:'Solar potential', url:'', d:'Solar power for any island, with a small solar, battery and diesel calculator.'},
- {n:'alhi', g:'alhi, light', t:'Night lights', url:'', d:'Night-time brightness of every island over time, from NASA Black Marble.'},
- {n:'funmin', g:'funmin, depth', t:'Bathymetry', url:'', d:'Satellite-derived depths for the Maldives in 2D and 3D.'},
-];
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const row = x => {
- const name = esc(x.n).replace(/^(\S+)/, '$1<i>.</i>');
- const inner = `<span class="n">${name}<small>${esc(x.g)}</small></span><span class="d"><b>${esc(x.t)}</b>${esc(x.d)}</span><span class="m">${x.m || (x.url ? '' : 'Not public yet')}</span>`;
- return x.url ? `<a href="${esc(x.url)}">${inner}</a>` : `<div class="row dev">${inner}</div>`;
-};
-const live = TOOLS.filter(x => x.url && x.m), dev = TOOLS.filter(x => !(x.url && x.m));
-document.getElementById('dirLive').innerHTML = live.map(row).join('');
-document.getElementById('dirDev').innerHTML = dev.map(row).join('');
-
-/* Map: islands from OpenStreetMap (via vai.), atoll boxes from hoonu. */
-const MAP = {"W":145,"H":848,"d1":"M37.4 225.3h0M46.3 221.0h0M59.9 42.1h0M81.6 150.6h0M77.6 133.7h0M40.5 31.5h0M94.0 358.8h0M95.9 353.2h0M77.6 155.8h0M102.4 545.3h0M106.2 436.3h0M34.5 235.1h0M95.1 314.3h0M86.1 457.8h0M86.2 336.8h0M109.9 307.5h0M117.1 302.9h0M60.5 219.3h0M51.0 186.2h0M52.6 208.4h0M94.8 330.3h0M68.9 524.9h0M98.4 725.0h0M83.8 730.3h0M89.9 376.5h0M17.5 387.9h0M94.1 358.0h0M57.1 732.3h0M47.4 447.4h0M86.0 147.2h0M89.1 167.0h0M72.2 115.7h0M47.6 718.1h0M75.4 157.4h0M100.7 319.7h0M103.4 317.2h0M112.2 194.3h0M51.1 210.7h0M50.2 210.6h0M125.5 399.8h0M102.7 396.5h0M104.2 720.9h0M45.2 27.2h0M80.6 154.5h0M32.1 479.7h0M39.9 30.1h0M92.9 151.3h0M81.2 573.2h0M58.3 827.4h0M82.5 156.3h0M107.5 281.3h0M89.0 295.6h0M103.8 399.1h0M43.5 186.4h0M59.7 138.4h0M60.3 735.6h0M23.2 323.9h0M84.8 317.2h0M27.1 23.6h0M31.7 174.8h0M45.0 36.7h0M84.1 311.0h0M115.4 289.3h0M83.2 314.1h0M47.1 475.7h0M45.8 197.5h0M34.0 215.1h0M93.2 346.8h0M102.2 702.8h0M59.8 735.0h0M66.5 703.7h0M94.5 359.1h0M28.8 185.7h0M63.7 212.7h0M77.7 518.9h0M56.6 703.0h0M107.7 210.8h0M111.4 209.8h0M52.3 129.6h0M97.1 321.1h0M114.6 202.8h0M40.6 192.7h0M41.8 176.0h0M30.4 184.6h0M91.6 468.1h0M42.4 381.3h0M67.7 673.9h0M60.2 735.3h0M104.7 312.5h0M97.7 725.4h0M78.5 152.3h0M92.3 690.6h0M49.4 470.1h0M73.3 498.6h0M91.8 467.6h0M82.4 148.2h0M50.2 533.9h0M95.8 205.8h0M48.0 533.6h0M106.5 458.9h0M44.2 188.8h0M90.5 471.5h0M27.9 323.0h0M42.7 454.1h0M87.7 296.7h0M41.7 238.0h0M71.9 670.8h0M114.6 288.9h0M86.9 307.6h0M94.1 351.3h0M21.7 395.7h0M32.8 456.4h0M67.9 125.9h0M31.9 238.4h0M88.3 333.1h0M59.8 830.0h0M66.7 699.8h0M53.2 730.1h0M82.1 167.2h0M92.9 466.0h0M44.7 186.1h0M92.6 185.0h0M45.8 450.3h0M85.0 291.2h0M92.1 724.3h0M18.0 382.9h0M90.7 342.5h0M91.0 319.6h0M82.5 732.0h0M38.3 201.8h0M102.9 539.2h0M93.9 706.6h0M105.3 277.2h0M84.8 356.0h0M62.8 711.1h0M79.8 154.4h0M55.4 731.3h0M68.3 149.4h0M105.7 716.5h0M71.8 111.4h0M48.3 533.7h0M92.1 330.6h0M52.4 533.6h0M94.4 356.5h0M83.2 573.3h0M99.3 311.3h0M45.5 477.1h0M49.4 725.0h0M108.8 309.1h0M50.0 727.8h0M86.8 139.1h0M34.7 455.8h0M69.3 819.5h0M48.4 449.3h0M86.6 298.4h0M99.0 330.6h0M86.4 341.7h0M78.0 572.1h0M95.8 330.3h0M102.3 551.3h0M51.5 129.2h0M107.2 280.7h0M62.8 494.4h0M101.1 333.9h0M54.5 704.8h0M93.7 465.3h0M98.9 346.1h0M108.1 310.0h0M58.3 733.7h0M73.2 560.7h0M49.5 727.4h0M98.4 385.4h0M56.3 731.7h0M50.1 728.0h0M84.3 513.6h0M87.7 569.6h0M50.8 188.0h0M46.6 114.0h0M60.5 140.1h0M111.8 305.6h0M43.1 159.3h0M83.4 312.3h0M102.0 273.4h0M49.4 469.3h0M93.6 271.4h0M102.6 462.4h0M95.5 414.4h0M69.2 735.8h0M109.7 193.2h0M43.6 175.7h0M58.5 733.8h0M98.5 706.6h0M95.7 727.1h0M59.4 734.3h0M77.8 116.0h0M34.8 171.5h0M101.4 330.9h0M84.0 549.4h0M72.1 668.4h0M107.9 281.9h0M31.5 163.9h0M44.5 198.4h0M88.4 276.9h0M41.3 62.2h0M87.7 341.7h0M87.0 337.4h0M78.8 696.3h0M47.9 312.2h0M55.8 133.2h0M103.4 721.4h0M45.7 706.5h0M52.9 729.8h0M82.1 732.6h0M49.4 468.2h0M43.4 531.1h0M90.0 727.8h0M94.1 352.1h0M49.1 472.7h0M17.6 390.6h0M100.3 271.2h0M89.1 279.9h0M9.4 102.0h0M37.8 452.7h0M102.8 555.5h0M110.9 444.6h0M45.3 172.2h0M49.4 468.7h0M52.4 729.4h0M46.8 446.8h0M85.4 287.8h0M90.5 279.7h0M41.2 451.1h0M45.2 451.7h0M95.1 330.5h0M95.4 330.7h0M82.3 515.1h0M49.7 727.8h0M46.5 187.8h0M92.2 689.3h0M45.6 707.5h0M18.4 355.2h0M43.5 208.3h0M94.5 358.6h0M15.0 94.0h0M100.7 700.0h0M62.7 216.6h0M50.0 232.6h0M41.9 379.2h0M100.5 330.7h0M81.9 573.2h0M83.5 195.8h0M106.1 716.3h0M98.7 697.3h0M71.1 164.7h0M54.7 132.7h0M100.9 411.5h0M21.1 333.2h0M69.3 827.7h0M126.1 400.9h0M38.9 366.5h0M44.1 531.7h0M49.2 471.5h0M85.8 731.4h0M104.5 313.8h0M87.8 278.6h0M30.7 169.5h0M56.0 731.6h0M98.0 319.3h0M55.2 731.2h0M106.8 310.1h0M89.7 727.1h0M91.3 679.4h0M47.1 714.7h0M27.9 28.3h0M46.6 712.5h0M113.9 205.5h0M81.6 667.1h0M63.5 211.3h0M34.1 231.0h0M86.2 726.0h0M41.4 342.5h0M48.0 719.0h0M88.1 312.9h0M45.7 202.5h0M82.7 703.0h0M36.6 199.4h0M102.8 704.9h0M56.4 698.2h0M99.9 334.5h0M60.0 735.2h0M93.9 314.5h0M87.4 169.4h0M60.1 211.4h0M100.1 322.7h0M100.5 324.1h0M62.8 211.9h0M101.3 332.5h0M101.7 395.3h0M35.7 213.4h0M17.3 383.1h0M96.1 727.0h0M29.2 29.1h0M91.2 468.7h0M42.3 179.2h0M36.5 387.0h0M31.3 478.8h0M38.4 339.2h0M86.5 342.0h0M90.8 187.9h0M86.2 316.2h0M68.4 670.4h0M52.6 729.5h0M125.8 402.2h0M39.0 94.0h0M102.5 553.4h0M95.5 351.8h0M73.2 521.9h0M100.2 188.1h0M90.7 311.0h0M73.2 566.9h0M36.5 34.2h0M103.0 705.8h0M83.9 353.3h0M22.5 324.4h0M52.0 729.1h0M64.9 737.6h0M45.0 76.3h0M92.4 686.0h0M50.9 728.0h0M105.8 714.1h0M28.2 379.4h0M82.1 515.5h0M35.1 473.2h0M48.3 719.3h0M47.4 717.5h0M86.0 317.3h0M113.8 289.2h0M64.5 737.5h0M79.9 722.0h0M91.1 313.6h0M100.1 330.6h0M27.1 342.5h0M102.3 712.2h0M115.5 290.5h0M29.7 421.9h0M85.1 717.7h0M98.6 315.8h0M55.8 731.5h0M97.0 330.4h0M106.9 280.1h0M99.2 346.6h0M70.9 497.7h0M35.8 251.5h0M56.5 731.9h0M62.1 706.1h0M102.0 546.0h0M85.1 304.9h0M89.4 362.7h0M49.3 726.9h0M102.8 316.4h0M33.8 31.8h0M83.6 574.0h0M34.8 191.2h0M49.3 210.6h0M34.6 385.5h0M18.8 365.4h0M53.9 202.4h0M75.5 520.5h0M23.3 377.9h0M64.6 707.7h0M98.8 272.8h0M88.6 342.3h0M46.7 712.2h0M76.3 683.6h0M65.4 495.2h0M37.3 513.2h0M49.3 462.1h0M66.5 669.1h0M56.1 821.1h0M84.4 513.3h0M63.7 219.7h0M64.2 214.7h0M102.4 544.9h0M37.4 387.5h0M49.3 720.7h0M77.0 519.4h0M107.4 310.3h0M98.7 311.2h0M87.4 720.9h0M31.8 232.6h0M60.2 38.9h0M102.8 556.2h0M56.7 732.0h0M42.3 170.6h0M65.4 671.2h0M35.8 172.6h0M84.6 381.0h0M100.3 330.4h0M18.4 383.6h0M49.4 725.4h0M58.1 733.5h0M89.6 322.4h0M69.2 705.2h0M87.0 573.4h0M78.8 552.3h0M37.7 347.5h0M69.5 524.2h0M82.6 693.7h0M60.5 220.2h0M42.0 200.0h0M49.4 467.9h0M19.0 364.3h0M26.6 184.2h0M83.0 313.5h0M81.7 729.2h0M105.1 718.7h0M59.6 702.9h0M35.1 335.6h0M88.6 188.7h0M76.3 685.0h0M59.4 734.5h0M36.3 61.8h0M41.1 335.9h0M87.5 293.1h0M88.9 286.8h0M78.4 518.4h0M37.1 89.9h0M47.6 718.3h0M96.7 330.4h0M73.2 668.3h0M115.4 294.7h0M75.2 569.8h0M33.9 158.0h0M45.9 705.4h0M76.3 519.9h0M49.3 726.6h0M88.0 313.3h0M98.3 348.5h0M27.7 354.9h0M34.7 32.3h0M59.2 734.4h0M49.5 727.6h0M99.3 346.1h0M105.0 710.6h0M102.3 462.5h0M20.4 330.5h0M57.2 732.6h0M76.0 569.5h0M46.1 705.4h0M34.1 251.9h0M70.3 497.1h0M39.2 180.5h0M44.5 421.9h0M49.4 469.0h0M113.2 409.8h0M102.0 395.9h0M47.7 312.7h0M89.9 311.3h0M54.8 206.3h0M93.5 243.5h0M102.5 704.0h0M49.5 723.8h0M74.9 569.2h0M79.4 500.2h0M45.4 496.0h0M89.1 278.3h0M68.3 674.7h0M33.3 191.5h0M63.2 215.4h0M84.2 195.0h0M65.0 495.1h0M46.3 210.4h0M21.3 320.3h0M38.3 175.5h0M49.4 467.6h0M63.0 143.5h0M94.6 355.1h0M36.4 384.0h0M82.2 733.1h0M97.3 310.8h0M42.0 356.1h0M91.8 186.9h0M76.4 570.9h0M32.4 173.7h0M70.2 523.5h0M81.4 572.8h0M42.8 517.2h0M97.3 380.1h0M47.2 715.4h0M58.2 137.1h0M83.0 665.9h0M46.5 426.4h0M89.1 200.8h0M35.1 475.2h0M49.4 720.9h0M50.0 231.8h0M102.4 545.1h0M31.8 238.6h0M60.8 38.7h0M73.0 559.6h0M61.1 214.7h0M34.4 342.9h0M40.3 330.8h0M41.0 221.3h0M70.1 676.6h0M79.8 146.9h0M18.9 370.3h0M34.6 478.0h0M71.8 165.5h0M89.1 166.4h0M102.7 544.1h0M74.9 568.6h0M38.8 173.8h0M94.5 356.9h0M49.4 723.5h0M68.0 525.5h0M50.7 120.6h0M75.8 570.2h0M66.0 738.6h0M98.0 725.4h0M49.4 721.8h0M41.1 181.3h0M36.2 196.8h0M53.8 132.1h0M34.0 181.8h0M65.4 738.0h0M74.4 687.6h0M105.9 716.8h0M20.7 323.8h0M53.0 729.9h0M113.7 195.8h0M115.0 203.4h0M67.7 688.0h0M42.1 382.8h0M75.6 569.2h0M37.2 512.5h0M100.4 213.8h0M49.1 720.3h0M54.1 731.2h0M73.4 567.4h0M97.4 207.6h0M82.6 166.9h0M99.3 345.6h0M58.2 824.8h0M57.3 821.8h0M94.6 352.9h0M102.8 540.1h0M9.9 92.7h0M44.9 477.7h0M57.5 45.6h0M79.2 499.7h0M85.9 381.6h0M24.9 396.8h0M42.2 344.3h0M73.9 556.3h0M48.8 210.5h0M32.0 237.9h0M67.6 729.1h0M30.5 477.0h0M31.4 174.4h0M62.7 217.7h0M74.1 521.3h0M71.0 523.0h0M29.8 232.7h0M28.9 362.0h0M83.7 348.5h0M94.3 357.2h0M43.3 237.6h0M83.2 302.2h0M94.2 330.3h0M106.2 716.0h0M49.2 720.5h0M106.0 211.1h0M98.4 719.6h0M49.9 195.0h0M23.9 382.8h0M85.4 470.7h0M74.4 521.1h0M88.8 167.8h0M38.3 29.9h0M48.7 433.2h0M76.7 571.0h0M89.6 163.0h0M102.3 543.7h0M102.4 544.4h0M52.2 729.2h0M68.0 674.7h0M48.7 162.4h0M69.9 523.8h0M107.5 454.9h0M84.9 689.6h0M87.3 293.2h0M92.4 408.5h0M72.9 673.3h0M91.0 424.1h0M93.3 726.7h0M59.5 829.7h0M66.7 214.5h0M34.7 181.8h0M34.3 349.1h0M92.2 184.2h0M47.6 432.8h0M49.5 455.1h0M67.9 50.4h0M68.3 671.1h0M21.0 362.4h0M69.8 819.6h0M45.2 183.4h0M39.0 61.1h0M104.3 461.7h0M113.4 439.9h0M35.7 159.4h0M37.1 178.8h0M87.4 200.0h0M81.6 166.7h0M52.6 221.8h0M40.0 174.2h0M91.0 202.2h0M35.1 173.6h0M42.9 237.7h0M65.7 831.1h0M45.6 707.1h0M85.2 350.7h0M86.2 299.8h0M109.2 409.2h0M51.5 728.9h0M70.5 523.3h0M71.3 522.8h0M51.3 128.5h0M16.7 364.2h0M39.3 420.3h0M89.3 304.7h0M36.6 377.5h0M31.2 185.8h0M37.1 185.1h0M62.2 822.9h0M85.8 452.7h0M36.1 414.3h0M49.5 466.6h0M70.2 738.8h0M110.2 307.5h0M44.0 531.4h0M44.9 518.5h0M49.4 459.4h0M53.3 534.1h0M65.5 671.5h0M102.9 722.2h0M47.9 419.4h0M102.0 546.4h0M40.3 251.1h0M85.1 469.6h0M68.4 160.8h0M87.1 437.6h0M55.6 226.2h0M27.1 340.7h0M19.0 328.8h0M80.4 400.0h0M85.8 359.8h0M99.0 182.9h0M49.3 726.3h0M106.8 457.1h0M85.0 469.3h0M50.5 728.2h0M57.9 733.3h0M81.6 166.5h0M89.4 337.4h0M49.5 464.8h0M97.2 267.2h0M32.3 178.0h0M82.5 167.2h0M95.6 353.9h0M86.1 445.2h0M76.4 393.8h0M111.0 444.0h0M44.0 251.4h0M73.6 567.6h0M40.9 183.3h0M57.0 220.7h0M119.8 397.1h0M16.2 376.0h0M65.3 671.0h0M42.7 455.2h0M75.6 570.2h0M114.7 304.5h0M38.4 163.1h0M42.1 208.0h0M37.8 176.6h0M47.2 717.5h0M99.2 345.6h0M31.3 30.2h0M69.2 675.8h0M71.0 733.1h0M85.0 465.4h0M87.2 341.7h0M47.2 314.6h0M75.6 570.3h0M85.9 440.6h0M86.1 444.6h0M90.7 315.6h0M66.7 728.7h0M30.1 172.3h0M30.9 478.0h0M34.6 320.8h0M38.0 201.5h0M55.8 821.1h0M35.3 354.7h0M40.3 160.3h0M68.9 739.1h0M74.8 520.9h0M88.8 277.1h0M102.5 317.3h0M22.9 368.4h0M45.7 175.9h0M88.7 728.0h0M68.2 819.2h0M85.0 469.1h0M35.4 258.3h0M46.1 208.2h0M65.6 738.1h0M73.6 521.5h0M40.4 56.3h0M106.0 457.2h0M47.5 718.0h0M48.1 533.5h0M58.5 62.4h0M85.4 548.3h0M36.4 384.5h0M47.2 717.3h0M47.2 716.2h0M102.6 704.4h0M47.2 715.7h0M49.4 467.3h0M65.3 670.0h0M81.1 685.8h0M107.0 280.4h0M46.5 712.0h0M49.4 464.8h0M47.3 717.9h0M59.5 734.7h0M84.8 358.9h0M103.5 317.0h0M97.6 181.5h0M108.0 210.4h0M46.9 315.1h0M67.8 674.4h0M107.8 210.5h0M90.1 470.2h0M66.7 214.1h0M45.8 236.2h0M98.7 182.6h0M38.7 251.3h0M40.3 56.8h0M50.1 220.4h0M86.9 341.6h0M30.0 475.8h0M43.7 39.0h0M90.1 362.8h0M114.0 409.6h0M98.6 409.6h0M111.1 193.8h0M33.2 397.4h0M41.7 519.1h0M49.3 421.5h0M69.7 826.4h0M99.0 346.4h0M46.8 315.6h0M98.8 345.3h0M85.1 350.6h0M94.7 354.9h0M96.6 150.0h0M76.2 394.4h0M105.6 310.8h0M108.6 310.0h0M115.9 304.1h0M29.4 177.9h0M40.4 523.3h0M90.2 690.2h0M88.4 669.6h0M62.5 213.5h0M96.7 181.2h0M89.7 335.5h0M96.8 726.2h0M105.5 711.4h0M26.2 396.5h0M88.3 313.6h0M29.1 180.0h0M69.5 739.0h0M104.6 462.0h0M108.6 308.8h0M51.3 127.7h0M94.3 464.9h0M104.1 540.7h0M108.4 309.6h0M115.0 204.6h0M44.2 198.8h0M35.0 251.6h0M102.0 546.7h0M39.8 220.1h0M49.0 195.8h0M51.7 533.6h0M55.6 205.2h0M85.2 470.4h0M27.3 23.1h0M46.5 712.4h0M56.0 821.4h0M94.6 347.8h0M30.0 475.4h0M40.6 330.8h0M65.5 671.7h0M85.0 466.2h0M85.0 465.0h0M85.9 441.4h0M101.2 323.4h0M103.9 462.4h0M50.5 121.9h0M98.6 389.8h0M37.8 357.9h0M44.4 223.8h0M49.8 727.4h0M115.2 290.2h0M31.5 170.4h0M36.1 353.3h0M89.9 362.4h0M90.8 402.8h0M115.1 290.2h0M44.5 225.3h0M77.9 572.3h0M115.3 290.3h0M59.0 734.3h0M100.3 567.4h0M115.0 290.1h0M21.7 364.1h0M49.9 432.6h0M68.7 40.0h0M84.9 467.0h0M88.3 669.6h0M102.8 462.1h0M106.9 436.3h0M38.6 217.7h0M47.6 313.9h0M51.1 172.7h0M53.0 730.0h0M89.3 470.0h0M89.7 672.9h0M96.1 149.3h0M37.4 394.3h0M49.5 532.6h0M104.1 312.7h0M112.9 439.3h0M104.0 313.4h0M33.9 200.8h0M41.4 343.3h0M45.9 447.3h0M46.0 447.3h0M102.6 544.5h0M31.9 215.5h0M71.1 678.0h0M30.8 232.9h0M32.9 161.4h0M33.2 179.8h0M49.4 727.2h0M49.4 727.1h0M66.6 213.9h0M78.5 389.5h0M99.7 411.6h0M103.1 540.4h0M107.2 309.9h0M111.6 305.4h0M30.2 476.5h0M32.1 460.9h0M108.9 409.8h0M73.5 567.6h0M98.4 389.0h0M112.7 438.5h0M39.1 178.0h0M43.7 237.4h0M62.0 823.0h0M89.6 166.1h0M90.2 471.1h0M43.4 159.2h0M96.9 181.5h0M63.0 494.1h0M84.4 313.7h0M84.9 467.3h0M90.7 675.8h0M106.8 281.3h0M47.7 718.9h0M104.4 461.8h0M110.1 306.9h0M30.3 476.7h0M80.5 399.9h0M88.7 670.5h0M110.5 306.6h0M47.9 718.4h0M61.4 823.2h0M114.9 289.5h0M38.2 201.5h0M40.5 383.6h0M53.8 532.8h0M73.0 567.1h0M83.5 157.3h0M85.3 170.7h0M89.5 165.8h0M102.6 541.2h0M109.4 409.2h0M89.4 166.5h0M92.1 406.9h0M110.5 306.5h0M49.4 722.4h0M59.3 734.2h0M106.7 281.3h0M33.4 397.4h0M38.1 383.7h0M49.5 467.3h0M76.5 665.5h0M77.6 518.7h0M102.3 545.5h0M108.0 210.6h0M44.2 251.2h0M66.4 703.9h0M75.2 569.0h0M103.0 540.7h0M64.4 737.6h0M99.9 271.3h0M101.2 323.6h0M114.9 289.6h0M53.1 729.8h0M92.4 243.6h0M37.6 347.0h0M41.3 348.1h0M42.0 519.1h0M43.3 159.1h0M78.2 390.2h0M84.9 467.2h0M93.4 243.7h0M102.9 274.9h0M111.0 209.7h0M41.3 335.9h0M47.0 714.0h0M52.8 729.6h0M34.3 325.6h0M43.0 381.3h0M87.5 342.0h0M39.1 221.5h0M107.2 191.8h0M33.4 397.3h0M42.4 138.9h0M54.9 203.2h0M108.5 309.9h0M48.0 158.6h0M101.4 543.0h0M108.6 309.4h0M42.1 379.8h0M51.7 727.6h0M67.6 671.0h0M101.7 542.9h0M104.9 211.8h0M42.4 138.7h0M84.7 356.3h0M99.0 387.0h0M43.0 368.5h0M53.8 532.7h0M75.1 569.1h0M79.3 672.2h0M91.3 407.9h0M93.9 145.0h0M107.1 309.7h0M74.5 568.9h0M38.0 393.6h0M56.1 531.4h0M75.2 569.1h0M84.4 313.6h0M89.6 163.3h0M89.9 163.5h0M91.0 313.6h0M92.7 243.8h0M115.1 294.8h0M26.9 184.0h0M38.1 393.6h0M53.0 200.8h0M75.1 569.1h0M77.2 155.9h0M95.9 353.5h0M101.0 325.3h0M101.1 325.2h0M101.3 325.1h0M101.4 325.1h0M104.3 312.2h0M88.9 286.9h0M92.0 319.8h0M101.5 325.0h0M40.7 251.0h0M40.7 251.1h0M26.8 184.0h0M26.8 184.0h0","d2":"M103.7 707.2h0M52.2 57.6h0M35.8 33.7h0M101.9 337.7h0M107.1 456.1h0M89.4 159.5h0M39.1 22.5h0M100.9 565.7h0M91.9 680.6h0M84.5 192.8h0M41.8 78.0h0M58.0 103.7h0M39.5 90.5h0M62.2 529.4h0M62.8 49.0h0M85.0 573.7h0M84.1 508.4h0M90.9 470.0h0M99.3 724.3h0M95.2 147.5h0M76.3 127.8h0M68.5 98.9h0M38.2 89.3h0M47.7 72.6h0M51.8 97.7h0M39.0 35.9h0M74.5 110.7h0M42.7 439.1h0M38.1 517.9h0M113.9 197.3h0M91.7 682.9h0M61.0 736.3h0M36.0 65.5h0M16.1 92.6h0M114.1 304.4h0M56.5 531.9h0M85.3 339.4h0M93.6 569.8h0M77.7 115.4h0M35.1 441.2h0M97.3 349.7h0M107.5 452.8h0M36.4 78.9h0M58.2 530.8h0M86.5 573.4h0M47.9 48.3h0M102.8 554.5h0M44.2 100.1h0M60.4 222.9h0M62.2 101.2h0M53.8 533.6h0M106.1 311.1h0M70.6 101.4h0M59.3 54.1h0M75.1 170.1h0M114.9 201.6h0M48.0 159.5h0M41.9 138.6h0M50.3 191.0h0M93.1 693.0h0M76.8 124.5h0M78.8 499.0h0M70.2 824.3h0M92.4 685.0h0M38.6 147.2h0M89.8 201.5h0M94.2 729.0h0M105.8 713.3h0M103.3 541.5h0M50.2 58.2h0M102.1 548.1h0M49.7 192.6h0M49.2 165.6h0M51.0 173.7h0M38.7 392.6h0M83.6 351.0h0M26.1 397.0h0M84.1 163.1h0M89.5 188.0h0M54.0 228.5h0M67.4 739.2h0M86.7 189.6h0M109.2 308.5h0M71.9 563.1h0M83.7 514.0h0M66.8 830.0h0M49.7 169.6h0M104.1 719.4h0M85.2 289.7h0M49.6 66.7h0M36.8 35.3h0M40.1 66.8h0M58.4 48.4h0M89.8 165.0h0M64.1 48.1h0M51.2 176.2h0M50.9 728.6h0M49.2 59.8h0M62.4 105.6h0M46.5 711.5h0M53.6 730.7h0M49.9 114.7h0M50.5 189.6h0M106.0 715.4h0M104.7 709.6h0M18.2 337.9h0M48.6 474.1h0M109.0 451.7h0M64.6 155.5h0M105.3 435.4h0M72.8 118.1h0M66.4 738.5h0M45.1 46.6h0M54.7 227.5h0M86.9 169.5h0M82.4 159.2h0M46.2 47.4h0M69.4 107.7h0M30.3 237.0h0M86.0 154.4h0M46.4 66.0h0M52.3 81.6h0M114.5 204.1h0M51.1 183.9h0M95.1 182.0h0M47.4 156.7h0M39.1 440.6h0M87.0 334.3h0M53.9 90.1h0M47.0 155.2h0M94.1 145.4h0M51.3 178.5h0M16.6 374.6h0M78.1 135.2h0M57.6 732.9h0M48.2 718.5h0M91.9 361.5h0M45.9 150.2h0M95.3 353.4h0M85.1 191.5h0M17.5 344.7h0M81.2 732.8h0M85.0 138.8h0M84.4 158.5h0M49.2 533.8h0M57.7 493.1h0M51.3 182.1h0M40.7 238.2h0M42.0 191.6h0M63.7 41.8h0M65.8 672.1h0M62.7 737.0h0M121.2 296.0h0M38.4 68.4h0M97.1 325.2h0M102.8 722.6h0M59.7 216.8h0M52.0 47.4h0M79.9 517.4h0M55.0 533.3h0M41.2 60.9h0M80.3 136.9h0M58.3 134.4h0M38.7 238.4h0M40.0 57.5h0M45.1 316.1h0M82.5 201.0h0M113.1 438.0h0M96.9 207.2h0M94.6 694.6h0M53.0 113.4h0M76.2 131.4h0M104.5 719.8h0M45.1 434.9h0M87.9 320.4h0M37.7 190.9h0M39.9 251.2h0M82.5 138.2h0M73.5 168.0h0M88.3 147.4h0M72.6 161.1h0M103.5 274.0h0M109.7 210.2h0M24.4 396.3h0M42.1 384.1h0M39.7 523.2h0M60.1 530.6h0M40.7 520.9h0M52.3 53.6h0M92.5 687.4h0M40.4 138.2h0M81.8 515.8h0M36.2 20.4h0M53.3 229.5h0M51.3 180.6h0M120.9 297.2h0M69.1 161.8h0M79.1 166.8h0M102.5 552.4h0M43.3 251.5h0M31.6 397.7h0M57.9 225.2h0M41.8 204.4h0M98.9 209.6h0M97.0 725.3h0M104.8 190.3h0M77.2 571.9h0M67.0 106.2h0M91.4 202.0h0M71.9 701.3h0M102.2 550.0h0M45.7 453.8h0M42.8 364.9h0M58.6 214.9h0M73.1 122.2h0M89.1 671.2h0M101.4 700.7h0M104.2 313.5h0M32.7 320.9h0M37.2 193.4h0M29.8 459.2h0M43.5 368.4h0M94.9 204.5h0M84.3 157.0h0M20.3 323.2h0M84.7 149.6h0M30.8 461.9h0M97.3 696.4h0M80.4 161.8h0M99.6 344.2h0M34.0 396.8h0M98.6 266.6h0M60.9 209.9h0M103.0 542.8h0M74.1 160.7h0M34.1 21.5h0M50.5 425.0h0M87.1 570.1h0M45.9 315.8h0M80.9 172.0h0M35.9 188.6h0M42.1 358.9h0M58.6 224.5h0M42.0 189.8h0M52.9 88.4h0M37.0 239.0h0M78.6 140.4h0M102.8 543.4h0M68.6 135.9h0M28.5 397.7h0M58.4 209.4h0M68.5 152.8h0M82.7 310.6h0M113.0 438.8h0M84.2 316.2h0M110.9 306.7h0M42.7 161.1h0M43.5 203.6h0M48.0 105.3h0M82.8 732.7h0M70.4 156.4h0M40.9 518.4h0M40.3 188.1h0M85.4 470.0h0M97.7 315.2h0M54.1 208.0h0M55.8 55.1h0M61.7 148.4h0M39.9 163.2h0M99.3 183.8h0M55.5 217.7h0M34.4 187.8h0M77.8 171.8h0M59.5 219.6h0M46.9 419.1h0M79.5 144.2h0M115.5 303.9h0M50.2 728.3h0M28.0 420.5h0M44.6 191.8h0M35.9 455.1h0M47.8 210.6h0M77.5 732.6h0M48.3 161.2h0M92.1 143.4h0M20.2 351.4h0M41.9 25.5h0M70.4 123.3h0M97.5 330.5h0M106.9 282.6h0M86.5 200.1h0M54.5 731.1h0M52.2 222.3h0M32.5 31.0h0M103.6 398.1h0M88.8 570.2h0M105.3 711.2h0M86.9 153.6h0M105.9 279.4h0M35.9 152.3h0M35.9 395.4h0M100.0 698.4h0M43.8 26.3h0M87.5 138.6h0M98.4 724.6h0M58.9 734.0h0M62.5 46.9h0M36.6 85.5h0M97.2 725.8h0M106.7 457.9h0M49.5 167.3h0","d3":"M74.2 737.0h0M102.7 321.5h0M102.8 560.9h0M56.5 823.2h0M40.8 479.6h0M90.8 789.9h0M105.3 538.8h0M63.0 831.4h0M70.6 821.0h0M64.6 57.0h0M94.9 243.6h0M71.1 42.0h0M53.9 70.4h0M68.9 50.2h0M91.4 730.7h0M90.9 324.1h0M100.4 342.3h0M58.0 43.0h0M75.1 167.0h0M95.7 324.5h0M29.8 397.7h0M99.7 325.0h0M55.3 66.3h0M69.3 36.2h0M89.9 140.2h0M102.0 339.9h0M52.2 75.8h0M46.4 703.8h0M46.0 708.5h0M59.3 63.1h0M99.0 568.3h0M59.0 828.7h0M44.6 78.7h0M35.4 481.4h0M46.5 252.6h0M42.5 297.8h0M101.5 341.7h0M72.2 105.3h0M88.5 322.5h0M96.2 153.5h0M87.0 572.4h0M76.7 119.2h0M47.1 713.0h0M60.7 830.2h0M46.4 29.6h0","atolls":[{"id":"HA","name":"Haa Alif","x":26.0,"y":15.6,"w":46.7,"h":36.4},{"id":"HDh","name":"Haa Dhaalu","x":31.1,"y":52.0,"w":38.4,"h":41.6},{"id":"Sh","name":"Shaviyani","x":51.9,"y":93.6,"w":41.5,"h":46.8},{"id":"N","name":"Noonu","x":67.5,"y":140.4,"w":41.5,"h":36.4},{"id":"R","name":"Raa","x":26.0,"y":135.2,"w":36.3,"h":72.8},{"id":"B","name":"Baa","x":26.0,"y":208.0,"w":41.5,"h":41.6},{"id":"Lh","name":"Lhaviyani","x":77.9,"y":176.8,"w":36.3,"h":41.6},{"id":"K","name":"Kaafu (Mal\u00e9)","x":72.7,"y":265.2,"w":51.9,"h":93.6},{"id":"AA","name":"Alif Alif","x":15.6,"y":291.2,"w":36.3,"h":57.2},{"id":"ADh","name":"Alif Dhaal","x":15.6,"y":348.4,"w":36.3,"h":57.2},{"id":"V","name":"Vaavu","x":77.9,"y":369.2,"w":46.7,"h":52.0},{"id":"M","name":"Meemu","x":83.1,"y":431.6,"w":31.1,"h":46.8},{"id":"F","name":"Faafu","x":20.8,"y":410.8,"w":31.1,"h":41.6},{"id":"Dh","name":"Dhaalu","x":20.8,"y":452.4,"w":31.1,"h":41.6},{"id":"Th","name":"Thaa","x":31.1,"y":494.0,"w":51.9,"h":52.0},{"id":"L","name":"Laamu","x":67.5,"y":520.0,"w":43.6,"h":57.2},{"id":"GA","name":"Gaafu Alif","x":36.3,"y":660.4,"w":67.5,"h":48.9},{"id":"GDh","name":"Gaafu Dhaalu","x":36.3,"y":709.3,"w":67.5,"h":39.5},{"id":"Gn","name":"Fuvahmulah","x":79.9,"y":777.9,"w":22.8,"h":25.0},{"id":"S","name":"Addu","x":49.8,"y":816.4,"w":26.0,"h":20.8}],"male":[99.7,324.7]};
+const FUNMIN = BASE + '/funmin-web';
+const MAP = {"W":145,"H":848,"d1":"M37.4 225.3h0M46.3 221.0h0M59.9 42.1h0M81.6 150.6h0M77.6 133.7h0M40.5 31.5h0M94.0 358.8h0M95.9 353.2h0M77.6 155.8h0M102.4 545.3h0M106.2 436.3h0M34.5 235.1h0M95.1 314.3h0M86.1 457.8h0M86.2 336.8h0M109.9 307.5h0M117.1 302.9h0M60.5 219.3h0M51.0 186.2h0M52.6 208.4h0M94.8 330.3h0M68.9 524.9h0M98.4 725.0h0M83.8 730.3h0M89.9 376.5h0M17.5 387.9h0M94.1 358.0h0M57.1 732.3h0M47.4 447.4h0M86.0 147.2h0M89.1 167.0h0M72.2 115.7h0M47.6 718.1h0M75.4 157.4h0M100.7 319.7h0M103.4 317.2h0M112.2 194.3h0M51.1 210.7h0M50.2 210.6h0M125.5 399.8h0M102.7 396.5h0M104.2 720.9h0M45.2 27.2h0M80.6 154.5h0M32.1 479.7h0M39.9 30.1h0M92.9 151.3h0M81.2 573.2h0M58.3 827.4h0M82.5 156.3h0M107.5 281.3h0M89.0 295.6h0M103.8 399.1h0M43.5 186.4h0M59.7 138.4h0M60.3 735.6h0M23.2 323.9h0M84.8 317.2h0M27.1 23.6h0M31.7 174.8h0M45.0 36.7h0M84.1 311.0h0M115.4 289.3h0M83.2 314.1h0M47.1 475.7h0M45.8 197.5h0M34.0 215.1h0M93.2 346.8h0M102.2 702.8h0M59.8 735.0h0M66.5 703.7h0M94.5 359.1h0M28.8 185.7h0M63.7 212.7h0M77.7 518.9h0M56.6 703.0h0M107.7 210.8h0M111.4 209.8h0M52.3 129.6h0M97.1 321.1h0M114.6 202.8h0M40.6 192.7h0M41.8 176.0h0M30.4 184.6h0M91.6 468.1h0M42.4 381.3h0M67.7 673.9h0M60.2 735.3h0M104.7 312.5h0M97.7 725.4h0M78.5 152.3h0M92.3 690.6h0M49.4 470.1h0M73.3 498.6h0M91.8 467.6h0M82.4 148.2h0M50.2 533.9h0M95.8 205.8h0M48.0 533.6h0M106.5 458.9h0M44.2 188.8h0M90.5 471.5h0M27.9 323.0h0M42.7 454.1h0M87.7 296.7h0M41.7 238.0h0M71.9 670.8h0M114.6 288.9h0M86.9 307.6h0M94.1 351.3h0M21.7 395.7h0M32.8 456.4h0M67.9 125.9h0M31.9 238.4h0M88.3 333.1h0M59.8 830.0h0M66.7 699.8h0M53.2 730.1h0M82.1 167.2h0M92.9 466.0h0M44.7 186.1h0M92.6 185.0h0M45.8 450.3h0M85.0 291.2h0M92.1 724.3h0M18.0 382.9h0M90.7 342.5h0M91.0 319.6h0M82.5 732.0h0M38.3 201.8h0M102.9 539.2h0M93.9 706.6h0M105.3 277.2h0M84.8 356.0h0M62.8 711.1h0M79.8 154.4h0M55.4 731.3h0M68.3 149.4h0M105.7 716.5h0M71.8 111.4h0M48.3 533.7h0M92.1 330.6h0M52.4 533.6h0M94.4 356.5h0M83.2 573.3h0M99.3 311.3h0M45.5 477.1h0M49.4 725.0h0M108.8 309.1h0M50.0 727.8h0M86.8 139.1h0M34.7 455.8h0M69.3 819.5h0M48.4 449.3h0M86.6 298.4h0M99.0 330.6h0M86.4 341.7h0M78.0 572.1h0M95.8 330.3h0M102.3 551.3h0M51.5 129.2h0M107.2 280.7h0M62.8 494.4h0M101.1 333.9h0M54.5 704.8h0M93.7 465.3h0M98.9 346.1h0M108.1 310.0h0M58.3 733.7h0M73.2 560.7h0M49.5 727.4h0M98.4 385.4h0M56.3 731.7h0M50.1 728.0h0M84.3 513.6h0M87.7 569.6h0M50.8 188.0h0M46.6 114.0h0M60.5 140.1h0M111.8 305.6h0M43.1 159.3h0M83.4 312.3h0M102.0 273.4h0M49.4 469.3h0M93.6 271.4h0M102.6 462.4h0M95.5 414.4h0M69.2 735.8h0M109.7 193.2h0M43.6 175.7h0M58.5 733.8h0M98.5 706.6h0M95.7 727.1h0M59.4 734.3h0M77.8 116.0h0M34.8 171.5h0M101.4 330.9h0M84.0 549.4h0M72.1 668.4h0M107.9 281.9h0M31.5 163.9h0M44.5 198.4h0M88.4 276.9h0M41.3 62.2h0M87.7 341.7h0M87.0 337.4h0M78.8 696.3h0M47.9 312.2h0M55.8 133.2h0M103.4 721.4h0M45.7 706.5h0M52.9 729.8h0M82.1 732.6h0M49.4 468.2h0M43.4 531.1h0M90.0 727.8h0M94.1 352.1h0M49.1 472.7h0M17.6 390.6h0M100.3 271.2h0M89.1 279.9h0M9.4 102.0h0M37.8 452.7h0M102.8 555.5h0M110.9 444.6h0M45.3 172.2h0M49.4 468.7h0M52.4 729.4h0M46.8 446.8h0M85.4 287.8h0M90.5 279.7h0M41.2 451.1h0M45.2 451.7h0M95.1 330.5h0M95.4 330.7h0M82.3 515.1h0M49.7 727.8h0M46.5 187.8h0M92.2 689.3h0M45.6 707.5h0M18.4 355.2h0M43.5 208.3h0M94.5 358.6h0M15.0 94.0h0M100.7 700.0h0M62.7 216.6h0M50.0 232.6h0M41.9 379.2h0M100.5 330.7h0M81.9 573.2h0M83.5 195.8h0M106.1 716.3h0M98.7 697.3h0M71.1 164.7h0M54.7 132.7h0M100.9 411.5h0M21.1 333.2h0M69.3 827.7h0M126.1 400.9h0M38.9 366.5h0M44.1 531.7h0M49.2 471.5h0M85.8 731.4h0M104.5 313.8h0M87.8 278.6h0M30.7 169.5h0M56.0 731.6h0M98.0 319.3h0M55.2 731.2h0M106.8 310.1h0M89.7 727.1h0M91.3 679.4h0M47.1 714.7h0M27.9 28.3h0M46.6 712.5h0M113.9 205.5h0M81.6 667.1h0M63.5 211.3h0M34.1 231.0h0M86.2 726.0h0M41.4 342.5h0M48.0 719.0h0M88.1 312.9h0M45.7 202.5h0M82.7 703.0h0M36.6 199.4h0M102.8 704.9h0M56.4 698.2h0M99.9 334.5h0M60.0 735.2h0M93.9 314.5h0M87.4 169.4h0M60.1 211.4h0M100.1 322.7h0M100.5 324.1h0M62.8 211.9h0M101.3 332.5h0M101.7 395.3h0M35.7 213.4h0M17.3 383.1h0M96.1 727.0h0M29.2 29.1h0M91.2 468.7h0M42.3 179.2h0M36.5 387.0h0M31.3 478.8h0M38.4 339.2h0M86.5 342.0h0M90.8 187.9h0M86.2 316.2h0M68.4 670.4h0M52.6 729.5h0M125.8 402.2h0M39.0 94.0h0M102.5 553.4h0M95.5 351.8h0M73.2 521.9h0M100.2 188.1h0M90.7 311.0h0M73.2 566.9h0M36.5 34.2h0M103.0 705.8h0M83.9 353.3h0M22.5 324.4h0M52.0 729.1h0M64.9 737.6h0M45.0 76.3h0M92.4 686.0h0M50.9 728.0h0M105.8 714.1h0M28.2 379.4h0M82.1 515.5h0M35.1 473.2h0M48.3 719.3h0M47.4 717.5h0M86.0 317.3h0M113.8 289.2h0M64.5 737.5h0M79.9 722.0h0M91.1 313.6h0M100.1 330.6h0M27.1 342.5h0M102.3 712.2h0M115.5 290.5h0M29.7 421.9h0M85.1 717.7h0M98.6 315.8h0M55.8 731.5h0M97.0 330.4h0M106.9 280.1h0M99.2 346.6h0M70.9 497.7h0M35.8 251.5h0M56.5 731.9h0M62.1 706.1h0M102.0 546.0h0M85.1 304.9h0M89.4 362.7h0M49.3 726.9h0M102.8 316.4h0M33.8 31.8h0M83.6 574.0h0M34.8 191.2h0M49.3 210.6h0M34.6 385.5h0M18.8 365.4h0M53.9 202.4h0M75.5 520.5h0M23.3 377.9h0M64.6 707.7h0M98.8 272.8h0M88.6 342.3h0M46.7 712.2h0M76.3 683.6h0M65.4 495.2h0M37.3 513.2h0M49.3 462.1h0M66.5 669.1h0M56.1 821.1h0M84.4 513.3h0M63.7 219.7h0M64.2 214.7h0M102.4 544.9h0M37.4 387.5h0M49.3 720.7h0M77.0 519.4h0M107.4 310.3h0M98.7 311.2h0M87.4 720.9h0M31.8 232.6h0M60.2 38.9h0M102.8 556.2h0M56.7 732.0h0M42.3 170.6h0M65.4 671.2h0M35.8 172.6h0M84.6 381.0h0M100.3 330.4h0M18.4 383.6h0M49.4 725.4h0M58.1 733.5h0M89.6 322.4h0M69.2 705.2h0M87.0 573.4h0M78.8 552.3h0M37.7 347.5h0M69.5 524.2h0M82.6 693.7h0M60.5 220.2h0M42.0 200.0h0M49.4 467.9h0M19.0 364.3h0M26.6 184.2h0M83.0 313.5h0M81.7 729.2h0M105.1 718.7h0M59.6 702.9h0M35.1 335.6h0M88.6 188.7h0M76.3 685.0h0M59.4 734.5h0M36.3 61.8h0M41.1 335.9h0M87.5 293.1h0M88.9 286.8h0M78.4 518.4h0M37.1 89.9h0M47.6 718.3h0M96.7 330.4h0M73.2 668.3h0M115.4 294.7h0M75.2 569.8h0M33.9 158.0h0M45.9 705.4h0M76.3 519.9h0M49.3 726.6h0M88.0 313.3h0M98.3 348.5h0M27.7 354.9h0M34.7 32.3h0M59.2 734.4h0M49.5 727.6h0M99.3 346.1h0M105.0 710.6h0M102.3 462.5h0M20.4 330.5h0M57.2 732.6h0M76.0 569.5h0M46.1 705.4h0M34.1 251.9h0M70.3 497.1h0M39.2 180.5h0M44.5 421.9h0M49.4 469.0h0M113.2 409.8h0M102.0 395.9h0M47.7 312.7h0M89.9 311.3h0M54.8 206.3h0M93.5 243.5h0M102.5 704.0h0M49.5 723.8h0M74.9 569.2h0M79.4 500.2h0M45.4 496.0h0M89.1 278.3h0M68.3 674.7h0M33.3 191.5h0M63.2 215.4h0M84.2 195.0h0M65.0 495.1h0M46.3 210.4h0M21.3 320.3h0M38.3 175.5h0M49.4 467.6h0M63.0 143.5h0M94.6 355.1h0M36.4 384.0h0M82.2 733.1h0M97.3 310.8h0M42.0 356.1h0M91.8 186.9h0M76.4 570.9h0M32.4 173.7h0M70.2 523.5h0M81.4 572.8h0M42.8 517.2h0M97.3 380.1h0M47.2 715.4h0M58.2 137.1h0M83.0 665.9h0M46.5 426.4h0M89.1 200.8h0M35.1 475.2h0M49.4 720.9h0M50.0 231.8h0M102.4 545.1h0M31.8 238.6h0M60.8 38.7h0M73.0 559.6h0M61.1 214.7h0M34.4 342.9h0M40.3 330.8h0M41.0 221.3h0M70.1 676.6h0M79.8 146.9h0M18.9 370.3h0M34.6 478.0h0M71.8 165.5h0M89.1 166.4h0M102.7 544.1h0M74.9 568.6h0M38.8 173.8h0M94.5 356.9h0M49.4 723.5h0M68.0 525.5h0M50.7 120.6h0M75.8 570.2h0M66.0 738.6h0M98.0 725.4h0M49.4 721.8h0M41.1 181.3h0M36.2 196.8h0M53.8 132.1h0M34.0 181.8h0M65.4 738.0h0M74.4 687.6h0M105.9 716.8h0M20.7 323.8h0M53.0 729.9h0M113.7 195.8h0M115.0 203.4h0M67.7 688.0h0M42.1 382.8h0M75.6 569.2h0M37.2 512.5h0M100.4 213.8h0M49.1 720.3h0M54.1 731.2h0M73.4 567.4h0M97.4 207.6h0M82.6 166.9h0M99.3 345.6h0M58.2 824.8h0M57.3 821.8h0M94.6 352.9h0M102.8 540.1h0M9.9 92.7h0M44.9 477.7h0M57.5 45.6h0M79.2 499.7h0M85.9 381.6h0M24.9 396.8h0M42.2 344.3h0M73.9 556.3h0M48.8 210.5h0M32.0 237.9h0M67.6 729.1h0M30.5 477.0h0M31.4 174.4h0M62.7 217.7h0M74.1 521.3h0M71.0 523.0h0M29.8 232.7h0M28.9 362.0h0M83.7 348.5h0M94.3 357.2h0M43.3 237.6h0M83.2 302.2h0M94.2 330.3h0M106.2 716.0h0M49.2 720.5h0M106.0 211.1h0M98.4 719.6h0M49.9 195.0h0M23.9 382.8h0M85.4 470.7h0M74.4 521.1h0M88.8 167.8h0M38.3 29.9h0M48.7 433.2h0M76.7 571.0h0M89.6 163.0h0M102.3 543.7h0M102.4 544.4h0M52.2 729.2h0M68.0 674.7h0M48.7 162.4h0M69.9 523.8h0M107.5 454.9h0M84.9 689.6h0M87.3 293.2h0M92.4 408.5h0M72.9 673.3h0M91.0 424.1h0M93.3 726.7h0M59.5 829.7h0M66.7 214.5h0M34.7 181.8h0M34.3 349.1h0M92.2 184.2h0M47.6 432.8h0M49.5 455.1h0M67.9 50.4h0M68.3 671.1h0M21.0 362.4h0M69.8 819.6h0M45.2 183.4h0M39.0 61.1h0M104.3 461.7h0M113.4 439.9h0M35.7 159.4h0M37.1 178.8h0M87.4 200.0h0M81.6 166.7h0M52.6 221.8h0M40.0 174.2h0M91.0 202.2h0M35.1 173.6h0M42.9 237.7h0M65.7 831.1h0M45.6 707.1h0M85.2 350.7h0M86.2 299.8h0M109.2 409.2h0M51.5 728.9h0M70.5 523.3h0M71.3 522.8h0M51.3 128.5h0M16.7 364.2h0M39.3 420.3h0M89.3 304.7h0M36.6 377.5h0M31.2 185.8h0M37.1 185.1h0M62.2 822.9h0M85.8 452.7h0M36.1 414.3h0M49.5 466.6h0M70.2 738.8h0M110.2 307.5h0M44.0 531.4h0M44.9 518.5h0M49.4 459.4h0M53.3 534.1h0M65.5 671.5h0M102.9 722.2h0M47.9 419.4h0M102.0 546.4h0M40.3 251.1h0M85.1 469.6h0M68.4 160.8h0M87.1 437.6h0M55.6 226.2h0M27.1 340.7h0M19.0 328.8h0M80.4 400.0h0M85.8 359.8h0M99.0 182.9h0M49.3 726.3h0M106.8 457.1h0M85.0 469.3h0M50.5 728.2h0M57.9 733.3h0M81.6 166.5h0M89.4 337.4h0M49.5 464.8h0M97.2 267.2h0M32.3 178.0h0M82.5 167.2h0M95.6 353.9h0M86.1 445.2h0M76.4 393.8h0M111.0 444.0h0M44.0 251.4h0M73.6 567.6h0M40.9 183.3h0M57.0 220.7h0M119.8 397.1h0M16.2 376.0h0M65.3 671.0h0M42.7 455.2h0M75.6 570.2h0M114.7 304.5h0M38.4 163.1h0M42.1 208.0h0M37.8 176.6h0M47.2 717.5h0M99.2 345.6h0M31.3 30.2h0M69.2 675.8h0M71.0 733.1h0M85.0 465.4h0M87.2 341.7h0M47.2 314.6h0M75.6 570.3h0M85.9 440.6h0M86.1 444.6h0M90.7 315.6h0M66.7 728.7h0M30.1 172.3h0M30.9 478.0h0M34.6 320.8h0M38.0 201.5h0M55.8 821.1h0M35.3 354.7h0M40.3 160.3h0M68.9 739.1h0M74.8 520.9h0M88.8 277.1h0M102.5 317.3h0M22.9 368.4h0M45.7 175.9h0M88.7 728.0h0M68.2 819.2h0M85.0 469.1h0M35.4 258.3h0M46.1 208.2h0M65.6 738.1h0M73.6 521.5h0M40.4 56.3h0M106.0 457.2h0M47.5 718.0h0M48.1 533.5h0M58.5 62.4h0M85.4 548.3h0M36.4 384.5h0M47.2 717.3h0M47.2 716.2h0M102.6 704.4h0M47.2 715.7h0M49.4 467.3h0M65.3 670.0h0M81.1 685.8h0M107.0 280.4h0M46.5 712.0h0M49.4 464.8h0M47.3 717.9h0M59.5 734.7h0M84.8 358.9h0M103.5 317.0h0M97.6 181.5h0M108.0 210.4h0M46.9 315.1h0M67.8 674.4h0M107.8 210.5h0M90.1 470.2h0M66.7 214.1h0M45.8 236.2h0M98.7 182.6h0M38.7 251.3h0M40.3 56.8h0M50.1 220.4h0M86.9 341.6h0M30.0 475.8h0M43.7 39.0h0M90.1 362.8h0M114.0 409.6h0M98.6 409.6h0M111.1 193.8h0M33.2 397.4h0M41.7 519.1h0M49.3 421.5h0M69.7 826.4h0M99.0 346.4h0M46.8 315.6h0M98.8 345.3h0M85.1 350.6h0M94.7 354.9h0M96.6 150.0h0M76.2 394.4h0M105.6 310.8h0M108.6 310.0h0M115.9 304.1h0M29.4 177.9h0M40.4 523.3h0M90.2 690.2h0M88.4 669.6h0M62.5 213.5h0M96.7 181.2h0M89.7 335.5h0M96.8 726.2h0M105.5 711.4h0M26.2 396.5h0M88.3 313.6h0M29.1 180.0h0M69.5 739.0h0M104.6 462.0h0M108.6 308.8h0M51.3 127.7h0M94.3 464.9h0M104.1 540.7h0M108.4 309.6h0M115.0 204.6h0M44.2 198.8h0M35.0 251.6h0M102.0 546.7h0M39.8 220.1h0M49.0 195.8h0M51.7 533.6h0M55.6 205.2h0M85.2 470.4h0M27.3 23.1h0M46.5 712.4h0M56.0 821.4h0M94.6 347.8h0M30.0 475.4h0M40.6 330.8h0M65.5 671.7h0M85.0 466.2h0M85.0 465.0h0M85.9 441.4h0M101.2 323.4h0M103.9 462.4h0M50.5 121.9h0M98.6 389.8h0M37.8 357.9h0M44.4 223.8h0M49.8 727.4h0M115.2 290.2h0M31.5 170.4h0M36.1 353.3h0M89.9 362.4h0M90.8 402.8h0M115.1 290.2h0M44.5 225.3h0M77.9 572.3h0M115.3 290.3h0M59.0 734.3h0M100.3 567.4h0M115.0 290.1h0M21.7 364.1h0M49.9 432.6h0M68.7 40.0h0M84.9 467.0h0M88.3 669.6h0M102.8 462.1h0M106.9 436.3h0M38.6 217.7h0M47.6 313.9h0M51.1 172.7h0M53.0 730.0h0M89.3 470.0h0M89.7 672.9h0M96.1 149.3h0M37.4 394.3h0M49.5 532.6h0M104.1 312.7h0M112.9 439.3h0M104.0 313.4h0M33.9 200.8h0M41.4 343.3h0M45.9 447.3h0M46.0 447.3h0M102.6 544.5h0M31.9 215.5h0M71.1 678.0h0M30.8 232.9h0M32.9 161.4h0M33.2 179.8h0M49.4 727.2h0M49.4 727.1h0M66.6 213.9h0M78.5 389.5h0M99.7 411.6h0M103.1 540.4h0M107.2 309.9h0M111.6 305.4h0M30.2 476.5h0M32.1 460.9h0M108.9 409.8h0M73.5 567.6h0M98.4 389.0h0M112.7 438.5h0M39.1 178.0h0M43.7 237.4h0M62.0 823.0h0M89.6 166.1h0M90.2 471.1h0M43.4 159.2h0M96.9 181.5h0M63.0 494.1h0M84.4 313.7h0M84.9 467.3h0M90.7 675.8h0M106.8 281.3h0M47.7 718.9h0M104.4 461.8h0M110.1 306.9h0M30.3 476.7h0M80.5 399.9h0M88.7 670.5h0M110.5 306.6h0M47.9 718.4h0M61.4 823.2h0M114.9 289.5h0M38.2 201.5h0M40.5 383.6h0M53.8 532.8h0M73.0 567.1h0M83.5 157.3h0M85.3 170.7h0M89.5 165.8h0M102.6 541.2h0M109.4 409.2h0M89.4 166.5h0M92.1 406.9h0M110.5 306.5h0M49.4 722.4h0M59.3 734.2h0M106.7 281.3h0M33.4 397.4h0M38.1 383.7h0M49.5 467.3h0M76.5 665.5h0M77.6 518.7h0M102.3 545.5h0M108.0 210.6h0M44.2 251.2h0M66.4 703.9h0M75.2 569.0h0M103.0 540.7h0M64.4 737.6h0M99.9 271.3h0M101.2 323.6h0M114.9 289.6h0M53.1 729.8h0M92.4 243.6h0M37.6 347.0h0M41.3 348.1h0M42.0 519.1h0M43.3 159.1h0M78.2 390.2h0M84.9 467.2h0M93.4 243.7h0M102.9 274.9h0M111.0 209.7h0M41.3 335.9h0M47.0 714.0h0M52.8 729.6h0M34.3 325.6h0M43.0 381.3h0M87.5 342.0h0M39.1 221.5h0M107.2 191.8h0M33.4 397.3h0M42.4 138.9h0M54.9 203.2h0M108.5 309.9h0M48.0 158.6h0M101.4 543.0h0M108.6 309.4h0M42.1 379.8h0M51.7 727.6h0M67.6 671.0h0M101.7 542.9h0M104.9 211.8h0M42.4 138.7h0M84.7 356.3h0M99.0 387.0h0M43.0 368.5h0M53.8 532.7h0M75.1 569.1h0M79.3 672.2h0M91.3 407.9h0M93.9 145.0h0M107.1 309.7h0M74.5 568.9h0M38.0 393.6h0M56.1 531.4h0M75.2 569.1h0M84.4 313.6h0M89.6 163.3h0M89.9 163.5h0M91.0 313.6h0M92.7 243.8h0M115.1 294.8h0M26.9 184.0h0M38.1 393.6h0M53.0 200.8h0M75.1 569.1h0M77.2 155.9h0M95.9 353.5h0M101.0 325.3h0M101.1 325.2h0M101.3 325.1h0M101.4 325.1h0M104.3 312.2h0M88.9 286.9h0M92.0 319.8h0M101.5 325.0h0M40.7 251.0h0M40.7 251.1h0M26.8 184.0h0M26.8 184.0h0","d2":"M103.7 707.2h0M52.2 57.6h0M35.8 33.7h0M101.9 337.7h0M107.1 456.1h0M89.4 159.5h0M39.1 22.5h0M100.9 565.7h0M91.9 680.6h0M84.5 192.8h0M41.8 78.0h0M58.0 103.7h0M39.5 90.5h0M62.2 529.4h0M62.8 49.0h0M85.0 573.7h0M84.1 508.4h0M90.9 470.0h0M99.3 724.3h0M95.2 147.5h0M76.3 127.8h0M68.5 98.9h0M38.2 89.3h0M47.7 72.6h0M51.8 97.7h0M39.0 35.9h0M74.5 110.7h0M42.7 439.1h0M38.1 517.9h0M113.9 197.3h0M91.7 682.9h0M61.0 736.3h0M36.0 65.5h0M16.1 92.6h0M114.1 304.4h0M56.5 531.9h0M85.3 339.4h0M93.6 569.8h0M77.7 115.4h0M35.1 441.2h0M97.3 349.7h0M107.5 452.8h0M36.4 78.9h0M58.2 530.8h0M86.5 573.4h0M47.9 48.3h0M102.8 554.5h0M44.2 100.1h0M60.4 222.9h0M62.2 101.2h0M53.8 533.6h0M106.1 311.1h0M70.6 101.4h0M59.3 54.1h0M75.1 170.1h0M114.9 201.6h0M48.0 159.5h0M41.9 138.6h0M50.3 191.0h0M93.1 693.0h0M76.8 124.5h0M78.8 499.0h0M70.2 824.3h0M92.4 685.0h0M38.6 147.2h0M89.8 201.5h0M94.2 729.0h0M105.8 713.3h0M103.3 541.5h0M50.2 58.2h0M102.1 548.1h0M49.7 192.6h0M49.2 165.6h0M51.0 173.7h0M38.7 392.6h0M83.6 351.0h0M26.1 397.0h0M84.1 163.1h0M89.5 188.0h0M54.0 228.5h0M67.4 739.2h0M86.7 189.6h0M109.2 308.5h0M71.9 563.1h0M83.7 514.0h0M66.8 830.0h0M49.7 169.6h0M104.1 719.4h0M85.2 289.7h0M49.6 66.7h0M36.8 35.3h0M40.1 66.8h0M58.4 48.4h0M89.8 165.0h0M64.1 48.1h0M51.2 176.2h0M50.9 728.6h0M49.2 59.8h0M62.4 105.6h0M46.5 711.5h0M53.6 730.7h0M49.9 114.7h0M50.5 189.6h0M106.0 715.4h0M104.7 709.6h0M18.2 337.9h0M48.6 474.1h0M109.0 451.7h0M64.6 155.5h0M105.3 435.4h0M72.8 118.1h0M66.4 738.5h0M45.1 46.6h0M54.7 227.5h0M86.9 169.5h0M82.4 159.2h0M46.2 47.4h0M69.4 107.7h0M30.3 237.0h0M86.0 154.4h0M46.4 66.0h0M52.3 81.6h0M114.5 204.1h0M51.1 183.9h0M95.1 182.0h0M47.4 156.7h0M39.1 440.6h0M87.0 334.3h0M53.9 90.1h0M47.0 155.2h0M94.1 145.4h0M51.3 178.5h0M16.6 374.6h0M78.1 135.2h0M57.6 732.9h0M48.2 718.5h0M91.9 361.5h0M45.9 150.2h0M95.3 353.4h0M85.1 191.5h0M17.5 344.7h0M81.2 732.8h0M85.0 138.8h0M84.4 158.5h0M49.2 533.8h0M57.7 493.1h0M51.3 182.1h0M40.7 238.2h0M42.0 191.6h0M63.7 41.8h0M65.8 672.1h0M62.7 737.0h0M121.2 296.0h0M38.4 68.4h0M97.1 325.2h0M102.8 722.6h0M59.7 216.8h0M52.0 47.4h0M79.9 517.4h0M55.0 533.3h0M41.2 60.9h0M80.3 136.9h0M58.3 134.4h0M38.7 238.4h0M40.0 57.5h0M45.1 316.1h0M82.5 201.0h0M113.1 438.0h0M96.9 207.2h0M94.6 694.6h0M53.0 113.4h0M76.2 131.4h0M104.5 719.8h0M45.1 434.9h0M87.9 320.4h0M37.7 190.9h0M39.9 251.2h0M82.5 138.2h0M73.5 168.0h0M88.3 147.4h0M72.6 161.1h0M103.5 274.0h0M109.7 210.2h0M24.4 396.3h0M42.1 384.1h0M39.7 523.2h0M60.1 530.6h0M40.7 520.9h0M52.3 53.6h0M92.5 687.4h0M40.4 138.2h0M81.8 515.8h0M36.2 20.4h0M53.3 229.5h0M51.3 180.6h0M120.9 297.2h0M69.1 161.8h0M79.1 166.8h0M102.5 552.4h0M43.3 251.5h0M31.6 397.7h0M57.9 225.2h0M41.8 204.4h0M98.9 209.6h0M97.0 725.3h0M104.8 190.3h0M77.2 571.9h0M67.0 106.2h0M91.4 202.0h0M71.9 701.3h0M102.2 550.0h0M45.7 453.8h0M42.8 364.9h0M58.6 214.9h0M73.1 122.2h0M89.1 671.2h0M101.4 700.7h0M104.2 313.5h0M32.7 320.9h0M37.2 193.4h0M29.8 459.2h0M43.5 368.4h0M94.9 204.5h0M84.3 157.0h0M20.3 323.2h0M84.7 149.6h0M30.8 461.9h0M97.3 696.4h0M80.4 161.8h0M99.6 344.2h0M34.0 396.8h0M98.6 266.6h0M60.9 209.9h0M103.0 542.8h0M74.1 160.7h0M34.1 21.5h0M50.5 425.0h0M87.1 570.1h0M45.9 315.8h0M80.9 172.0h0M35.9 188.6h0M42.1 358.9h0M58.6 224.5h0M42.0 189.8h0M52.9 88.4h0M37.0 239.0h0M78.6 140.4h0M102.8 543.4h0M68.6 135.9h0M28.5 397.7h0M58.4 209.4h0M68.5 152.8h0M82.7 310.6h0M113.0 438.8h0M84.2 316.2h0M110.9 306.7h0M42.7 161.1h0M43.5 203.6h0M48.0 105.3h0M82.8 732.7h0M70.4 156.4h0M40.9 518.4h0M40.3 188.1h0M85.4 470.0h0M97.7 315.2h0M54.1 208.0h0M55.8 55.1h0M61.7 148.4h0M39.9 163.2h0M99.3 183.8h0M55.5 217.7h0M34.4 187.8h0M77.8 171.8h0M59.5 219.6h0M46.9 419.1h0M79.5 144.2h0M115.5 303.9h0M50.2 728.3h0M28.0 420.5h0M44.6 191.8h0M35.9 455.1h0M47.8 210.6h0M77.5 732.6h0M48.3 161.2h0M92.1 143.4h0M20.2 351.4h0M41.9 25.5h0M70.4 123.3h0M97.5 330.5h0M106.9 282.6h0M86.5 200.1h0M54.5 731.1h0M52.2 222.3h0M32.5 31.0h0M103.6 398.1h0M88.8 570.2h0M105.3 711.2h0M86.9 153.6h0M105.9 279.4h0M35.9 152.3h0M35.9 395.4h0M100.0 698.4h0M43.8 26.3h0M87.5 138.6h0M98.4 724.6h0M58.9 734.0h0M62.5 46.9h0M36.6 85.5h0M97.2 725.8h0M106.7 457.9h0M49.5 167.3h0","d3":"M74.2 737.0h0M102.7 321.5h0M102.8 560.9h0M56.5 823.2h0M40.8 479.6h0M90.8 789.9h0M105.3 538.8h0M63.0 831.4h0M70.6 821.0h0M64.6 57.0h0M94.9 243.6h0M71.1 42.0h0M53.9 70.4h0M68.9 50.2h0M91.4 730.7h0M90.9 324.1h0M100.4 342.3h0M58.0 43.0h0M75.1 167.0h0M95.7 324.5h0M29.8 397.7h0M99.7 325.0h0M55.3 66.3h0M69.3 36.2h0M89.9 140.2h0M102.0 339.9h0M52.2 75.8h0M46.4 703.8h0M46.0 708.5h0M59.3 63.1h0M99.0 568.3h0M59.0 828.7h0M44.6 78.7h0M35.4 481.4h0M46.5 252.6h0M42.5 297.8h0M101.5 341.7h0M72.2 105.3h0M88.5 322.5h0M96.2 153.5h0M87.0 572.4h0M76.7 119.2h0M47.1 713.0h0M60.7 830.2h0M46.4 29.6h0","atolls":[{"id":"HA","name":"Haa Alif","x":26.0,"y":15.6,"w":46.7,"h":36.4},{"id":"HDh","name":"Haa Dhaalu","x":31.1,"y":52.0,"w":38.4,"h":41.6},{"id":"Sh","name":"Shaviyani","x":51.9,"y":93.6,"w":41.5,"h":46.8},{"id":"N","name":"Noonu","x":67.5,"y":140.4,"w":41.5,"h":36.4},{"id":"R","name":"Raa","x":26.0,"y":135.2,"w":36.3,"h":72.8},{"id":"B","name":"Baa","x":26.0,"y":208.0,"w":41.5,"h":41.6},{"id":"Lh","name":"Lhaviyani","x":77.9,"y":176.8,"w":36.3,"h":41.6},{"id":"K","name":"Kaafu (Mal\u00e9)","x":72.7,"y":265.2,"w":51.9,"h":93.6},{"id":"AA","name":"Alif Alif","x":15.6,"y":291.2,"w":36.3,"h":57.2},{"id":"ADh","name":"Alif Dhaal","x":15.6,"y":348.4,"w":36.3,"h":57.2},{"id":"V","name":"Vaavu","x":77.9,"y":369.2,"w":46.7,"h":52.0},{"id":"M","name":"Meemu","x":83.1,"y":431.6,"w":31.1,"h":46.8},{"id":"F","name":"Faafu","x":20.8,"y":410.8,"w":31.1,"h":41.6},{"id":"Dh","name":"Dhaalu","x":20.8,"y":452.4,"w":31.1,"h":41.6},{"id":"Th","name":"Thaa","x":31.1,"y":494.0,"w":51.9,"h":52.0},{"id":"L","name":"Laamu","x":67.5,"y":520.0,"w":43.6,"h":57.2},{"id":"GA","name":"Gaafu Alif","x":36.3,"y":660.4,"w":67.5,"h":48.9},{"id":"GDh","name":"Gaafu Dhaalu","x":36.3,"y":709.3,"w":67.5,"h":39.5},{"id":"Gn","name":"Fuvahmulah","x":79.9,"y":777.9,"w":22.8,"h":25.0},{"id":"S","name":"Addu","x":49.8,"y":816.4,"w":26.0,"h":20.8}],"male":[99.7,324.7],"proj":[72.55,7.3,104.0,0.998342]};              // island dots + atoll boxes (OpenStreetMap via vai., boxes from hoonu.)
+const ISL = [["Vaadhoo",0.2137,73.2643,"GDh",10.289],["Hulhumalé",4.2084,73.539,"K",8.267],["Gan",1.9067,73.5398,"L",7.152],["Hithadhoo",-0.6155,73.0945,"S",6.734],["Maaenboodhoo",2.6881,72.9431,"Dh",6.074],["Fuvahmulah",-0.2948,73.4241,"Gn",5.009],["Isdhoo",2.1189,73.5644,"L",3.713],["Gan",-0.6945,73.1568,"S",3.341],["Hulhumeedhoo",-0.594,73.2296,"S",3.269],["Hanimaadhoo",6.7518,73.1719,"HDh",3.239],["Kaashidhoo",4.9572,73.4643,"Lh",2.857],["Filladhoo",6.896,73.2352,"HA",2.719],["Kulhudhuffushi",6.6233,73.0695,"HDh",2.554],["Baarah",6.8169,73.2132,"HA",2.517],["Gan",0.2745,73.4307,"GDh",2.413],["Thilafushi",4.1834,73.4254,"K",2.401],["Dhidhdhoo",6.8865,73.1089,"HA",2.176],["Gulhifalhu",4.1798,73.4714,"K",2.111],["Maamigili",3.4758,72.8366,"ADh",2.087],["Malé",4.1747,73.5102,"K",2.081],["Nolhivaram",6.6624,73.0823,"HDh",2.07],["Kelaa",6.9519,73.217,"HA",2.058],["Kendhikulhudhoo",5.9523,73.4158,"Sh",2.052],["Ras Male",4.0318,73.5327,"K",1.956],["Kumundhoo",6.5712,73.0525,"HDh",1.907],["Thinadhoo",0.5326,72.9971,"GA",1.869],["Kaadedhdhoo",0.4879,72.9933,"GA",1.82],["Nolhivaranfaru",6.6936,73.1207,"HDh",1.749],["Fonadhoo",1.8358,73.5038,"L",1.744],["Neykurendhoo",6.543,72.9798,"HDh",1.717],["Kudahuvadhoo",2.6707,72.8906,"Dh",1.671],["Goidhoo",4.8711,72.9977,"B",1.666],["Thoddoo",4.4369,72.959,"AA",1.631],["Milandhoo",6.2873,73.2451,"Sh",1.564],["Giraavaru Falhu",4.1989,73.4025,"K",1.505],["Maafaru",5.824,73.4766,"N",1.343],["Hithadhoo",1.7965,73.3883,"L",1.253],["Funadhoo",6.1542,73.289,"Sh",1.226],["Hoandedhdhoo",0.4441,73.0036,"GDh",1.22],["Vashahéra",-0.6826,73.1351,"S",1.214],["Mulhadhoo",7.0153,72.9973,"HA",1.21],["Kondey",0.4997,73.5484,"GA",1.195],["Finey",6.7459,73.0531,"HDh",1.192],["Hoarafushi",6.9759,72.8952,"HA",1.161],["Ras Male",4.0529,73.5315,"K",1.161],["Muli",2.9141,73.5815,"M",1.159],["Manadhoo",5.7665,73.4112,"N",1.119],["Uligan",7.0841,72.927,"HA",1.101],["Kaadedhdhoo",1.8609,73.5217,"L",1.096],["Villingili",0.7554,73.4356,"GA",1.095],["Naifaru",5.4466,73.3641,"Lh",1.081],["Vaikaradhoo",6.5499,72.9531,"HDh",1.076],["Goidhoo",6.4301,72.9302,"HDh",1.019],["Thimarafushi",2.2095,73.1489,"Th",1.006],["Mahafai",6.8291,73.1549,"HA",1.003],["Kunahandhoo",1.784,73.3682,"L",1.0],["Fahala",2.4116,73.3599,"Th",0.993],["Kolhufushi",2.7806,73.4259,"M",0.953],["Maavarulu",0.3351,73.5067,"GDh",0.952],["Landhoo",5.8813,73.4667,"N",0.934],["Ekasdhoo",6.0708,73.2844,"Sh",0.932],["Feevah",6.3491,73.2101,"Sh",0.924],["Kanditheemu",6.4409,72.9175,"HDh",0.921],["Keylakunu",6.6022,73.0093,"HDh",0.92],["Feydhoo",6.3604,73.0486,"HDh",0.911],["Ihavandhoo",6.9549,72.9258,"HA",0.903],["Maakandoodhoo",6.2351,73.2675,"Sh",0.902],["Magoodhoo",3.0777,72.961,"F",0.856],["Kandoodhoo",2.3205,72.917,"Th",0.836],["Selhlhifushi",5.4033,73.6472,"Lh",0.833],["Kooddoo",0.7336,73.4331,"GA",0.805],["Fiyoaree",0.2205,73.1371,"GDh",0.796],["Naagoashi",6.6705,72.8964,"HDh",0.781],["Makunudhoo",6.4091,72.7054,"HDh",0.773],["Thulusdhoo",4.3734,73.6485,"K",0.77],["Veymandoo",2.1859,73.0945,"Th",0.759],["Gaadhoo",1.8214,73.4517,"L",0.741],["Farukolhu",6.19,73.2979,"Sh",0.739],["Nilandhoo",3.0573,72.8881,"F",0.738],["Maafushi Island",3.9378,73.4874,"K",0.727],["Mulah",2.9464,73.5851,"M",0.715],["Vaikaramuraidhoo",6.5415,72.9009,"HDh",0.694],["Medhoo",1.7861,73.3828,"L",0.691],["Mulidhoo",6.8355,73.0114,"HA",0.688],["Berasdhoo",1.9683,73.5403,"L",0.686],["Bileffahi",6.3379,72.9757,"HDh",0.68],["Dharavandhoo",5.1567,73.1316,"B",0.677],["Foakaidhoo",6.3267,73.1491,"Sh",0.663],["Kinbidhoo",2.1694,73.068,"Th",0.656],["Himmafushi",4.3085,73.5714,"K",0.652],["Hondaafushi",6.7796,73.1207,"HDh",0.646],["Velidhoo",5.6641,73.2736,"N",0.644],["Fainuaadhamhuraa",5.3619,73.6568,"Lh",0.627],["Hulhudhuffaaru",5.766,73.0118,"R",0.619],["Alifushi",5.9672,72.9531,"R",0.613],["Fainu",5.4634,73.0342,"R",0.611],["Nilandhoo",0.6365,73.4465,"GA",0.602],["Vilufushi",2.5023,73.3092,"Th",0.595],["Herathera",-0.626,73.2259,"S",0.593],["Maamendhoo",0.7133,73.4396,"GA",0.592],["Maafilaafushi",5.3629,73.415,"Lh",0.585],["Gadhdhoo",0.2901,73.4575,"GDh",0.585],["Gemanafushi",0.4418,73.5687,"GDh",0.581],["Dhanbidhoo",2.0937,73.5453,"L",0.575],["Theefaridhoo",6.7402,73.0335,"HDh",0.572],["Maabaidhoo",2.0296,73.5337,"L",0.563],["Kinolhas",5.4485,73.0289,"R",0.563],["Ifuru",5.7079,73.0239,"R",0.561],["Dhuvaafaru",5.6298,73.0411,"R",0.561],["Dhigurah",3.5253,72.923,"ADh",0.56],["Sun Island",3.4831,72.8015,"ADh",0.544],["Dhigurah",5.7317,73.3597,"N",0.54],["Hinnavaru",5.4924,73.4118,"Lh",0.54],["Eydhafushi",5.1025,73.0705,"B",0.537],["Felivaru",5.4771,73.3855,"Lh",0.53],["Huraa",4.3338,73.602,"K",0.53],["Maavah",1.8859,73.2425,"L",0.527],["Madifushi",2.3573,73.3559,"Th",0.527],["Villingili",-0.6809,73.1938,"S",0.519],["Ungoofaaru",5.6693,73.0291,"R",0.515],["Reethi Rah",4.5145,73.3703,"K",0.508],["Kunburudhoo",6.6585,73.0275,"HDh",0.502],["Huvahandhoo",6.9605,72.9049,"HA",0.502],["Hirinaidhoo",6.6581,72.9364,"HDh",0.501],["Utheemu",6.8349,73.1125,"HA",0.497],["Medhufaru",5.7138,73.415,"N",0.497],["Muraidhoo",6.8378,73.1673,"HA",0.489],["Maakurathu",5.6062,73.0434,"R",0.482],["Nadellaa",0.2941,73.0403,"GDh",0.482],["Hirimaradhoo",6.7249,73.0237,"HDh",0.473],["Madaveli",0.4591,72.9983,"GDh",0.468],["Medhukuburudhoo",6.197,73.0304,"Sh",0.467],["Inguraidhoo",5.4769,73.0368,"R",0.466],["Dhiyadhoo",0.4766,73.5588,"GDh",0.464],["Feridhoo",4.0511,72.7255,"AA",0.464],["Kandima Maldives",2.741,73.0177,"Dh",0.461],["Veyvah",2.9564,73.6,"M",0.457],["Dhiggaru",3.1138,73.564,"M",0.454],["Lhaimagu",6.1641,73.2513,"Sh",0.452],["Fares Maathodaa",0.1989,73.1897,"GDh",0.448],["Maarandhoo",6.8524,72.984,"HA",0.443],["Kunfunadhoo",5.1126,73.0771,"B",0.442],["Vattaru",5.6698,73.3869,"N",0.438],["Thakandhoo",6.8445,72.9954,"HA",0.435],["Narudhoo",6.2646,73.2181,"Sh",0.432],["Thulhaadhoo",5.0214,72.8415,"B",0.425],["Lhohi",5.8158,73.3778,"N",0.421],["Kurinbi",6.6655,72.9967,"HDh",0.418],["Maavaidhoo",6.5156,73.054,"HDh",0.416],["Maabinhuraa",5.3371,73.6527,"Lh",0.415],["Kotafuri",5.5316,73.042,"R",0.411],["Kuredu Island",5.5498,73.4663,"Lh",0.411],["Angolhitheemu",5.7929,73.0064,"R",0.408],["Dharanboodhoo",3.0631,72.9266,"F",0.403],["Noomaraa",6.4341,73.0692,"HDh",0.398],["Rasgetheemu",5.8073,73.0031,"R",0.397],["Maalhendhoo",5.9022,73.4561,"N",0.395],["Kudakurathu",5.5832,73.0443,"R",0.393],["Mandhoo",3.6981,72.7097,"ADh",0.393],["Rathafandhoo",0.2527,73.1049,"GDh",0.386],["Vaadhoo",5.8554,72.9923,"R",0.382],["Guraidhoo",3.9017,73.4678,"K",0.382],["Madivaru",5.4588,73.3697,"Lh",0.381],["Maalhos",3.9859,72.7189,"AA",0.38],["Magoodhoo",5.7762,73.3624,"N",0.366],["Omadhoo",2.1677,73.0241,"Th",0.361],["Burunee",2.5587,73.106,"Th",0.361],["Innamaadhoo",5.5494,73.044,"R",0.359],["Maamaduvvari",5.0093,72.942,"B",0.352],["Meedhoo",5.4581,72.9548,"R",0.351],["Vashafaru",6.8984,73.1636,"HA",0.351],["Kolamaafushi",0.8374,73.184,"GA",0.351],["Meeru Island Resort",4.4542,73.7169,"K",0.345],["Vilimale'",4.1735,73.4848,"K",0.328],["Kanduhulhudhoo",0.3515,73.5399,"GDh",0.327],["Kihaadhoo",5.2153,73.1247,"B",0.327],["Dhonakulhi",6.8442,73.0504,"HA",0.324],["Guraidhoo",2.325,73.3198,"Th",0.324],["Elaa",2.1725,73.08,"Th",0.324],["Nellaidhoo",6.7147,72.9469,"HDh",0.322],["Keekimini",6.0074,73.112,"Sh",0.317],["Hithaadhoo",5.0075,72.9231,"B",0.314],["Naavaidhoo",6.7471,72.9348,"HDh",0.314],["Kanifushi",5.3677,73.3447,"Lh",0.313],["Raimmandhoo",3.0886,73.6394,"M",0.308],["Lhossalafushi",5.3073,73.4829,"Lh",0.306],["Dhaandhoo",0.621,73.4615,"GA",0.303],["Maroshi",6.2097,73.0606,"Sh",0.302],["Maaungoodhoo",6.0365,73.2837,"Sh",0.301],["Bileddhoo",3.1183,72.9841,"F",0.298],["Ufulandhoo",5.4643,72.9134,"R",0.297],["Fulhadhoo",4.8847,72.9347,"B",0.294],["Didhdhoo",5.6846,73.2577,"N",0.286],["Kudafari",5.8828,73.4003,"N",0.285],["Hulhumeedhoo",5.7512,73.2494,"N",0.284],["Olhuvelifushi",5.2784,73.6069,"Lh",0.281],["Fenfushi",3.4893,72.7845,"ADh",0.28],["Dhangethi",3.6072,72.9558,"ADh",0.279],["Hirilandhoo",2.2697,72.9319,"Th",0.278],["Fonaddoo",2.1984,73.1286,"Th",0.277],["Vandhoo",2.2916,72.9419,"Th",0.277],["Faridhoo",6.7848,73.054,"HDh",0.276],["The Residence Maldives at Dhigurah",0.6908,73.4413,"GA",0.276],["Dhiyamigili",2.3404,73.3381,"Th",0.27],["Thuraakunu",7.104,72.8987,"HA",0.27],["Maaddoo",5.0929,73.0629,"B",0.269],["Rasmaadhoo",5.5632,73.0438,"R",0.268],["Dhiffushi",4.4421,73.7141,"K",0.267],["Foddhoo",5.7438,73.2159,"N",0.266],["Maakurandhoo",5.6966,73.3119,"N",0.263],["Kalaidhoo",1.9886,73.5369,"L",0.263],["Fehendhoo",4.8822,72.9674,"B",0.261],["Ariadhoo",3.4756,72.8548,"ADh",0.26],["Maalhos",5.1348,73.1078,"B",0.259],["Maarikilu",5.3347,72.9524,"R",0.257],["މަޑުއްވަރީ",5.285,73.5024,"Lh",0.256],["Menthandhoo",0.3264,73.4845,"GDh",0.256],["Madhiriguraidhoo",5.4699,73.5596,"Lh",0.255],["Faés",1.8014,73.2937,"L",0.251],["މާކޯ",5.3575,73.4301,"Lh",0.244],["Dhevvadhoo",0.5567,73.2426,"GA",0.243],["Mandoo",2.0112,73.5344,"L",0.24],["Bandidhoo",2.9365,72.9905,"Dh",0.24],["Omadhoo",3.7917,72.9624,"ADh",0.235],["Finolhas",5.2337,73.1141,"B",0.235],["Kanbaalifaru",6.1247,73.2545,"Sh",0.233],["Maamutaa",0.8462,73.4083,"GA",0.233],["Lankanfinolhu",4.2858,73.554,"K",0.232],["Ukulhas",4.2149,72.8645,"AA",0.23],["Furaveri",5.4406,72.908,"R",0.23],["Maadheli",2.8841,72.8374,"Dh",0.228],["Mahibadhoo",3.7572,72.9689,"ADh",0.228],["Kurendhoo",5.3339,73.464,"Lh",0.227],["Miladhoo",5.7904,73.3624,"N",0.225],["Mathiveri",4.1921,72.7457,"AA",0.224],["Hulhudheli",2.8584,72.8468,"Dh",0.221],["Iru Fushi Maldives",5.7444,73.3242,"N",0.219],["Gulhi",3.9904,73.5095,"K",0.219],["Didhdhoo",3.4846,72.8776,"ADh",0.218],["Gaafaru",4.7365,73.4999,"K",0.218],["Kamadhoo",5.2819,73.1369,"B",0.217],["Hulhiyandhoo",2.0808,73.542,"L",0.216],["Holhudhoo",5.7551,73.2632,"N",0.216],["Vangaaru",7.0933,72.8783,"HA",0.214],["Filitheyo",3.2131,73.0368,"F",0.214],["Maamendhoo",1.8183,73.389,"L",0.214],["Rasdhoo",4.263,72.9917,"AA",0.213],["Kandoodhoo",5.6465,73.3295,"N",0.212],["Maduvvaree",5.4865,72.896,"R",0.211],["Hangnaameedhoo",3.8495,72.9552,"ADh",0.208],["Hibalhidoo",5.1415,73.1147,"B",0.207],["Dhigali",5.4751,72.9545,"R",0.207],["Neyo",6.4503,73.0598,"HDh",0.207],["Thunburi",2.0751,73.5403,"L",0.205],["Dhiffushi",3.4755,72.8244,"ADh",0.205],["Landaa Giraavaru",5.2864,73.1121,"B",0.204],["Velaa Private Island",5.8311,73.2094,"N",0.204],["Kodhipparu Falhu",4.3136,73.3468,"K",0.204],["Madifushi",3.0809,73.6386,"M",0.203],["Hudhuranfushi",4.3509,73.6181,"K",0.201],["Maanenfushi",5.751,72.9612,"R",0.199],["Anhenunfushi",5.342,72.9687,"R",0.198],["Gaakoshinbi",6.2871,73.0124,"Sh",0.198],["Kakolhas",2.3154,72.9438,"Th",0.195],["Filaidhoo",5.4918,72.9382,"R",0.193],["Kurali",2.7804,73.3721,"M",0.193],["Bandos",4.2695,73.4914,"K",0.192],["Kudarikilu",5.3003,73.0713,"R",0.191],["Hunadu",6.7698,73.0875,"HDh",0.191],["Lun'boakandhoo",5.7306,72.9343,"R",0.189],["Kanuhuraa",5.5325,73.5065,"Lh",0.189],["Mudhdhoo",5.2067,73.0848,"B",0.186],["Fasmendhoo",5.4942,72.8817,"R",0.185],["Raafushi",5.6477,73.299,"N",0.185],["Dhonfanu",5.1881,73.1227,"B",0.183],["Feeali",3.2701,73.0016,"F",0.181],["Villingilimathidhahuraa",4.3775,73.6627,"K",0.18],["Himithi",3.2568,72.8197,"F",0.178],["Adaaran Select Meedhupparu",5.4559,72.98,"R",0.178],["Rinbudhoo",2.9244,72.8954,"Dh",0.177],["Kendhoo",5.2754,73.0103,"B",0.175],["Gaaun'dhoodhoo",5.7497,73.0156,"R",0.174],["Himandhoo",3.9208,72.745,"ADh",0.168],["Madulu",7.0548,72.9536,"HA",0.167],["Firun'baidhoo",6.1145,73.2277,"Sh",0.166],["ދިއްދޫ",5.3762,73.3829,"Lh",0.165],["Horubadhoo",5.1625,73.0532,"B",0.164],["Maafinolhu",7.0022,72.8627,"HA",0.161],["Felidhoo",3.4719,73.5475,"V",0.161],["Olhuveli",1.817,73.405,"L",0.161],["Capella Maldives",4.6138,73.5701,"K",0.159],["Didhoofinolhu",3.4984,72.8956,"ADh",0.159],["Mahaddhoo",0.5845,73.5128,"GA",0.158],["Berinmadhoo",7.0471,72.9716,"HA",0.158],["Henbadhoo",5.9677,73.393,"Sh",0.157],["Alidhoo",6.849,73.1522,"HA",0.153],["Kakaaeriyadhoo",6.4781,72.9025,"HDh",0.153],["Naalaafushi",2.8969,73.5773,"M",0.151],["Ungulu",5.691,73.0265,"R",0.15],["Vakkaru",5.1334,72.9104,"B",0.15],["Mendhoo",5.175,72.9955,"B",0.149],["Kudalhaimendhoo",6.0147,73.2973,"Sh",0.147],["Manafaru",6.997,72.9402,"HA",0.147],["Haru Haru",3.8504,73.4552,"K",0.146],["Holiday Inn Resort Kandooma Maldives",3.9036,73.4737,"K",0.146],["Orivaru",5.8021,73.2974,"N",0.145],["Bileitheyrahaa",2.0568,73.5359,"L",0.144],["Maduvvaree",3.1046,73.5732,"M",0.143],["Coco Palm Dhuni Kolhu",5.0393,72.8818,"B",0.143],["Thuvaru",2.8984,73.3793,"M",0.142],["Kanifinolhu",4.3435,73.6083,"K",0.141],["Kihaadhuffaru",5.191,73.1323,"B",0.14],["Kottefaru",5.51,73.0414,"R",0.138],["Kihavah huravalhi",5.2965,73.0568,"B",0.137],["The Marina at Crossroads Maldives",4.1242,73.4631,"K",0.137],["Gaadhiffushi",2.253,73.2133,"Th",0.137],["Maguhdhuvaa",0.278,73.3566,"GDh",0.135],["Fulidhoo",3.6803,73.4158,"V",0.135],["Hukurudhoo",3.5705,72.7189,"ADh",0.135],["Bodufinolhu",3.8576,73.4566,"K",0.135],["Meedhoo",2.9984,73.0068,"F",0.135],["Kuda-funafaru",5.8847,73.3779,"N",0.135],["Hirubadhoo",6.1879,73.2455,"Sh",0.133],["Loafaru",5.7861,73.276,"N",0.132],["Vihamanaafushi",4.2264,73.5197,"K",0.132],["Furanafushi",4.2496,73.5454,"K",0.132],["Faadhoo",5.4319,73.631,"Lh",0.131],["Undoodhoo",5.2745,73.0425,"B",0.131],["Funadhoo",5.2748,73.0331,"B",0.131],["Foththeyobodufushi",3.4554,73.7585,"V",0.13],["Thinadhoo",3.4878,73.5387,"V",0.13],["Gaamathikulhudhoo",7.0388,72.9852,"HA",0.126],["Hotel Riu Atoll",2.688,72.8595,"Dh",0.125],["Medhafushi",7.0107,72.9346,"HA",0.124],["Kudafushi",1.7886,73.3317,"L",0.124],["Fari Campus",4.5948,73.5854,"K",0.122],["Keyodhoo",3.4621,73.55,"V",0.122],["Joali being Bodufushi",5.5077,72.9688,"R",0.12],["Bodufolhudhoo",4.1858,72.7736,"AA",0.119],["Amingiri Resort",4.25,73.3666,"K",0.119],["Innafinolhu",7.0732,72.8108,"HA",0.118],["Kandholhudhoo",5.6188,72.8551,"R",0.116],["Gallandhoo",6.9471,72.983,"HA",0.116],["Vaanee",2.7255,73.0032,"Dh",0.115],["Dheburidheythereyvaadhoo",5.4008,72.9913,"R",0.114],["Fares",5.2321,72.8776,"B",0.114],["Funamadua",0.5338,73.1902,"GA",0.113],["TUI Blue Romance Island",3.8474,73.4601,"V",0.112],["Fonimagoodhoo",5.2552,73.1634,"B",0.112],["Maalefushi",2.3105,73.2981,"Th",0.111],["Amari Havodda Maldives",0.5406,73.0953,"GA",0.11],["Thilamaafushi",5.2733,73.5872,"Lh",0.11],["Ookolhufinolhu",5.2823,73.6233,"Lh",0.11],["Komandoo",6.054,73.0541,"Sh",0.11],["Feydoofinolu",4.213,73.4847,"K",0.11],["Innahura",5.35,73.654,"Lh",0.11],["Aarah",5.4475,72.9411,"R",0.11],["JOALI Maldives",5.6081,72.9526,"R",0.109],["Kothaifaru",5.525,72.8424,"R",0.109],["Maahuraa",2.799,73.4325,"M",0.108],["Vilamendhoo Island Resort & Spa",3.6338,72.9586,"ADh",0.108],["Lankanfushi",4.2952,73.5584,"K",0.108],["Thinhuraa",2.7801,73.0255,"Dh",0.106],["Olhugiri",2.5058,73.256,"Th",0.104],["Maausfushi",2.8042,73.434,"M",0.103],["Kuredhivaru",5.8753,73.3432,"N",0.103],["Lhohi",5.3216,73.4728,"Lh",0.102],["Dhururehaa",2.1691,73.0124,"Th",0.101],["Medhufushi",2.8872,73.5758,"M",0.101],["Dhiththudi",2.7667,73.4213,"M",0.1],["Velidhu",4.1947,72.8189,"AA",0.1],["Aloofushi",2.9332,72.9609,"Dh",0.1],["Kanufushi",5.0117,72.9518,"B",0.099],["Biyadhoo",3.9222,73.4564,"K",0.098],["Fenfushi",3.4953,72.7594,"ADh",0.098],["Vommuli",2.9114,72.8661,"Dh",0.098],["Vagaru",6.0895,73.2038,"Sh",0.097],["Bodu",5.008,72.8574,"B",0.097],["Bolifushi",4.0972,73.4001,"K",0.097],["Savaaheli",-0.6811,73.1262,"S",0.096],["Randheli",5.692,73.341,"N",0.096],["Mahufuri",2.8195,73.4444,"M",0.096],["Kudafushi",5.5106,72.9804,"R",0.095],["Huruvalhi",5.5212,73.4418,"Lh",0.094],["Uddhoo",2.9706,72.9907,"F",0.093],["Madivaru",4.5005,73.3684,"K",0.093],["Rangali Finolhu",3.6181,72.7234,"ADh",0.092],["InterContinental Maldives Resort",5.3599,72.9194,"R",0.09],["Fonagaadhoo",2.1151,73.5414,"L",0.09],["Han'dahaa",0.5057,73.4539,"GA",0.088],["Helengeli Island",4.6346,73.5639,"K",0.088],["Fihalhohi",3.8773,73.3671,"K",0.088],["Kunata",0.4627,73.1547,"GDh",0.087],["Migoodhoo",6.2287,73.2412,"Sh",0.085],["Gaathurehaa",2.168,73.0154,"Th",0.085],["Velassaru",4.1214,73.4368,"K",0.085],["Ruththibirah",2.1692,73.0544,"Th",0.085],["Maadhoo",3.872,73.4588,"K",0.084],["Olhutholhu",1.788,73.3518,"L",0.084],["OBLU XPERIENCE AILAFUSHI",4.3063,73.506,"K",0.083],["Hiriyanfushi",2.7122,72.988,"Dh",0.083],["Kuda Huraa",4.3282,73.5977,"K",0.083],["Dhoores",2.9174,72.8841,"Dh",0.082],["Ismehela Hera",-0.5794,73.217,"S",0.082],["Velavaru",2.9797,73.0159,"F",0.081],["Boduhuthi",4.431,73.3843,"K",0.081],["Waldorf Astoria Maldives Ithaafushi",4.0144,73.3826,"K",0.081],["Kudafares",1.7991,73.3013,"L",0.081],["Hard Rock Hotel Maldives",4.1238,73.4728,"K",0.08],["Bokaifushi",1.999,73.5349,"L",0.08],["Gaalee",2.5463,73.1544,"Th",0.079],["Havoddaa",0.5235,73.0744,"GA",0.079],["Dhekunuboduveli",2.8261,73.4527,"M",0.078],["Dhigu",3.9725,73.5021,"K",0.078],["Kanuhuraa",4.3192,73.5911,"K",0.078],["Guraidhoo",1.9086,73.2549,"L",0.077],["Alimatha",3.5938,73.498,"V",0.077],["Hulhimendhoo",1.8228,73.3942,"L",0.076],["Neyo",5.4925,73.0389,"R",0.076],["Gasfinolhu",4.3614,73.6264,"K",0.075],["Faarufushi",5.7679,72.9655,"R",0.075],["Kiraidhoo",2.7876,73.0258,"Dh",0.075],["Olhahali",4.6901,73.451,"K",0.075],["Hakuraahuraa",2.854,73.5386,"M",0.075],["Rakeedhoo",3.315,73.4699,"V",0.074],["Kandahalagala",0.2253,73.2167,"GDh",0.074],["Mayyaafushi",5.4426,73.607,"Lh",0.074],["Maamin'gili",5.6511,72.8848,"R",0.072],["Vadinolhu",2.0177,73.359,"L",0.072],["Thumbafushi",4.5897,73.5892,"K",0.072],["Fuggiri",5.7242,72.8535,"R",0.071],["Huruvalhi",5.3921,72.979,"R",0.071],["Akirifushi",4.6377,73.4016,"K",0.071],["Hirinaidhoo",6.7019,72.9482,"HDh",0.071],["Veligandu",4.2985,73.0116,"AA",0.07],["Maagodirehaa",0.5063,72.99,"GA",0.069],["Fushi",2.1931,72.9683,"Th",0.069],["Villivaru",3.9144,73.4558,"K",0.068],["Thilabolhufushi",2.7551,73.0224,"Dh",0.068],["Huruelhi Island",3.5443,72.7199,"ADh",0.068],["Baglioni Resort Maldives",2.9476,72.9145,"Dh",0.066],["Mahakanfushi",1.9587,73.5405,"L",0.066],["Lun'dhufushi",5.6441,72.9866,"R",0.066],["Dhebaidhoo",2.7936,73.026,"Dh",0.066],["Meedhuffushi",3.0034,73.0004,"F",0.065],["Ziyaraifushi",4.5327,73.3725,"K",0.065],["Faandhoo",2.9627,72.9468,"F",0.065],["Lhohi",2.9569,72.9854,"F",0.065],["SAii Lagoon Maldives, Curio Collection by Hilton",4.1203,73.4684,"K",0.065],["Mathidhoo",2.347,73.3429,"Th",0.065],["Falhumaafush",0.6718,73.4385,"GA",0.064],["Rahadhoo",0.4969,72.9895,"GA",0.064],["Moofushi",3.8848,72.7273,"ADh",0.063],["Kashidhoo",5.2972,72.9687,"B",0.063],["Dream Island",3.852,73.4602,"K",0.063],["Hirundhoo",5.2172,73.1536,"B",0.062],["Miriandhoo",5.0632,73.0312,"B",0.062],["Lily Beach Resort & Spa",3.6537,72.954,"ADh",0.062],["Maakaulhuveli",1.7882,73.3388,"L",0.061],["Vavvaru",5.4171,73.3543,"Lh",0.061],["Than'burudhoo",5.7165,73.2347,"N",0.06],["Buri",3.343,73.5215,"V",0.06],["Madoogali",4.0963,72.7528,"AA",0.059],["Mulikado",-0.6589,73.217,"S",0.059],["Kunburudhoo",3.7756,72.9249,"ADh",0.059],["Naraka",2.1874,72.9748,"Th",0.059],["Naibukaloabodufushi",2.7665,73.0241,"Dh",0.059],["Lankanfinolhu",4.2829,73.5566,"K",0.059],["Uthurumaafaru",5.6699,72.8457,"R",0.058],["Aarah",4.2299,73.4943,"K",0.058],["Girifushi",4.3183,73.579,"K",0.058],["Matheerah",7.0277,72.8189,"HA",0.057],["Kannigilla",0.4492,72.9984,"GDh",0.057],["ދެރުއްފިނޮޅު",5.3245,73.6472,"Lh",0.057],["Madhirivaadhoo",5.2686,73.1612,"B",0.057],["Muthaafushi",5.0787,72.8783,"B",0.057],["Ellaidhoo",4.0063,72.9492,"AA",0.056],["Dhigufaruvinagandu",5.3525,72.9904,"R",0.056],["Fenfushi",5.3824,72.9025,"R",0.056],["Maarandhoo",0.5866,73.0934,"GA",0.055],["Embudu",4.084,73.5123,"K",0.055],["Milaidhoo",5.2671,73.1285,"B",0.054],["Dhoonidhoo",4.197,73.5139,"K",0.054],["Funadhoo",4.1837,73.518,"K",0.054],["Thiladhoo",5.2623,73.1553,"B",0.053],["Embudhu Finolhu",4.1027,73.5255,"K",0.053],["Aarah",3.4991,73.5298,"V",0.053],["Dhakandhoo",5.2485,72.8937,"B",0.053],["Rangali",3.6162,72.7165,"ADh",0.052],["Hathifushi",7.0201,72.8308,"HA",0.052],["Fenfuraaveli",2.7937,73.4282,"M",0.052],["Vakarufalhi",3.5787,72.9019,"ADh",0.051],["Hotel Riu Palace Maldivas",2.6964,72.8512,"Dh",0.051],["Halaveli",4.0388,72.9196,"AA",0.051],["Komandoo",5.4934,73.4242,"Lh",0.051],["Kodhipparu",4.2595,73.3799,"K",0.051],["Uvadhevifushi",1.9791,73.5374,"L",0.05],["Cocoa Island",3.9178,73.4695,"K",0.05],["Kaaddoo",2.2821,73.2546,"Th",0.049],["Fushifaru",5.4913,73.5149,"Lh",0.049],["Vabbinfaru",4.3097,73.4239,"K",0.049],["Bodumaabulhali",1.8492,73.2555,"L",0.049],["Ugulufinolhu",6.9713,72.9013,"HA",0.049],["Rannalhi",3.9033,73.358,"K",0.049],["Nika Island",4.1812,72.7669,"AA",0.048],["Kattalafushi",6.5665,72.983,"HDh",0.048],["Hulhimendhoo",0.7034,73.4402,"GA",0.048],["Angaga Island Resort",3.6522,72.822,"ADh",0.047],["Minimasgali",2.7503,72.8876,"Dh",0.046],["Baros",4.2847,73.4272,"K",0.045],["Fesdhoo",4.0069,72.8112,"AA",0.045],["Minimasgali",3.2428,72.8356,"F",0.044],["Kuda Bandos",4.2638,73.4999,"K",0.044],["Veliganduhuraa",3.9673,73.5054,"K",0.044],["Kandaru",2.0496,73.5323,"L",0.043],["Nakachcchaafushi",4.3684,73.3701,"K",0.043],["Rah Gili Maldives",3.8121,73.4113,"V",0.043],["Kandu Oiy Giri",4.2579,73.5405,"K",0.042],["Velifinolhu",6.994,72.8751,"HA",0.042],["Boduhuraa",1.7811,73.355,"L",0.042],["Hulhudhoo",5.2747,73.0251,"B",0.041],["Machchafushi",3.5937,72.8833,"ADh",0.041],["Thudufushi",3.7862,72.731,"ADh",0.041],["Bathalaa",5.3538,73.0692,"R",0.041],["Kalhudheyfushi",2.2952,73.2768,"Th",0.041],["Hurasdhoo",3.6668,72.7747,"ADh",0.041],["Kagi Maldives Spa Island",4.677,73.5012,"K",0.041],["Ithaafushi. The private island by a Waldorf Astoria",4.0088,73.4035,"K",0.04],["Haadhoo",0.4522,72.9998,"GDh",0.04],["Maagulhi",2.5384,73.1795,"Th",0.04],["Weligandu",2.3656,72.9091,"Th",0.04],["Hulhuvehi",2.8566,73.0253,"Dh",0.04],["Maahera",-0.595,73.0904,"S",0.04],["Kolhufushi",2.3649,73.3631,"Th",0.039],["Aidhoo",5.1872,73.1634,"B",0.039],["Dhandhoo",5.2359,73.1685,"B",0.039],["Fenboahuraa",2.0608,73.5365,"L",0.039],["Kudarah",3.5739,72.9107,"ADh",0.039],["Lhavaddoo",2.3057,73.2915,"Th",0.039],["Thanburudhoo",4.316,73.5842,"K",0.039],["OBLU SELECT LOBIGILI",4.308,73.5008,"K",0.038],["Gasfinolhu",1.9524,73.5401,"L",0.037],["Arilundhoo",5.6601,72.9576,"R",0.037],["Kuredhdhoo",5.6401,72.8948,"R",0.037],["Kudhiboli",3.6366,73.365,"V",0.037],["Ranfinolhu",3.6111,72.7275,"ADh",0.036],["Giraavaru Falhu",4.2003,73.4128,"K",0.036],["Munyafushi",1.9893,73.3092,"L",0.036],["Mushimasgali",3.9588,72.9133,"AA",0.036],["Hulhiyanfushi",2.2597,73.219,"Th",0.036],["Hanifaru",5.1827,73.1331,"B",0.036],["Vilin'gili",5.3766,72.9543,"R",0.035],["Innafushi",3.7974,72.7327,"ADh",0.035],["Bodutaru Island",5.5291,72.8067,"R",0.035],["Maayafushi",4.0735,72.8876,"AA",0.034],["Gaavelifaru",5.4851,73.4037,"Lh",0.034],["Kanamana",6.7053,72.8994,"HDh",0.033],["Bathala",4.0703,72.9457,"AA",0.033],["Hembadhu",4.4817,73.3931,"K",0.033],["Makunudu Island",4.5425,73.4058,"K",0.033],["Faruhulhudhoo",0.8743,73.2552,"GA",0.033],["Asdhu",4.4665,73.6617,"K",0.033],["Dhekunuvinagandu",1.8216,73.2744,"L",0.032],["Kan'doogan'du",5.7808,72.8761,"R",0.032],["Kaafénaa",0.517,72.9917,"GA",0.032],["Fonidhaani",2.3012,73.2852,"Th",0.032],["Athuruga",3.8872,72.8163,"ADh",0.032],["Kudafinolhu",6.9894,72.8839,"HA",0.031],["Naladhu",3.9718,73.5065,"K",0.031],["Médhuhuttaa",0.4674,73.5617,"GDh",0.031],["Kakaahuraa",2.8525,73.5349,"M",0.031],["Hedha",1.8239,73.2821,"L",0.031],["Innafushi",4.8774,72.8783,"B",0.03],["Hikandhilohi",2.5204,73.2267,"Th",0.03],["Maafushi",3.2431,72.9788,"F",0.03],["Hulhidhoo",3.4934,73.5327,"V",0.03],["Ihuru",4.3066,73.416,"K",0.03],["Voavah",5.3165,73.0776,"R",0.03],["Medhuvinagandu",1.8274,73.2713,"L",0.029],["Dhonhanfushi",2.49,73.315,"Th",0.029],["Kukulhudhoo",5.4591,72.871,"R",0.028],["Veyofushi",5.2287,73.1589,"B",0.028],["Veyvah",5.425,73.3614,"Lh",0.028],["Kurandhuvaru",2.5392,73.176,"Th",0.028],["Keyodhoo",5.2768,72.996,"B",0.028],["Gangehi",4.22,72.7554,"AA",0.028],["Hiboodhoo",5.6127,72.9188,"R",0.028],["Maafushivaru",3.6079,72.9003,"ADh",0.028],["Laihaa",0.2509,73.3414,"GDh",0.027],["Thulhagiri",4.3118,73.4875,"K",0.027],["Bodukaashihuraa",3.8761,72.9546,"ADh",0.027],["Kudadhoo",5.503,73.4337,"Lh",0.027],["Athahedha",1.8105,73.2858,"L",0.027],["Bodurehaa",2.2661,73.2265,"Th",0.027],["Kafidhoo",2.3265,72.962,"Th",0.026],["Dhiggiri",3.6448,73.4871,"V",0.026],["Jinnathugau",3.2003,72.9982,"F",0.026],["Meedhaahuraa",5.3693,73.4077,"Lh",0.026],["Vallalhohi",2.7307,72.8879,"Dh",0.025],["Hulhudhoo",5.0712,73.032,"B",0.025],["Hikandhirahaa",2.0584,73.5365,"L",0.025],["Beenaafushi",6.9282,73.1359,"HA",0.025],["Suaroge",1.9193,73.2535,"L",0.025],["Dhigudhefaru",5.2353,73.1389,"B",0.025],["Kandolhudhoo",4.0027,72.8817,"AA",0.025],["Etheremadivaru",4.1188,72.9378,"AA",0.025],["Nibiligaa",5.1726,72.9446,"B",0.025],["Bulhaaholhi",3.7391,72.7318,"ADh",0.024],["Valla",2.7043,72.8829,"Dh",0.024],["Holhurahaa",2.0685,73.539,"L",0.024],["Maaveshi",1.8331,73.2712,"L",0.024],["Bodufen maaen'budhoo",5.6291,72.9241,"R",0.024],["Usfushi",2.247,73.2052,"Th",0.024],["Bodufenrahaa",1.817,73.2796,"L",0.024],["Mathiveri Finolhu",4.1863,72.7498,"AA",0.023],["Raiyruhhuraa",5.4171,73.6453,"Lh",0.023],["Villinglivaru",3.619,72.9557,"ADh",0.022],["Burrahaa",1.8269,73.278,"L",0.022],["Olhufushi",2.372,72.9082,"Th",0.022],["Aligaa",5.244,73.5168,"Lh",0.022],["Kalhuhuraa",1.8445,73.2568,"L",0.022],["Varihuraa",5.3035,73.4883,"Lh",0.022],["Fahudheli",5.695,73.3454,"N",0.022],["Bushi",3.9768,73.5068,"K",0.021],["Alidhuffarufinolhu",6.8612,73.1042,"HA",0.021],["Vashugiri",3.6304,73.3774,"V",0.021],["Tholhifushi",3.485,72.7899,"ADh",0.02],["Maagaa",3.9892,72.9569,"AA",0.02],["Hanhushi",1.9514,73.2616,"L",0.02],["Gemendhoo",5.2757,73.0198,"B",0.02],["Hathifushi",2.2875,73.2633,"Th",0.019],["Fenmeerufushi",2.2708,73.2336,"Th",0.019],["Heenfaru",3.8193,72.8287,"ADh",0.019],["Vaagali",3.949,73.356,"K",0.019],["Medhufinolhu",3.8651,73.4585,"K",0.019],["Medhufinolhu",5.0158,72.9666,"B",0.019],["Rasfari",4.3943,73.3514,"K",0.019],["Adaaran Prestige Vadoo",4.1241,73.4572,"K",0.019],["Ethigan'du jehihuraa",5.4254,73.0309,"R",0.018],["Mirihi",3.6194,72.7802,"ADh",0.018],["Kuradhigandu",2.7741,73.3722,"M",0.018],["Fenfushi",2.2896,73.2668,"Th",0.018],["Govvaafushi",7.0126,72.9193,"HA",0.018],["Enbulufushi",3.1346,73.0186,"F",0.018],["Hulhudhoo",5.7389,73.019,"R",0.017],["Kolafushi",2.2638,73.2237,"Th",0.017],["Anbaraa",3.3723,73.4397,"V",0.017],["Alikoirah",3.9433,72.8803,"ADh",0.017],["Dream Island",5.5285,73.4377,"Lh",0.017],["Kanneiyfaru",2.9239,73.0272,"Dh",0.016],["Enboodhoo",3.8152,72.7527,"ADh",0.016],["Hikihera",-0.5805,73.2224,"S",0.016],["Seedheehuraa",2.8602,73.5543,"M",0.016],["Veyvah",5.7674,72.8934,"R",0.015],["Cheval Blanc Spa",5.6968,73.3362,"N",0.015],["Dhigufaru",5.1671,73.0564,"B",0.015],["Kudafen maaen'boodhoo",5.625,72.9355,"R",0.015],["Medhafushi",5.3556,73.4267,"Lh",0.015],["Goiymaru",5.6304,72.8883,"R",0.015],["Kanufusheegaathufinolhu",5.014,72.9632,"B",0.015],["Kudherataa",0.5005,72.9896,"GA",0.015],["Kudahithi",4.4174,73.38,"K",0.015],["Ekuruffushi",2.268,73.2292,"Th",0.014],["Olhudhiyafushi",2.2729,73.2366,"Th",0.014],["Kalhuhandhihuraa",3.7983,72.7111,"ADh",0.014],["Makunueri",3.2585,72.9289,"F",0.014],["Theluveligaa",3.6698,72.9026,"ADh",0.014],["Kani",2.19,72.9741,"Th",0.013],["Kudakibidhoo",2.1645,73.0631,"Th",0.013],["Madivaruhuraa",3.2669,73.0109,"F",0.013],["Fushi",2.0459,73.5324,"L",0.013],["Raabandhihuraa",3.092,73.3889,"M",0.013],["Nelifunadhoo",5.1254,73.0858,"B",0.013],["Gaathu Fushi",4.0239,72.8108,"AA",0.013],["Dhinnolhu Finolhu",4.1387,72.7325,"AA",0.013],["Medhadhihuraa",5.541,73.5033,"Lh",0.013],["Maalhaveli",2.9048,73.5791,"M",0.012],["Cheval Blanc Randheli Private Island",5.6989,73.3355,"N",0.012],["Maniya Fushi",4.0558,73.4112,"K",0.012],["Velifaru",4.7304,73.4864,"K",0.012],["Medhudheli",5.6927,73.3448,"N",0.012],["Lhosfushi",3.897,73.4705,"K",0.012],["Haiythoshi",1.8422,73.2585,"L",0.011],["Sandbank",3.4819,73.7035,"V",0.011],["Huraagandu",4.3716,73.6545,"K",0.011],["Umarehfinolhu",7.0093,72.8518,"HA",0.01],["Gaadhiffushi",2.7037,72.8474,"Dh",0.01],["Ukulhas Fushi",4.2157,72.8834,"AA",0.01],["Dheerondi",-0.5948,73.0873,"S",0.01],["Fasgandufaru",5.7585,72.9381,"R",0.009],["Rihaamaafushi",2.2918,73.2701,"Th",0.009],["Rahddhigaa",3.7576,72.7709,"ADh",0.009],["Mathifaruhuraa",4.8162,72.8905,"B",0.009],["Boifushi",5.2976,72.994,"B",0.009],["Kudakaaddoo",2.2853,73.2592,"Th",0.009],["Bodufinolhu",2.0279,73.3725,"L",0.009],["Lonubo",3.6033,72.9006,"ADh",0.008],["The Ritz Carlton Maldives Fari Islands",4.6042,73.5805,"K",0.008],["Kudhehulhahddu",0.4543,72.9974,"GDh",0.008],["ދެހުރާއެއްވިރަށް",5.5546,73.4898,"Lh",0.008],["Madivaru Finolhu",4.2702,73.002,"AA",0.007],["B.Kudadhoo",5.029,72.9916,"B",0.007],["Musleygihuraa",5.5439,73.501,"Lh",0.007],["Dhigufaruhuraa",6.9254,72.9705,"HA",0.007],["Oligandufinolhu",3.812,73.4175,"V",0.007],["Ruhhurihuraa",3.3612,73.5001,"V",0.007],["ފާދޫހުރާގަނޑު",5.4364,73.6196,"Lh",0.007],["Kudadhoo",3.4793,72.8702,"ADh",0.006],["Kudadhoo",2.3089,72.9516,"Th",0.006],["Dhiguvarufinolhu",3.2466,73.0252,"F",0.006],["Geskalhuhera",-0.6461,73.2213,"S",0.006],["Hermit Crab Island",3.9689,73.5031,"K",0.006],["Madivaru",4.2656,73.0003,"AA",0.006],["sandbank",3.9801,73.5015,"K",0.006],["Farumuli",5.8577,73.4802,"N",0.006],["Vabboahuraa",4.3195,73.5964,"K",0.006],["Dhoogandufinolhu",5.247,73.152,"B",0.006],["ފެހިގިލި",5.5573,73.4815,"Lh",0.006],["Gongaleehuraa",2.8581,73.5576,"M",0.005],["Spa Island",4.3306,73.5957,"K",0.005],["Gasveli",2.83,73.4585,"M",0.005],["ބޮޑުގާހުރާ",5.3322,73.6577,"Lh",0.005],["Baby Island",5.3882,72.9761,"R",0.005],["Boduhuraa",5.4178,73.022,"R",0.005],["Dhinmana",0.45,72.9979,"GDh",0.005],["Kudamaahera",-0.5979,73.0892,"S",0.005],["Seedhihuraaveligandu",2.8542,73.5509,"M",0.005],["Ehrruh-haa",3.815,73.416,"V",0.004],["Kadinmahuraa",5.8647,73.4753,"N",0.004],["Maamunagaufinolhu",5.3692,72.8763,"R",0.004],["Ahivaffushi",5.2283,72.8571,"B",0.004],["Thunduhuraa",3.3421,73.5106,"V",0.003],["Enberahaa",1.8419,73.2576,"L",0.003],["Ufuligiri",5.0171,72.9706,"B",0.003],["ފެހިގިލި",5.5545,73.4829,"Lh",0.003],["Fathikedehera gan’du",-0.6151,73.1418,"S",0.002],["Hiyafushi",3.4791,72.8718,"ADh",0.002],["Aarahaa",1.8286,73.2747,"L",0.002],["ވިހަފަރުފިނޮޅު",5.4559,73.5826,"Lh",0.001],["Vinaneiyfaruhuraa",5.3462,73.0789,"R",0.001],["ބޮޑުފިނޮޅު",5.2639,73.5606,"Lh",0.001],["Gaagandufaruhuraa",5.3691,73.0609,"R",0.0]];          // [name, lat, lon, atollId, area km2]
+const ATOLLS = {}; for (const a of MAP.atolls) ATOLLS[a.id] = a;
+const BOX = window.__BOX__ = {"HA":[6.8,7.15,72.8,73.25],"HDh":[6.4,6.8,72.85,73.22],"Sh":[5.95,6.4,73.05,73.45],"N":[5.6,5.95,73.2,73.6],"R":[5.3,6.0,72.8,73.15],"B":[4.9,5.3,72.8,73.2],"Lh":[5.2,5.6,73.3,73.65],"K":[3.85,4.75,73.25,73.75],"AA":[3.95,4.5,72.7,73.05],"ADh":[3.4,3.95,72.7,73.05],"V":[3.25,3.75,73.3,73.75],"M":[2.7,3.15,73.35,73.65],"F":[2.95,3.35,72.75,73.05],"Dh":[2.55,2.95,72.75,73.05],"Th":[2.05,2.55,72.85,73.35],"L":[1.75,2.3,73.2,73.62],"GA":[0.48,0.95,72.9,73.55],"GDh":[0.1,0.48,72.9,73.55],"Gn":[-0.42,-0.18,73.32,73.54],"S":[-0.75,-0.55,73.03,73.28]};   // atoll id -> [lat0, lat1, lon0, lon1]
+const WAVE_ATOLLS = ['L'];        // atolls the daily wave model covers
 const LV = [['No heat stress','#d6eedf','#1b4d30'],['Bleaching Watch','#fff0a6','#584300'],['Bleaching Warning','#ffc56b','#5a3200'],['Alert Level 1','#ef7440','#fff'],['Alert Level 2','#c4231b','#fff']];
-const svg = document.getElementById('map'), NS = 'http://www.w3.org/2000/svg';
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt = d => d.toLocaleDateString('en-GB', {day:'numeric', month:'short'});
+const ago = iso => { const h = (Date.now() - new Date(iso)) / 36e5; return h < 1 ? 'less than an hour ago' : h < 36 ? Math.round(h) + ' hours ago' : Math.round(h/24) + ' days ago'; };
+let HEAT = null, RAALHU = null;
+
+/* ---------- questions ---------- */
+const ART = {
+ wave:'<path d="M5 60c15-18 30-18 45 0s30 18 45 0 30-18 45 0"/><path d="M5 85c15-18 30-18 45 0s30 18 45 0 30-18 45 0"/>',
+ rain:'<path d="M30 55a22 22 0 0 1 4-43 30 30 0 0 1 56 8 18 18 0 0 1 0 35Z"/><path d="M45 72l-6 14M70 72l-6 14M95 72l-6 14"/>',
+ heat:'<path d="M60 12a10 10 0 0 1 20 0v52a20 20 0 1 1-20 0Z"/><path d="M70 40v32"/>',
+ shore:'<path d="M5 85c25-14 50-14 75 0s50 14 70 0"/><path d="M20 70c10-30 30-48 55-48s45 18 55 48"/>',
+ depth:'<path d="M5 25h140"/><path d="M5 25c25 45 45 70 70 70s45-25 70-70"/><path d="M75 95V60"/>',
+ sea:'<path d="M5 80h140"/><path d="M5 62c15-10 30-10 45 0s30 10 45 0 30-10 45 0"/><path d="M75 10v38M60 33l15 15 15-15"/>',
+ green:'<path d="M75 105V55"/><path d="M75 55c0-25 18-42 45-42 0 26-18 42-45 42Z"/><path d="M75 72c0-20-15-32-38-32 0 20 15 32 38 32Z"/>',
+ storm:'<path d="M75 20a40 40 0 1 0 40 40"/><path d="M75 40a20 20 0 1 0 20 20"/>',
+ sun:'<circle cx="75" cy="55" r="22"/><path d="M75 10v12M75 88v12M30 55h12M108 55h12M43 23l8 8M99 79l8 8M43 87l8-8M99 31l8-8"/>',
+ haze:'<path d="M10 40h100M25 60h110M10 80h90"/>',
+};
+const QS = [
+ {k:'wave', c:'var(--c-wave)', tool:'raalhu', q:'Will the sea be rough tomorrow?', p:'Hour-by-hour wave height and direction inside the atoll and out.', go:'Open the wave forecast', url:BASE+'/raalhu-web/', who:['sea','reef','council']},
+ {k:'depth', c:'var(--c-depth)', tool:'funmin', q:'What does the seabed around my atoll look like?', p:'Fly over every atoll in 3D at 10 m detail, a first for the Maldives. Draw depth profiles.', go:'Explore the seabed in 3D', url:BASE+'/funmin-web/', who:['all','reef','research','sea']},
+ {k:'shore', c:'var(--c-shore)', tool:'vodun', q:'Is my island\'s beach eroding?', p:'Map shorelines for any island back to 1990, see where it grew or shrank, and download them.', go:'Map and download shorelines', url:BASE+'/vodun-web/', who:['all','council','research']},
+ {k:'heat', c:'var(--c-heat)', tool:'hoonu', q:'Are the corals near me under heat stress?', p:'Bleaching alerts for every atoll, a 10-day outlook and 40 years of sea temperature.', go:'Check coral heat stress', url:BASE+'/hoonu-web/', who:['all','reef','research']},
+ {k:'rain', c:'var(--c-rain)', tool:'vai', q:'Will it rain or blow this weekend?', p:'Rain, wind and gusts for the next 48 hours, with a GIF to share on Viber.', go:'See rain and wind', url:BASE+'/vai-web/', who:['all','sea','council']},
+ {k:'storm', c:'var(--c-storm)', tool:'raalhu storm', q:'Is a storm surge coming to my island?', p:'When a cyclone is near, we run sea state and udha risk island by island.', go:'Open storm runs', url:BASE+'/raalhu-web/storm.html', who:['council','sea']},
+ {k:'haze', c:'#5d6f8f', tool:'vai', q:'Is the haze bad today?', p:'Particulate haze and air quality, which drifts in from the north from December to March.', go:'See the haze forecast', url:BASE+'/vai-web/', who:['all','council']},
+ {k:'sea', c:'var(--c-sea)', tool:'moodhu', q:'How high could the sea be in 2050 or 2100?', p:'Sea-level rise scenarios for each atoll and what they mean for island height.', url:'', who:['all','council','research']},
+ {k:'green', c:'var(--c-green)', tool:'fehi', q:'How has the vegetation on my island changed?', p:'Green cover as a share of each island, year by year from satellites.', url:'', who:['all','council','research']},
+ {k:'sun', c:'var(--c-sun)', tool:'iru', q:'How much power could my island get from the sun?', p:'Solar potential and a simple solar, battery and diesel calculator.', url:'', who:['council','research']},
+];
+let WHO = 'all';
+function renderQs(){
+ const rank = q => WHO === 'all' ? 0 : (q.who.includes(WHO) ? 0 : 1);
+ const list = QS.map((q, i) => ({q, i})).sort((a, b) => rank(a.q) - rank(b.q) || (a.q.url ? 0 : 1) - (b.q.url ? 0 : 1) || a.i - b.i);
+ $('#qs').innerHTML = list.map(({q}) => {
+  const soon = !q.url, dim = WHO !== 'all' && !q.who.includes(WHO);
+  const ink = q.k === 'sun' && !soon ? ' dark-ink' : '';
+  const inner = `<svg class="art" viewBox="0 0 150 110" aria-hidden="true">${ART[q.k]}</svg>
+   <small>${esc(q.tool)}.</small><b>${esc(q.q)}</b><p>${esc(q.p)}</p>
+   <span class="go">${soon ? 'Coming soon' : esc(q.go) + ' →'}</span>`;
+  return soon ? `<div class="q soon${dim?' dim':''}" style="--c:${q.c}">${inner}</div>`
+              : `<a class="q${ink}${dim?' dim':''}" style="--c:${q.c}" href="${esc(q.url)}">${inner}</a>`;
+ }).join('');
+}
+document.querySelector('.who').addEventListener('click', e => {
+ const b = e.target.closest('button'); if (!b) return;
+ WHO = b.dataset.who;
+ document.querySelectorAll('.who button').forEach(x => x.setAttribute('aria-pressed', x === b));
+ renderQs();
+});
+renderQs();
+
+/* ---------- island search ---------- */
+const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/['’`.\-\s]/g, '').toLowerCase();
+const NI = ISL.map(r => ({r, n: norm(r[0])}));
+const input = $('#isl'), sugg = $('#sugg');
+let opts = [], sel = -1;
+function suggest(){
+ const v = norm(input.value);
+ if (!v) { sugg.hidden = true; input.setAttribute('aria-expanded', 'false'); return; }
+ opts = NI.filter(x => x.n.startsWith(v)).concat(NI.filter(x => !x.n.startsWith(v) && x.n.includes(v)))
+  .sort((a, b) => (b.n.startsWith(v) - a.n.startsWith(v)) || b.r[4] - a.r[4]).slice(0, 8).map(x => x.r);
+ sel = -1;
+ sugg.innerHTML = opts.length ? opts.map((r, i) => `<button role="option" data-i="${i}" aria-selected="false">${esc(r[0])} <small>${esc(ATOLLS[r[3]].name)} Atoll</small></button>`).join('')
+  : '<button disabled>No island by that name. Try another spelling.</button>';
+ sugg.hidden = false; input.setAttribute('aria-expanded', 'true');
+}
+input.addEventListener('input', suggest);
+input.addEventListener('keydown', e => {
+ if (sugg.hidden || !opts.length) return;
+ if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); sel = (sel + (e.key === 'ArrowDown' ? 1 : -1) + opts.length) % opts.length;
+  sugg.querySelectorAll('button').forEach((b, i) => b.setAttribute('aria-selected', i === sel)); }
+ if (e.key === 'Enter') { e.preventDefault(); pick(opts[Math.max(sel, 0)]); }
+ if (e.key === 'Escape') sugg.hidden = true;
+});
+sugg.addEventListener('mousedown', e => { const b = e.target.closest('button[data-i]'); if (b) { e.preventDefault(); pick(opts[+b.dataset.i]); } });
+input.addEventListener('blur', () => setTimeout(() => sugg.hidden = true, 120));
+document.querySelector('.tries').addEventListener('click', e => {
+ const b = e.target.closest('button[data-try]'); if (!b) return;
+ const [n, at] = b.dataset.try.split('|');
+ const r = ISL.filter(x => x[0] === n && (!at || x[3] === at)).sort((a, b) => b[4] - a[4])[0];
+ if (r) pick(r);
+});
+
+let PICK = null;
+function pick(r){
+ PICK = r; input.value = r[0]; sugg.hidden = true; input.setAttribute('aria-expanded', 'false');
+ renderIsland(); markPin(r);
+ window.flyTo && window.flyTo(r[3], r);
+ $('#island').classList.add('on');
+ setTimeout(() => $('#island').scrollIntoView({behavior:'smooth', block:'start'}), 60);
+}
+$('#isClose').addEventListener('click', () => { PICK = null; $('#island').classList.remove('on'); input.value = ''; markPin(null); window.scrollTo({top:0, behavior:'smooth'}); });
+
+function renderIsland(){
+ if (!PICK) return;
+ const [name, lat, lon, aid] = PICK, at = ATOLLS[aid];
+ $('#isName').textContent = name;
+ $('#isWhere').textContent = `${at.name} Atoll · ${lat.toFixed(3)}°${lat >= 0 ? 'N' : 'S'}, ${lon.toFixed(3)}°E`;
+ const w = HEAT && HEAT.atolls.find(x => x.id === aid);
+ const heat = w ? (() => { const L = LV[Math.min(w.now.level|0, 4)];
+   return `<span class="lvl" style="background:${L[1]};color:${L[2]}">${L[0]}</span> in ${esc(at.name)}. Sea surface ${w.now.sst.toFixed(1)} °C, ${w.now.anom >= 0 ? '+' : ''}${w.now.anom.toFixed(1)} °C on normal for the time of year.`; })()
+   : `Bleaching alert level and 10-day outlook for ${esc(at.name)}.`;
+ const wave = WAVE_ATOLLS.includes(aid)
+   ? {a:true, t:`The daily wave model covers ${name}. Tap near the island on the map for its forecast.`}
+   : {a:false, t:`Not covered yet. The model runs for Laamu now; the southern atolls are next.`};
+ const cards = [
+  {c:'var(--c-depth)', s:'Seabed in 3D', b:`${at.name} from below`, p:'See the reef, lagoon and channels around the island at 10 m detail.', btn:'fly', go:'Show it in 3D ↑'},
+  {c:'var(--c-heat)', s:'Coral heat stress', b:'Corals near ' + name, p:heat, url:BASE+'/hoonu-web/', go:'Open hoonu →', raw:true},
+  {c:'var(--c-wave)', s:'Waves', b: wave.a ? 'Wave forecast available' : 'Wave forecast coming', p:wave.t, url: wave.a ? BASE+'/raalhu-web/' : '', go:'Open raalhu →'},
+  {c:'var(--c-shore)', s:'Shoreline', b:`Has ${name} grown or shrunk?`, p:`Trace its coastline since 1990 in vodun. Zoom to ${lat.toFixed(3)}, ${lon.toFixed(3)} and draw round the island.`, url:BASE+'/vodun-web/', go:'Open vodun →'},
+  {c:'var(--c-rain)', s:'Rain and wind', b:'The next 48 hours', p:`Rain, wind, gusts and haze over ${esc(at.name)}.`, url:BASE+'/vai-web/', go:'Open vai →'},
+  {c:'var(--c-sea)', s:'Sea level', b:`${name} in 2050 and 2100`, p:'Sea-level scenarios for the island. Coming soon.', soon:true},
+  {c:'var(--c-green)', s:'Vegetation', b:`How green is ${name}?`, p:'Vegetation change from satellites. Coming soon.', soon:true},
+ ];
+ $('#isGrid').innerHTML = cards.map(k => {
+  const body = `<small>${k.s}</small><b>${esc(k.b)}</b><p>${k.raw ? k.p : esc(k.p)}</p>${k.soon ? '' : `<span class="go">${k.go}</span>`}`;
+  if (k.btn) return `<button class="is-card" style="--c:${k.c}" id="isFly">${body}</button>`;
+  if (k.url) return `<a class="is-card" style="--c:${k.c}" href="${k.url}">${body}</a>`;
+  return `<div class="is-card${k.soon || !k.url ? ' soon' : ''}" style="--c:${k.c}">${body.replace(/<span class="go">.*<\/span>/, '')}</div>`;
+ }).join('');
+ const f = $('#isFly'); if (f) f.onclick = () => { window.flyTo && window.flyTo(aid, PICK); window.scrollTo({top:0, behavior:'smooth'}); };
+}
+
+/* ---------- 2D map ---------- */
+const svg = $('#map'), NS = 'http://www.w3.org/2000/svg';
 const el = (t, a, p = svg) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); p.appendChild(e); return e; };
-const OX = 8, OY = 6;
-const g = el('g', {transform:`translate(${OX} ${OY})`});
-// labels in a gutter to the right, nudged apart
-const LX = MAP.W + 46;
+const g = el('g', {transform:'translate(8 6)'}), LX = MAP.W + 46;
 const labs = MAP.atolls.map(a => ({a, y: a.y + a.h/2})).sort((p, q) => p.y - q.y);
 for (let i = 1; i < labs.length; i++) if (labs[i].y - labs[i-1].y < 15.5) labs[i].y = labs[i-1].y + 15.5;
 const parts = {};
@@ -294,56 +509,180 @@ for (const L of labs) {
  const a = L.a;
  const box = el('rect', {class:'ab', x:a.x-2, y:a.y-2, width:a.w+4, height:a.h+4, rx:3}, g);
  el('path', {class:'lead', d:`M${a.x+a.w+2} ${a.y+a.h/2}L${LX-14} ${L.y}`}, g);
- const sq = el('rect', {class:'sq', x:LX-12, y:L.y-5.5, width:10, height:10, fill:'#2a4572'}, g);
+ const sq = el('rect', {class:'sq', x:LX-12, y:L.y-5.5, width:10, height:10, fill:'#24406e'}, g);
  const tx = el('text', {class:'lab', x:LX+2, y:L.y+4.2}, g); tx.textContent = a.name;
  parts[a.id] = {box, sq, tx, a};
  for (const n of [box, tx]) {
-  n.addEventListener('mouseenter', () => show(a.id));
-  n.addEventListener('click', () => location.href = BASE + '/hoonu-web/');
+  n.addEventListener('mouseenter', () => showAtoll(a.id));
+  n.addEventListener('click', () => { window.flyTo && window.flyTo(a.id); window.scrollTo({top:0, behavior:'smooth'}); });
  }
 }
 el('path', {class:'isl', d:MAP.d1, 'stroke-width':1.9}, g);
 el('path', {class:'isl', d:MAP.d2, 'stroke-width':2.9}, g);
 el('path', {class:'isl', d:MAP.d3, 'stroke-width':4}, g);
-// wave model domain (Laamu)
-const L = MAP.atolls.find(a => a.id === 'L');
-if (L) el('rect', {class:'wm', x:L.x-5, y:L.y-5, width:L.w+10, height:L.h+10, rx:4}, g);
-// Malé
-const mt = el('text', {class:'lab', x:MAP.male[0]+6, y:MAP.male[1]+3, style:'font-size:10px;fill:#8fa6c8;pointer-events:none'}, g); mt.textContent = 'Malé';
-svg.setAttribute('viewBox', `0 0 ${LX + 128} ${MAP.H + OY + 10}`);
-
-let W = null;
-const cap = document.getElementById('cap'), capDefault = cap.innerHTML;
-function show(id){
- for (const k in parts) { parts[k].box.classList.toggle('on', k===id); parts[k].tx.classList.toggle('on', k===id); }
- const p = parts[id], w = W && W.atolls.find(x => x.id === id);
+for (const id of WAVE_ATOLLS) { const a = ATOLLS[id]; el('rect', {class:'wm', x:a.x-5, y:a.y-5, width:a.w+10, height:a.h+10, rx:4}, g); }
+const pin = el('circle', {class:'pin', r:5, cx:-50, cy:-50}, g);
+svg.setAttribute('viewBox', `0 0 ${LX + 128} ${MAP.H + 16}`);
+const P = MAP.proj;
+function markPin(r){ if (!r) { pin.setAttribute('cx', -50); return; } pin.setAttribute('cx', (r[2]-P[0])*P[2]*P[3]); pin.setAttribute('cy', (P[1]-r[1])*P[2]); }
+const cap = $('#cap'), capDefault = cap.innerHTML;
+function showAtoll(id){
+ for (const k in parts) { parts[k].box.classList.toggle('on', k === id); parts[k].tx.classList.toggle('on', k === id); }
+ const p = parts[id], w = HEAT && HEAT.atolls.find(x => x.id === id);
  let s = `<b>${esc(p.a.name)}</b>`;
- if (w) { const n = w.now, lv = LV[Math.min(n.level|0,4)][0];
-  s += `: ${lv}, sea surface ${n.sst.toFixed(1)} °C (${n.anom>=0?'+':''}${n.anom.toFixed(1)} °C on normal), satellite data to ${fmt(new Date(n.date))}.`; }
- s += id === 'L' ? ' Covered daily by the raalhu. wave model (outlined).' : ' Wave model coverage planned.';
- cap.innerHTML = s;
+ if (w) s += `: ${LV[Math.min(w.now.level|0, 4)][0]}, sea surface ${w.now.sst.toFixed(1)} °C (${w.now.anom >= 0 ? '+' : ''}${w.now.anom.toFixed(1)} °C on normal).`;
+ s += WAVE_ATOLLS.includes(id) ? ' Daily wave model runs here.' : '';
+ cap.innerHTML = s + ' Click for 3D.';
 }
 svg.addEventListener('mouseleave', () => { for (const k in parts) { parts[k].box.classList.remove('on'); parts[k].tx.classList.remove('on'); } cap.innerHTML = capDefault; });
 
-const fmt = d => d.toLocaleDateString('en-GB', {day:'numeric', month:'short'});
-const ago = iso => { const h = (Date.now() - new Date(iso)) / 36e5;
- return h < 1 ? 'less than an hour ago' : h < 36 ? Math.round(h) + ' hours ago' : Math.round(h/24) + ' days ago'; };
-
+/* ---------- live feeds ---------- */
 fetch(BASE + '/hoonu-web/warnings.json', {cache:'no-store'}).then(r => r.json()).then(w => {
- W = w;
- for (const a of w.atolls) if (parts[a.id]) parts[a.id].sq.setAttribute('fill', LV[Math.min(a.now.level|0,4)][1]);
- const L = LV[Math.min(w.national.now|0,4)], n = (w.national.affected||[]).length;
- document.getElementById('tSst').innerHTML = `<span class="lvl" style="background:${L[1]};color:${L[2]}">${L[0]}</span> in ${n} of ${w.atolls.length} atolls, satellite data to ${fmt(new Date(w.lastObs))}. <a href="${BASE}/hoonu-web/">Open hoonu.</a>`;
+ HEAT = w;
+ for (const a of w.atolls) if (parts[a.id]) parts[a.id].sq.setAttribute('fill', LV[Math.min(a.now.level|0, 4)][1]);
+ const L = LV[Math.min(w.national.now|0, 4)], n = (w.national.affected||[]).length;
+ $('#tSst').innerHTML = `<span class="lvl" style="background:${L[1]};color:${L[2]}">${L[0]}</span> in ${n} of ${w.atolls.length} atolls, satellite data to ${fmt(new Date(w.lastObs))}.`;
+ renderIsland();
 }).catch(() => {});
-
-const s = document.createElement('script');
-s.src = BASE + '/raalhu-web/data/index.js?t=' + Date.now();
-s.onload = () => { try {
+const sc = document.createElement('script');
+sc.src = BASE + '/raalhu-web/data/index.js?t=' + Date.now();
+sc.onload = () => { try {
  const ix = window.RAALHU_DATA.index, a = ix.atolls.Laamu, last = a.dates[a.dates.length-1];
  const d = new Date(+last.slice(0,4), +last.slice(4,6)-1, +last.slice(6,8));
- document.getElementById('tWaves').innerHTML = `Laamu Atoll, forecast for ${fmt(d)}, posted ${ago(ix.updated)}. <a href="${BASE}/raalhu-web/">Open raalhu.</a>`;
+ $('#tWaves').textContent = `Laamu Atoll, forecast for ${fmt(d)}, posted ${ago(ix.updated)}. ${a.dates.length} days in the archive.`;
 } catch(e){} };
-document.head.appendChild(s);
+document.head.appendChild(sc);
+
+/* atoll picker */
+const any = $('#anyAtoll');
+any.innerHTML += MAP.atolls.map(a => `<option value="${a.id}">${esc(a.name)}</option>`).join('');
+</script>
+
+<script type="module">
+/* ---------- live 3D seabed from funmin.'s bathymetry tiles ---------- */
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const FUNMIN = 'https://zubba02.github.io/funmin-web';
+const BOX = window.__BOX__, ATOLL_NAMES = Object.fromEntries(MAP.atolls.map(a => [a.id, a.name]));
+const canvas = document.getElementById('scene'), loading = document.getElementById('loading');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true}); }
+catch (e) { canvas.remove(); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+const scene = new THREE.Scene();
+scene.fog = new THREE.Fog(0x08245a, 150, 330);
+const camera = new THREE.PerspectiveCamera(38, 1, 0.5, 1000);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.dampingFactor = 0.06;
+controls.autoRotate = !matchMedia('(prefers-reduced-motion: reduce)').matches; controls.autoRotateSpeed = 0.45;
+controls.maxPolarAngle = Math.PI * 0.46; controls.minDistance = 40; controls.maxDistance = 260;
+controls.enableZoom = true;
+scene.add(new THREE.HemisphereLight(0xdff2ff, 0x12305e, 1.45));
+const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(-60, 120, 40); scene.add(sun);
+
+const STOPS = [[0,'#b8fff2'],[6,'#4fe0d4'],[18,'#19b2c8'],[45,'#1479d4'],[120,'#0d4ea0'],[500,'#0a2f6e'],[2000,'#061a40']];
+const STOPC = STOPS.map(([d, c]) => [d, new THREE.Color(c)]);
+const SAND = new THREE.Color('#f6e7c1');
+function depthColor(d, out){
+ for (let i = 1; i < STOPC.length; i++) if (d <= STOPC[i][0]) { const [d0, c0] = STOPC[i-1], [d1, c1] = STOPC[i]; return out.copy(c0).lerp(c1, (d - d0) / (d1 - d0)); }
+ return out.copy(STOPC[STOPC.length-1][1]);
+}
+
+const TS = 256, cv = document.createElement('canvas'); cv.width = cv.height = TS;
+const cx = cv.getContext('2d', {willReadFrequently:true});
+const tx = (lon, z) => (lon + 180) / 360 * 2**z;
+const ty = (lat, z) => (1 - Math.log(Math.tan(lat*Math.PI/180) + 1/Math.cos(lat*Math.PI/180)) / Math.PI) / 2 * 2**z;
+async function tile(z, x, y){
+ try { const r = await fetch(`${FUNMIN}/tiles/sdb/${z}/${x}/${y}.png`); if (!r.ok) return null;
+  const bm = await createImageBitmap(await r.blob()); cx.clearRect(0, 0, TS, TS); cx.drawImage(bm, 0, 0);
+  const d = cx.getImageData(0, 0, TS, TS).data, o = new Float32Array(TS*TS);
+  for (let i = 0; i < TS*TS; i++) o[i] = d[i*4+3] ? d[i*4]*256 + d[i*4+1] + d[i*4+2]/256 - 32768 : NaN;
+  return o; } catch (e) { return null; }
+}
+
+let mesh = null, token = 0;
+async function load(id, island){
+ const my = ++token, b = BOX[id]; if (!b) return;
+ // pad the atoll box a little so the drop-off shows
+ const pad = 0.06, lat0 = b[0]-pad, lat1 = b[1]+pad, lon0 = b[2]-pad, lon1 = b[3]+pad;
+ let z = 12; while (z > 8 && (Math.floor(tx(lon1,z)) - Math.floor(tx(lon0,z)) + 1) * (Math.floor(ty(lat0,z)) - Math.floor(ty(lat1,z)) + 1) > 12) z--;
+ const x0 = Math.floor(tx(lon0,z)), x1 = Math.floor(tx(lon1,z)), y0 = Math.floor(ty(lat1,z)), y1 = Math.floor(ty(lat0,z));
+ loading.hidden = false; loading.textContent = `Loading ${ATOLL_NAMES[id]} seabed…`;
+ const jobs = []; for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) jobs.push(tile(z, x, y).then(t => ({x, y, t})));
+ const got = await Promise.all(jobs); if (my !== token) return;
+ if (!got.some(g => g.t)) { loading.textContent = 'Seabed tiles could not be loaded.'; return; }
+ const W = (x1-x0+1)*TS, H = (y1-y0+1)*TS, grid = new Float32Array(W*H).fill(-2500);
+ for (const {x, y, t} of got) if (t) for (let j = 0; j < TS; j++) grid.set(t.subarray(j*TS, j*TS+TS), ((y-y0)*TS + j)*W + (x-x0)*TS);
+ // crop to the padded box, then resample to at most ~300 cells on the long side
+ const px0 = Math.round((tx(lon0,z)-x0)*TS), px1 = Math.round((tx(lon1,z)-x0)*TS), py0 = Math.round((ty(lat1,z)-y0)*TS), py1 = Math.round((ty(lat0,z)-y0)*TS);
+ const cw = px1-px0, ch = py1-py0, step = Math.max(1, Math.ceil(Math.max(cw, ch) / 300));
+ const nx = Math.floor(cw/step), ny = Math.floor(ch/step);
+ const geo = new THREE.PlaneGeometry(100 * nx/Math.max(nx,ny) * 1.6, 100 * ny/Math.max(nx,ny) * 1.6, nx-1, ny-1);
+ const pos = geo.attributes.position, col = new Float32Array(pos.count*3), c = new THREE.Color();
+ // depth per cell (NaN where the bathymetry has no value: reef tops and islands, or outside the survey)
+ const dep = new Float32Array(nx*ny);
+ for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+  let s = 0, n = 0, nan = 0;
+  for (let jj = 0; jj < step; jj++) for (let ii = 0; ii < step; ii++) { const v = grid[(py0 + j*step + jj)*W + px0 + i*step + ii]; if (isNaN(v)) nan++; else { s += v; n++; } }
+  dep[j*nx + i] = nan > n ? NaN : -(s/n);
+ }
+ // a no-data cell is reef or land only if shallow water is close by; otherwise it is open ocean beyond the survey
+ const R = 3;
+ for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
+  const k = j*nx + i; let d = dep[k], land = false;
+  if (isNaN(d)) {
+   let shallow = false, deep = 0, dn = 0;
+   for (let jj = Math.max(0, j-R); jj <= Math.min(ny-1, j+R); jj++) for (let ii = Math.max(0, i-R); ii <= Math.min(nx-1, i+R); ii++) {
+    const v = dep[jj*nx + ii]; if (isNaN(v)) continue; if (v < 60) shallow = true; deep += v; dn++; }
+   land = shallow; d = land ? 0 : (dn ? Math.max(deep/dn, 1500) : 2500);
+  }
+  pos.setZ(k, land ? 0.9 : -0.42*Math.sqrt(Math.max(d, 0)));
+  (land ? c.copy(SAND) : depthColor(d, c)).toArray(col, k*3);
+ }
+ geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+ geo.computeVertexNormals();
+ const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({vertexColors:true, roughness:0.85, metalness:0}));
+ m.rotation.x = -Math.PI/2;
+ if (mesh) { scene.remove(mesh); mesh.geometry.dispose(); mesh.material.dispose(); }
+ mesh = m; scene.add(mesh);
+ // island marker
+ if (marker) { scene.remove(marker); marker = null; }
+ if (island) {
+  const gx = ((tx(island[2],z)-x0)*TS - px0)/step, gy = ((ty(island[1],z)-y0)*TS - py0)/step;
+  const wx = geo.parameters.width, wy = geo.parameters.height;
+  marker = new THREE.Group();
+  const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 9, 8), new THREE.MeshBasicMaterial({color:0xff3d6e}));
+  stem.position.y = 4.5; marker.add(stem);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(1.1, 16, 12), new THREE.MeshBasicMaterial({color:0xff3d6e}));
+  ball.position.y = 9.5; marker.add(ball);
+  marker.position.set(gx/(nx-1)*wx - wx/2, 0, gy/(ny-1)*wy - wy/2);
+  scene.add(marker);
+ }
+ const span = Math.max(geo.parameters.width, geo.parameters.height);
+ camera.position.set(span*0.15, span*0.62, span*0.78); controls.target.set(0, -4, 0); controls.update();
+ document.getElementById('capName').textContent = (island ? island[0] + ', ' : '') + ATOLL_NAMES[id] + ' Atoll';
+ document.querySelectorAll('.fly button').forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.atoll === id));
+ document.getElementById('anyAtoll').value = id;
+ loading.hidden = true;
+}
+let marker = null;
+window.flyTo = (id, island) => load(id, island);
+document.querySelector('.fly').addEventListener('click', e => { const b = e.target.closest('button[data-atoll]'); if (b) load(b.dataset.atoll); });
+document.getElementById('anyAtoll').addEventListener('change', e => e.target.value && load(e.target.value));
+
+function size(){ const r = canvas.getBoundingClientRect(); renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix(); }
+addEventListener('resize', size); size();
+// shift the model right on wide screens so the text stays readable
+let visible = true;
+new IntersectionObserver(es => visible = es[0].isIntersecting).observe(canvas);
+renderer.setAnimationLoop(() => {
+ if (!visible) return;
+ const wide = innerWidth > 900;
+ camera.setViewOffset(canvas.clientWidth, canvas.clientHeight, wide ? -canvas.clientWidth*0.18 : 0, wide ? 0 : -canvas.clientHeight*0.08, canvas.clientWidth, canvas.clientHeight);
+ controls.update(); renderer.render(scene, camera);
+});
+load('L');
 </script>
 </body>
 </html>
