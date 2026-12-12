@@ -117,10 +117,21 @@ section{padding:64px 0 10px}
 .q.soon .art *{stroke:var(--c)}
 .q.soon .go{color:var(--ink3)}
 .q.dim{opacity:.32}
+.q .any{display:inline-block;white-space:nowrap;margin-top:3px;font-style:normal;background:rgba(255,255,255,.22);border-radius:999px;padding:1px 7px;margin-left:4px;letter-spacing:.04em}
+.q.soon .any{background:var(--paper)}
 a.q:hover{transform:translateY(-3px)}
 .q.dark-ink{color:#1d1600}
 .q.dark-ink .art *{stroke:#1d1600}
 
+/* works anywhere */
+.world{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:36px;align-items:center;background:linear-gradient(120deg,#e6fbf6,#e8f0ff 60%,#fdf2e3);border:1px solid var(--line);border-radius:22px;padding:34px}
+.world .sub{margin-bottom:0}
+.wlist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wlist a{display:block;background:#fff;border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);border-left:5px solid var(--c)}
+.wlist a:hover{box-shadow:0 6px 18px rgba(11,28,58,.1)}
+.wlist b{display:block;font:800 16px/1.2 var(--headfont);letter-spacing:-.04em;color:var(--c);filter:brightness(.85);word-break:break-word}
+.wlist span{font-size:13.5px;color:var(--ink2)}
+@media (max-width:900px){.world{grid-template-columns:1fr;padding:24px}.wlist{grid-template-columns:1fr}}
 /* live */
 .live{background:var(--abyss);color:#e6f0ff;margin-top:70px;padding:60px 0}
 .live .wrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:48px;align-items:start}
@@ -169,6 +180,22 @@ ul.log li{display:grid;grid-template-columns:120px 1fr;gap:14px;padding:10px 0;b
 ul.log time{color:var(--ink3);font-size:14px}
 ul.log b{display:inline-block;font-size:11px;font-weight:700;color:#fff;background:var(--c);border-radius:4px;padding:1px 6px;margin-right:6px;vertical-align:1px}
 
+/* I-Hex dialog */
+dialog#ihex{margin:auto;max-width:600px;width:calc(100% - 32px);border:0;border-radius:20px;padding:0;color:var(--ink);box-shadow:0 30px 80px rgba(4,16,48,.5)}
+dialog#ihex::backdrop{background:rgba(4,16,48,.6);backdrop-filter:blur(3px)}
+dialog#ihex form{padding:28px 30px 24px;background:linear-gradient(180deg,#e6fbf6 0,#fff 130px)}
+dialog#ihex .kick{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0f8f86;margin-bottom:6px}
+dialog#ihex h2{font:800 26px/1.15 var(--headfont);letter-spacing:-.03em;margin-bottom:12px}
+dialog#ihex p{font-size:15px;color:var(--ink2);margin-bottom:10px}
+dialog#ihex dl{display:grid;grid-template-columns:100px 1fr;gap:8px 14px;font-size:14px;margin:12px 0 18px;padding:14px 16px;background:var(--paper);border-radius:12px}
+dialog#ihex dt{font-weight:700}
+dialog#ihex dd{margin:0;color:var(--ink2)}
+.dlg-btns{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end}
+.dlg-btns a{font-weight:600;font-size:14px}
+.dlg-btns button{border:0;background:var(--ink);color:#fff;border-radius:12px;padding:11px 18px;font-weight:700}
+.linkish{border:0;background:none;padding:0;color:var(--link);text-decoration:underline;text-underline-offset:2px;font:inherit;cursor:pointer}
+footer .linkish{color:#9fd8ff}
+@media (max-width:520px){dialog#ihex dl{grid-template-columns:1fr;gap:2px}dialog#ihex dt{margin-top:6px}}
 /* footer, logos as on raalhu storm */
 footer{margin-top:70px;background:var(--abyss);color:#a6b6cf;font-size:13.5px;padding:30px 0 38px}
 footer a{color:#9fd8ff}
@@ -274,6 +301,23 @@ footer b{color:#fff}
  </div>
 </section>
 
+<section id="anywhere">
+ <div class="wrap">
+  <div class="world">
+   <div>
+    <h2 class="eyeq">Not just the Maldives</h2>
+    <p class="sub">Several tools work for any island, coast or place on Earth. Researchers in Sri Lanka, Lakshadweep, Chagos, the Pacific or anywhere else can use them as they are, for free.</p>
+   </div>
+   <div class="wlist">
+    <a href="https://zubba02.github.io/vodun-web/" style="--c:var(--c-shore)"><b>vodun.</b><span>Shoreline change for any island or coast, from Sentinel-2 and Landsat</span></a>
+    <a href="https://zubba02.github.io/fehikan-web/" style="--c:var(--c-green)"><b>fehikan.</b><span>Vegetation cover for any island, year by year</span></a>
+    <a href="https://zubba02.github.io/kureege_moosun-web/" style="--c:#c2410c"><b>kureege_moosun.</b><span>Climate since 1940 at any point you click</span></a>
+    <a href="https://zubba02.github.io/musthaqbalge_moosun-web/" style="--c:#be185d"><b>musthaqbalge_moosun.</b><span>Climate projections to 2050 at any point you click</span></a>
+   </div>
+  </div>
+ </div>
+</section>
+
 <div class="live" id="live">
  <div class="wrap">
   <div>
@@ -308,6 +352,10 @@ footer b{color:#fff}
      <tr><td>Sea temperature</td><td>NOAA CoralTemp 5 km, 1985 to now; DHW and alert levels</td></tr>
      <tr><td>Rain, wind, haze</td><td>ECMWF IFS 9 km, 48 h; CAMS particulates</td></tr>
      <tr><td>Shorelines</td><td>Sentinel-2 10 m since 2017, Landsat 30 m since 1990</td></tr>
+     <tr><td>Sea level</td><td>IPCC AR6 projections for the Maldives, with extreme-water-level return periods</td></tr>
+     <tr><td>Climate</td><td>ERA5 since 1940; CMIP6 high-resolution projections to 2050</td></tr>
+     <tr><td>Earthquakes</td><td>USGS catalogue; indicative tsunami travel times and heights</td></tr>
+     <tr><td>Night lights</td><td>NASA Black Marble VIIRS, monthly, per island</td></tr>
     </table>
    </div>
    <div class="rbox" style="--c:var(--c-sea)">
@@ -322,7 +370,7 @@ footer b{color:#fff}
      <li><a href="https://zubba02.github.io/hoonu-web/warnings.json">Heat-stress levels by atoll</a> (JSON, daily)</li>
      <li><a href="https://zubba02.github.io/vai-web/forecast_point.csv">Rain and wind point forecast</a> (CSV)</li>
      <li><a href="https://github.com/zubba02/raalhu-web/tree/main/data">Wave forecast archive</a></li>
-     <li>Code: <a href="https://github.com/zubba02/raalhu-web">raalhu</a>, <a href="https://github.com/zubba02/vai-web">vai</a>, <a href="https://github.com/zubba02/hoonu-web">hoonu</a>, <a href="https://github.com/zubba02/vodun-web">vodun</a>, <a href="https://github.com/zubba02/funmin-web">funmin</a></li>
+     <li>Code: <a href="https://github.com/zubba02/raalhu-web">raalhu</a>, <a href="https://github.com/zubba02/vai-web">vai</a>, <a href="https://github.com/zubba02/hoonu-web">hoonu</a>, <a href="https://github.com/zubba02/vodun-web">vodun</a>, <a href="https://github.com/zubba02/funmin-web">funmin</a>, <a href="https://github.com/zubba02/rei_ali-web">rei_ali</a>, <a href="https://github.com/zubba02/fehikan-web">fehikan</a>, <a href="https://github.com/zubba02/lonugandu_ufulun-web">lonugandu_ufulun</a>, <a href="https://github.com/zubba02/kureege_moosun-web">kureege_moosun</a>, <a href="https://github.com/zubba02/musthaqbalge_moosun-web">musthaqbalge_moosun</a>, <a href="https://github.com/zubba02/gudun-web">gudun</a></li>
     </ul>
    </div>
    <div class="rbox" style="--c:var(--c-shore)">
@@ -338,7 +386,9 @@ footer b{color:#fff}
  <div class="wrap">
   <h2 class="eyeq">Updates</h2>
   <ul class="log">
-   <li style="--c:var(--c-depth)"><time datetime="2026-12-12">12 Dec 2026</time><span><b style="background:var(--c-depth)">funmin</b>Bathymetry explorer made public.</span></li>
+   <li><time datetime="2026-12-12">12 Dec 2026</time><span><b style="background:var(--c-sea)">lonugandu_ufulun</b><b style="background:var(--c-green)">fehikan</b><b style="background:#c2410c">kureege_moosun</b><b style="background:#be185d">musthaqbalge_moosun</b><b style="background:#475569">gudun</b>Sea level, vegetation, past and future climate, and earthquake and tsunami tools made public.</span></li>
+   <li><time datetime="2026-12-12">12 Dec 2026</time><span><b style="background:#3b2f8f">rei_ali</b>Night lights of every island made public.</span></li>
+   <li><time datetime="2026-12-12">12 Dec 2026</time><span><b style="background:var(--c-depth)">funmin</b>Bathymetry explorer made public.</span></li>
    <li><time datetime="2026-12-12">12 Dec 2026</time><span><b style="background:var(--c-shore)">vodun</b>Shoreline change explorer made public.</span></li>
    <li><time datetime="2026-12-11">11 Dec 2026</time><span><b style="background:var(--c-storm)">storm</b>Final Kaani run with the observed track (IMD Advisory 20).</span></li>
    <li><time datetime="2026-12-10">10 Dec 2026</time><span><b style="background:var(--c-storm)">storm</b>Kaani reruns as IMD bulletins 17, 20 and 22 moved the track.</span></li>
@@ -346,14 +396,31 @@ footer b{color:#fff}
    <li><time datetime="2026-11-26">26 Nov 2026</time><span><b style="background:var(--c-heat)">hoonu</b>Sea temperature site first published.</span></li>
    <li><time datetime="2026-11-19">19 Nov 2026</time><span><b style="background:var(--c-rain)">vai</b>Rain and wind forecast first published.</span></li>
    <li><time datetime="2026-10-13">13 Oct 2026</time><span><b style="background:var(--c-wave)">raalhu</b>First daily wave forecast for Laamu Atoll.</span></li>
+     <li><time datetime="2021">2021</time><span><b style="background:#0b1c3a">I-Hex</b>The <a href="https://i-hex.github.io/">I-Hex Island Health Explorer</a> launched on Google Earth Engine, where this work began. <button class="linkish" data-open-ihex>Who made it</button></span></li>
   </ul>
  </div>
 </section>
+
+<dialog id="ihex" aria-labelledby="ihexT">
+ <form method="dialog">
+  <p class="kick">Since 2021</p>
+  <h2 id="ihexT">atholhu. is the next chapter of I-Hex</h2>
+  <p>This work began in 2021 as the <a href="https://i-hex.github.io/" target="_blank" rel="noopener">I-Hex Island Health Explorer</a>, a free Google Earth Engine tool for island climate, geomorphology and ocean data across the central Indian Ocean. atholhu. rebuilds it as fast, free web tools that need no account, adds daily forecasts, and brings the seabed into 3D.</p>
+  <p>We thank everyone who built I-Hex:</p>
+  <dl>
+   <dt>Advisors</dt><dd>Dr Yves Plancherel, Prof. Matthew Piggott, Dr Phillippa J. Mason, Dr Emma Ransome</dd>
+   <dt>Developers</dt><dd>Shuaib Rasheed (lead), Ellyess Benmoufok, Hayley Firth, Ophélie Meuriot; Sequoia Trevorrow (reviewer)</dd>
+   <dt>Partners</dt><dd>Imperial College London and the Banyan Tree Foundation, with funding from Research England's Strategic Priorities Fund</dd>
+  </dl>
+  <div class="dlg-btns"><a href="https://i-hex.github.io/" target="_blank" rel="noopener">Visit the original I-Hex</a><button value="ok" autofocus>Explore atholhu.</button></div>
+ </form>
+</dialog>
 
 <footer>
  <div class="wrap foot">
   <div>
    <p><b>atholhu.</b> Contact <a href="mailto:shuaib.rasheed@mnu.edu.mv">shuaib.rasheed@mnu.edu.mv</a></p>
+   <p>Built on the <a href="https://i-hex.github.io/">I-Hex Island Health Explorer</a> (2021). <button class="linkish" data-open-ihex>Acknowledgements</button></p>
    <p>Research products for guidance only, not for navigation or safety-critical use. For official warnings follow the <a href="https://www.meteorology.gov.mv/">Maldives Meteorological Service</a> and NDMA.</p>
   </div>
   <div class="institution-logos" role="group" aria-label="Institutional references">
@@ -389,19 +456,27 @@ const ART = {
  sea:'<path d="M5 80h140"/><path d="M5 62c15-10 30-10 45 0s30 10 45 0 30-10 45 0"/><path d="M75 10v38M60 33l15 15 15-15"/>',
  green:'<path d="M75 105V55"/><path d="M75 55c0-25 18-42 45-42 0 26-18 42-45 42Z"/><path d="M75 72c0-20-15-32-38-32 0 20 15 32 38 32Z"/>',
  storm:'<path d="M75 20a40 40 0 1 0 40 40"/><path d="M75 40a20 20 0 1 0 20 20"/>',
+ light:'<path d="M95 15a40 40 0 1 0 30 55A32 32 0 0 1 95 15Z"/><path d="M30 95h10M55 95h10M80 95h10"/>',
+ past:'<path d="M15 90h120"/><path d="M25 80V60M45 80V52M65 80V64M85 80V44M105 80V36M125 80V24"/>',
+ future:'<path d="M15 85c30-5 50-25 70-45s40-25 50-25"/><path d="M118 10l17 5-5 17"/>',
+ quake:'<path d="M5 60h30l10-30 15 60 15-45 10 15h60"/>',
  sun:'<circle cx="75" cy="55" r="22"/><path d="M75 10v12M75 88v12M30 55h12M108 55h12M43 23l8 8M99 79l8 8M43 87l8-8M99 31l8-8"/>',
  haze:'<path d="M10 40h100M25 60h110M10 80h90"/>',
 };
 const QS = [
  {k:'wave', c:'var(--c-wave)', tool:'raalhu', q:'Will the sea be rough tomorrow?', p:'Hour-by-hour wave height and direction inside the atoll and out.', go:'Open the wave forecast', url:BASE+'/raalhu-web/', who:['sea','reef','council']},
  {k:'depth', c:'var(--c-depth)', tool:'funmin', q:'What does the seabed around my atoll look like?', p:'Fly over every atoll in 3D at 10 m detail, a first for the Maldives. Draw depth profiles.', go:'Explore the seabed in 3D', url:BASE+'/funmin-web/', who:['all','reef','research','sea']},
- {k:'shore', c:'var(--c-shore)', tool:'vodun', q:'Is my island\'s beach eroding?', p:'Map shorelines for any island back to 1990, see where it grew or shrank, and download them.', go:'Map and download shorelines', url:BASE+'/vodun-web/', who:['all','council','research']},
+ {k:'shore', c:'var(--c-shore)', tool:'vodun', q:'Is my island\'s beach eroding?', p:'Map shorelines for any island back to 1990, see where it grew or shrank, and download them.', go:'Map and download shorelines', url:BASE+'/vodun-web/', who:['all','council','research'], anywhere:true},
  {k:'heat', c:'var(--c-heat)', tool:'hoonu', q:'Are the corals near me under heat stress?', p:'Bleaching alerts for every atoll, a 10-day outlook and 40 years of sea temperature.', go:'Check coral heat stress', url:BASE+'/hoonu-web/', who:['all','reef','research']},
  {k:'rain', c:'var(--c-rain)', tool:'vai', q:'Will it rain or blow this weekend?', p:'Rain, wind and gusts for the next 48 hours, with a GIF to share on Viber.', go:'See rain and wind', url:BASE+'/vai-web/', who:['all','sea','council']},
  {k:'storm', c:'var(--c-storm)', tool:'raalhu storm', q:'Is a storm surge coming to my island?', p:'When a cyclone is near, we run sea state and udha risk island by island.', go:'Open storm runs', url:BASE+'/raalhu-web/storm.html', who:['council','sea']},
  {k:'haze', c:'#5d6f8f', tool:'vai', q:'Is the haze bad today?', p:'Particulate haze and air quality, which drifts in from the north from December to March.', go:'See the haze forecast', url:BASE+'/vai-web/', who:['all','council']},
- {k:'sea', c:'var(--c-sea)', tool:'moodhu', q:'How high could the sea be in 2050 or 2100?', p:'Sea-level rise scenarios for each atoll and what they mean for island height.', url:'', who:['all','council','research']},
- {k:'green', c:'var(--c-green)', tool:'fehi', q:'How has the vegetation on my island changed?', p:'Green cover as a share of each island, year by year from satellites.', url:'', who:['all','council','research']},
+ {k:'light', c:'#3b2f8f', tool:'rei_ali', q:'Is my island getting brighter at night?', p:'Night-time light for every island, month by month: growth, newly lit islands and atoll totals.', go:'See night lights', url:BASE+'/rei_ali-web/', who:['all','council','research']},
+ {k:'sea', c:'var(--c-sea)', tool:'lonugandu_ufulun', q:'How high could the sea be in 2050 or 2100?', p:'IPCC sea-level scenarios, when key heights are crossed, and how often today\'s extreme high waters will return.', go:'See sea-level scenarios', url:BASE+'/lonugandu_ufulun-web/', who:['all','council','research']},
+ {k:'green', c:'var(--c-green)', tool:'fehikan', q:'How has the vegetation on my island changed?', p:'Green cover as a share of the island, year by year, from free satellite images processed in your browser.', go:'Measure vegetation', url:BASE+'/fehikan-web/', who:['all','council','research'], anywhere:true},
+ {k:'past', c:'#c2410c', tool:'kureege_moosun', q:'Is it hotter than when I was young?', p:'Temperature, rain, wind and sunshine since 1940 for any atoll, with records, trends and climate stripes.', go:'Explore past climate', url:BASE+'/kureege_moosun-web/', who:['all','research','council'], anywhere:true},
+ {k:'future', c:'#be185d', tool:'musthaqbalge_moosun', q:'What will the weather be like in 2050?', p:'High-resolution CMIP6 projections for any atoll: heat, rain, wind, humidity and extremes.', go:'See future climate', url:BASE+'/musthaqbalge_moosun-web/', who:['all','research','council'], anywhere:true},
+ {k:'quake', c:'#475569', tool:'gudun', q:'How fast could a tsunami reach us?', p:'Indian Ocean earthquakes and indicative tsunami arrival times and heights for every atoll.', go:'Explore earthquakes and tsunami', url:BASE+'/gudun-web/', who:['council','research','all']},
  {k:'sun', c:'var(--c-sun)', tool:'iru', q:'How much power could my island get from the sun?', p:'Solar potential and a simple solar, battery and diesel calculator.', url:'', who:['council','research']},
 ];
 let WHO = 'all';
@@ -412,7 +487,7 @@ function renderQs(){
   const soon = !q.url, dim = WHO !== 'all' && !q.who.includes(WHO);
   const ink = q.k === 'sun' && !soon ? ' dark-ink' : '';
   const inner = `<svg class="art" viewBox="0 0 150 110" aria-hidden="true">${ART[q.k]}</svg>
-   <small>${esc(q.tool)}.</small><b>${esc(q.q)}</b><p>${esc(q.p)}</p>
+   <small>${esc(q.tool)}.${q.anywhere ? ' <em class="any">works anywhere</em>' : ''}</small><b>${esc(q.q)}</b><p>${esc(q.p)}</p>
    <span class="go">${soon ? 'Coming soon' : esc(q.go) + ' →'}</span>`;
   return soon ? `<div class="q soon${dim?' dim':''}" style="--c:${q.c}">${inner}</div>`
               : `<a class="q${ink}${dim?' dim':''}" style="--c:${q.c}" href="${esc(q.url)}">${inner}</a>`;
@@ -486,8 +561,12 @@ function renderIsland(){
   {c:'var(--c-wave)', s:'Waves', b: wave.a ? 'Wave forecast available' : 'Wave forecast coming', p:wave.t, url: wave.a ? BASE+'/raalhu-web/' : '', go:'Open raalhu →'},
   {c:'var(--c-shore)', s:'Shoreline', b:`Has ${name} grown or shrunk?`, p:`Trace its coastline since 1990 in vodun. Zoom to ${lat.toFixed(3)}, ${lon.toFixed(3)} and draw round the island.`, url:BASE+'/vodun-web/', go:'Open vodun →'},
   {c:'var(--c-rain)', s:'Rain and wind', b:'The next 48 hours', p:`Rain, wind, gusts and haze over ${esc(at.name)}.`, url:BASE+'/vai-web/', go:'Open vai →'},
-  {c:'var(--c-sea)', s:'Sea level', b:`${name} in 2050 and 2100`, p:'Sea-level scenarios for the island. Coming soon.', soon:true},
-  {c:'var(--c-green)', s:'Vegetation', b:`How green is ${name}?`, p:'Vegetation change from satellites. Coming soon.', soon:true},
+  {c:'#5b4fd0', s:'Night lights', b:`${name} after dark`, p:'How bright the island is at night, month by month, from NASA VIIRS.', url:BASE+'/rei_ali-web/', go:'Open rei_ali →'},
+  {c:'var(--c-sea)', s:'Sea level', b:'The sea in 2050 and 2100', p:'IPCC scenarios for the Maldives and how often extreme high water will return.', url:BASE+'/lonugandu_ufulun-web/', go:'Open lonugandu_ufulun →'},
+  {c:'var(--c-green)', s:'Vegetation', b:`How green is ${name}?`, p:`Trace the island and measure its green cover year by year.`, url:BASE+'/fehikan-web/', go:'Open fehikan →'},
+  {c:'#c2410c', s:'Past climate', b:`${esc(at.name)} since 1940`, p:'Temperature, rain and wind records and trends for the atoll.', url:BASE+'/kureege_moosun-web/', go:'Open kureege_moosun →'},
+  {c:'#be185d', s:'Future climate', b:`${esc(at.name)} in 2050`, p:'How hot, wet and windy the atoll could get.', url:BASE+'/musthaqbalge_moosun-web/', go:'Open musthaqbalge_moosun →'},
+  {c:'#64748b', s:'Tsunami', b:'Arrival time and height', p:`Indicative tsunami arrival for ${esc(at.name)} from Indian Ocean earthquakes.`, url:BASE+'/gudun-web/', go:'Open gudun →'},
  ];
  $('#isGrid').innerHTML = cards.map(k => {
   const body = `<small>${k.s}</small><b>${esc(k.b)}</b><p>${k.raw ? k.p : esc(k.p)}</p>${k.soon ? '' : `<span class="go">${k.go}</span>`}`;
@@ -552,6 +631,15 @@ sc.onload = () => { try {
  $('#tWaves').textContent = `Laamu Atoll, forecast for ${fmt(d)}, posted ${ago(ix.updated)}. ${a.dates.length} days in the archive.`;
 } catch(e){} };
 document.head.appendChild(sc);
+
+/* I-Hex popup: shown on the first visit, and from the links */
+const dlg = $('#ihex');
+const openIhex = () => { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } };
+document.querySelectorAll('[data-open-ihex]').forEach(b => b.addEventListener('click', openIhex));
+dlg.addEventListener('close', () => { try { localStorage.setItem('atholhu-ihex-seen', '1'); } catch (e) {} });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+let seen = false; try { seen = localStorage.getItem('atholhu-ihex-seen') === '1'; } catch (e) {}
+if (!seen) setTimeout(openIhex, 700);
 
 /* atoll picker */
 const any = $('#anyAtoll');
