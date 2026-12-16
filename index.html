@@ -83,6 +83,28 @@ button{cursor:pointer}
 .is-head h2{font:800 32px/1.1 var(--headfont);letter-spacing:-.035em;color:#fff}
 .is-head span{color:#9fb3d3}
 .is-head button{margin-left:auto;border:1px solid rgba(184,255,242,.35);background:none;color:#d6f6ff;border-radius:999px;padding:6px 14px;font-size:13px}
+/* island snapshot */
+.snap{display:grid;grid-template-columns:repeat(12,1fr);gap:12px;margin-bottom:26px}
+.sn{position:relative;overflow:hidden;border-radius:18px;padding:16px 18px 14px;color:#fff;background:var(--g);min-height:150px;display:flex;flex-direction:column;text-decoration:none}
+.sn:after{content:'';position:absolute;inset:0;background:radial-gradient(110% 80% at 100% 0%,rgba(255,255,255,.2),transparent 55%);pointer-events:none}
+a.sn:hover{filter:brightness(1.07)}
+.sn small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85;position:relative;z-index:1}
+.sn .big{font:800 44px/1 var(--headfont);letter-spacing:-.04em;margin:8px 0 2px;position:relative;z-index:1;display:flex;align-items:baseline;gap:6px}
+.sn .big u{text-decoration:none;font-size:17px;font-weight:700;opacity:.85;letter-spacing:0}
+.sn .sub{font-size:13.5px;color:#fff;opacity:.92;position:relative;z-index:1;max-width:none;margin:0}
+.sn .sub b{font-weight:700}
+.sn svg.spark{position:relative;z-index:1;margin-top:auto;width:100%;height:46px;display:block}
+.sn .src{position:relative;z-index:1;font-size:11px;opacity:.7;margin-top:6px}
+.sn .arrow{display:inline-block;width:26px;height:26px;margin-left:4px;vertical-align:-4px}
+.sn.load .big{opacity:.4}
+.sn.w6{grid-column:span 6}.sn.w4{grid-column:span 4}.sn.w3{grid-column:span 3}
+.sn .pitches{display:flex;flex-wrap:wrap;gap:3px;margin-top:auto;position:relative;z-index:1}
+.sn .pitches i{width:9px;height:6px;border-radius:1px;background:rgba(255,255,255,.75)}
+.sn .pitches i.part{background:rgba(255,255,255,.35)}
+.lvlchip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:800;background:rgba(255,255,255,.22)}
+.is-sub{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#9fb3d3;margin:0 0 10px}
+@media (max-width:1000px){.snap .sn{grid-column:span 6!important}}
+@media (max-width:560px){.snap{grid-template-columns:1fr}.snap .sn{grid-column:auto!important}.sn .big{font-size:38px}}
 .is-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
 .is-card{display:block;text-decoration:none;color:#e6f0ff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-left:5px solid var(--c);border-radius:12px;padding:15px 16px}
 a.is-card:hover,button.is-card:hover{background:rgba(255,255,255,.11)}
@@ -281,6 +303,8 @@ footer b{color:#fff}
 <section id="island" aria-live="polite">
  <div class="wrap">
   <div class="is-head"><h2 id="isName"></h2><span id="isWhere"></span><button id="isClose">Clear</button></div>
+  <div class="snap" id="isSnap"></div>
+  <h3 class="is-sub">Open it in the tools</h3>
   <div class="is-grid" id="isGrid"></div>
  </div>
 </section>
@@ -386,6 +410,7 @@ footer b{color:#fff}
  <div class="wrap">
   <h2 class="eyeq">Updates</h2>
   <ul class="log">
+   <li><time datetime="2026-12-16">16 Dec 2026</time><span><b style="background:#0b1c3a">atholhu.</b>Pick an island for a live snapshot: its size, waves and overwash risk from raalhu., wind, rain and air quality from vai., and sea temperature from hoonu.</span></li>
    <li><time datetime="2026-12-15">15 Dec 2026</time><span><b style="background:#0b1c3a">atholhu.</b>Every tool now shares one look and menu, and opens at your island from here. rei_ali night lights load by themselves, with nothing to upload.</span></li>
    <li><time datetime="2026-12-14">14 Dec 2026</time><span><b style="background:var(--c-wave)">raalhu</b>Wave forecast extended to the whole Maldives, with detailed nests for 11 atolls.</span></li>
    <li><time datetime="2026-12-12">12 Dec 2026</time><span><b style="background:var(--c-sea)">lonugandu_ufulun</b><b style="background:var(--c-green)">fehikan</b><b style="background:#c0352b">kureege_moosun</b><b style="background:#be185d">musthaqbalge_moosun</b><b style="background:#475569">gudun</b>Sea level, vegetation, past and future climate, and earthquake and tsunami tools made public.</span></li>
@@ -549,10 +574,151 @@ function pick(r){
 }
 $('#isClose').addEventListener('click', () => { PICK = null; $('#island').classList.remove('on'); input.value = ''; markPin(null); window.scrollTo({top:0, behavior:'smooth'}); });
 
+/* ---------- island snapshot: live numbers from raalhu. (waves, overwash) and vai. (wind, rain, haze) ---------- */
+const SNAP = {raalhu:null, vai:null};
+const loadJS = src => new Promise((ok, no) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = () => no(new Error(src)); document.head.appendChild(s); });
+function getRaalhu(){
+ if (SNAP.raalhu) return SNAP.raalhu;
+ return SNAP.raalhu = (async () => {
+  const R = window.RAALHU_DATA || {};
+  if (!R.index) await loadJS(BASE + '/raalhu-web/data/index.js?t=' + Date.now());
+  const ix = window.RAALHU_DATA.index, ds = (ix.atolls.maldives || {}).dates || [];
+  const date = ds[ds.length - 1]; if (!date) throw new Error('no national run');
+  await Promise.all([loadJS(`${BASE}/raalhu-web/data/maldives/${date}/meta.js`), loadJS(`${BASE}/raalhu-web/data/maldives/${date}/islands.js`).catch(() => null)]);
+  const D = window.RAALHU_DATA;
+  return {meta: D[`maldives/${date}/meta`], isl: D[`maldives/${date}/islands`] || null, date};
+ })().catch(e => { SNAP.raalhu = null; throw e; });
+}
+function getVai(){
+ if (SNAP.vai) return SNAP.vai;
+ return SNAP.vai = (window.FORECAST ? Promise.resolve() : loadJS(BASE + '/vai-web/forecast_data.js')).then(() => window.FORECAST)
+  .catch(e => { SNAP.vai = null; throw e; });
+}
+const dist2 = (a, b, c, d) => (a - c) ** 2 + ((b - d) * Math.cos(a * Math.PI / 180)) ** 2;
+const nowIdx = (times) => { const t = Date.now(); let k = 0, bd = 1e18; times.forEach((x, i) => { const d = Math.abs(new Date(x).getTime() - t); if (d < bd) { bd = d; k = i; } }); return k; };
+function spark(vals, k, opt = {}){
+ const v = vals.map(x => (x == null || isNaN(x)) ? null : +x), ok = v.filter(x => x != null);
+ if (ok.length < 2) return '';
+ const W = 300, H = 46, max = Math.max(opt.min || 0, ...ok) || 1, n = v.length;
+ const X = i => (i / (n - 1)) * W, Y = x => H - 3 - (x / max) * (H - 8);
+ if (opt.bars) return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true">${v.map((x, i) => x == null ? '' : `<rect x="${X(i) - W / n / 2 + 1}" y="${Y(x)}" width="${Math.max(2, W / n - 2)}" height="${H - 3 - Y(x)}" rx="2" fill="rgba(255,255,255,${i === k ? .95 : .55})"/>`).join('')}</svg>`;
+ const pts = v.map((x, i) => x == null ? null : `${X(i).toFixed(1)},${Y(x).toFixed(1)}`).filter(Boolean);
+ return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="M${pts.join('L')}L${W},${H}L0,${H}Z" fill="rgba(255,255,255,.18)"/><path d="M${pts.join('L')}" fill="none" stroke="#fff" stroke-width="2.2" vector-effect="non-scaling-stroke"/>${v[k] != null ? `<circle cx="${X(k)}" cy="${Y(v[k])}" r="4" fill="#fff"/>` : ''}</svg>`;
+}
+const arrow = (deg) => `<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" style="transform:rotate(${deg}deg)"><path d="M12 3v15M6 12l6 7 6-7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const compass = d => ['N','NNE','NE','ENE','E','ESE','SE','SSE','S','SSW','SW','WSW','W','WNW','NW','NNW'][Math.round(((d % 360) + 360) % 360 / 22.5) % 16];
+const f1 = x => (x == null || isNaN(x)) ? '–' : (+x).toFixed(1);
+const KT = 1.94384;
+
+function snapArea(r){
+ const [name, lat, lon, aid, km2] = r, at = ATOLLS[aid], ha = km2 * 100;
+ const same = ISL.filter(x => x[3] === aid).sort((a, b) => b[4] - a[4]), rank = same.findIndex(x => x === r) + 1;
+ const pitches = ha / 0.714, full = Math.floor(Math.min(pitches, 120)), part = pitches < 120 && pitches % 1 > 0.15;
+ const ord = n => n + (['th','st','nd','rd'][(n % 100 - 20) % 10] || ['th','st','nd','rd'][n % 100] || 'th');
+ return `<div class="sn w4" style="--g:linear-gradient(135deg,#b7791f,#f2a20c)"><small>Island size</small>
+  <div class="big">${ha >= 100 ? f1(km2) + '<u>km²</u>' : Math.round(ha) + '<u>ha</u>'}</div>
+  <div class="sub">${ha >= 100 ? Math.round(ha) + ' ha · ' : ''}${rank ? `<b>${ord(rank)}</b> largest of ${same.length} named islands in ${esc(at.name)}` : ''}. About <b>${pitches >= 10 ? Math.round(pitches) : pitches.toFixed(1)}</b> football pitches.</div>
+  <div class="pitches" aria-hidden="true">${'<i></i>'.repeat(full)}${part ? '<i class="part"></i>' : ''}${pitches > 120 ? ' <span style="font-size:11px;opacity:.8">+' + Math.round(pitches - 120) + '</span>' : ''}</div>
+  <div class="src">OpenStreetMap outline</div></div>`;
+}
+function snapWaves(R, r){
+ const [name, lat, lon] = r, M = R.meta, spots = M.spots || [];
+ const s = spots.slice().sort((a, b) => dist2(a.lat, a.lon, lat, lon) - dist2(b.lat, b.lon, lat, lon))[0];
+ if (!s) return '';
+ const times = M.hours.map(h => new Date(new Date(M.t0).getTime() + h * 3600e3).toISOString()), k = nowIdx(times);
+ const mx = Math.max(...s.hs), km = s.hs.indexOf(mx), when = new Date(times[km]).toLocaleString('en-GB', {weekday:'short', hour:'2-digit', minute:'2-digit'});
+ const where = s.name.split(': ').slice(1).join(': ') || s.name;
+ return `<a class="sn w4" href="${waveLink(r)}" style="--g:linear-gradient(135deg,#0b4fb3,#1e7bff)"><small>Waves nearby</small>
+  <div class="big">${f1(s.hs[k])}<u>m</u>${s.dir ? arrow(s.dir[k]) : ''}</div>
+  <div class="sub">${s.dir ? `From the ${compass(s.dir[k])}, ` : ''}${f1(s.tm01[k])} s period${s.swell ? `, swell ${f1(s.swell[k])} m` : ''}. Peak <b>${f1(mx)} m</b> ${esc(when)}.</div>
+  ${spark(s.hs, k, {min:0.5})}<div class="src">raalhu. SWAN forecast · ${esc(where)}</div></a>`;
+}
+function snapOverwash(R, r){
+ const I = R.isl; if (!I || !I.islands) return '';
+ const [name, lat, lon] = r, nn = name.toLowerCase();
+ let best = null, bd = 1e9;
+ for (const i of I.islands) { const d = dist2(i.lat, i.lon, lat, lon) * (i.name && i.name.toLowerCase() === nn ? 0.2 : 1); if (d < bd) { bd = d; best = i; } }
+ const M = R.meta, times = M.hours.map(h => new Date(new Date(M.t0).getTime() + h * 3600e3).toISOString()), k = nowIdx(times);
+ if (!best || bd > 0.0004) return `<a class="sn w4" href="${waveLink(r)}" style="--g:linear-gradient(135deg,#2b3a67,#4c5d99)"><small>Overwash check</small><div class="big">–</div><div class="sub">${esc(name)} is not in the island overwash check yet.</div><div class="src">raalhu. island screening</div></a>`;
+ const lv = I.levels || (I.counter && I.counter.levels) || [0.05, 0.3], mx = best.max_chance || 0;
+ const lab = mx >= lv[1] ? ['High', '#b4232f', '#e2445c'] : mx >= lv[0] ? ['Moderate', '#b45309', '#f59e0b'] : ['Low', '#11705a', '#16a37f'];
+ return `<a class="sn w4" href="${waveLink(r)}" style="--g:linear-gradient(135deg,${lab[1]},${lab[2]})"><small>Overwash risk, next 48 h</small>
+  <div class="big">${Math.round(mx * 100)}<u>%</u> <span class="lvlchip">${lab[0]}</span></div>
+  <div class="sub">Chance that waves and tide wash over the island edge. Now ${Math.round((best.chance[k] || 0) * 100)}%.</div>
+  ${spark(best.chance.map(x => x * 100), k, {min:10})}<div class="src">raalhu. screening estimate, not a flood warning</div></a>`;
+}
+function vaiSeries(F, lat, lon){
+ const G = F.grid, PK = F.meta.packing || {}, nx = G.lons.length, ny = G.lats.length;
+ const j = Math.round((G.lats[0] - lat) / Math.abs(G.lats[0] - G.lats[1])), i = Math.round((lon - G.lons[0]) / Math.abs(G.lons[1] - G.lons[0]));
+ if (j < 0 || j >= ny || i < 0 || i >= nx) return null;
+ const at = (f, key) => { const a = f[key]; if (!a) return null; const x = Array.isArray(a[0]) ? a[j][i] : a[j * nx + i]; return x == null ? null : (Array.isArray(a[0]) ? x : x / (PK[key] || 1)); };
+ const o = {times:F.times, rain:[], speed:[], dir:[], gust:[], pm:[], aqi:[]};
+ F.fields.forEach(f => { const u = at(f, 'u'), v = at(f, 'v'); o.rain.push(at(f, 'precip')); o.speed.push(u == null ? null : Math.hypot(u, v)); o.dir.push(u == null ? null : (Math.atan2(-u, -v) * 180 / Math.PI + 360) % 360); o.gust.push(at(f, 'gust')); });
+ const P = F.pm;
+ if (P) { const pj = Math.round((P.lats[0] - lat) / Math.abs(P.lats[0] - P.lats[1])), pi = Math.round((lon - P.lons[0]) / Math.abs(P.lons[1] - P.lons[0])), pnx = P.lons.length;
+  P.fields.forEach(f => { const g = key => { const a = f[key]; if (!a || pj < 0 || pi < 0 || pj >= P.lats.length || pi >= pnx) return null; const x = a[pj * pnx + pi]; return x == null ? null : x / (P.packing[key] || 1); }; o.pm.push(g('pm2_5')); o.aqi.push(g('aqi')); }); }
+ return o;
+}
+function snapWind(S, r){
+ const k = nowIdx(S.times), sp = S.speed[k], g = S.gust[k];
+ const mx = Math.max(...S.speed.filter(x => x != null));
+ return `<a class="sn w3" href="${deep(BASE + '/vai-web/', r)}" style="--g:linear-gradient(135deg,#00708a,#00a9cc)"><small>Wind now</small>
+  <div class="big">${Math.round(sp * KT)}<u>kt</u>${S.dir[k] != null ? arrow(S.dir[k]) : ''}</div>
+  <div class="sub">From the ${compass(S.dir[k])}${g != null ? `, gusts <b>${Math.round(g * KT)} kt</b>` : ''}. Strongest in 48 h: ${Math.round(mx * KT)} kt.</div>
+  ${spark(S.speed.map(x => x == null ? null : x * KT), k, {min:10})}<div class="src">vai. ECMWF IFS 9 km</div></a>`;
+}
+function snapRain(S, r){
+ const k = nowIdx(S.times), sum = (a, b) => S.rain.slice(a, b).reduce((s, x) => s + (x || 0), 0);
+ const d24 = sum(k, k + 8), d48 = sum(k, S.rain.length);
+ const wet = d48 < 1 ? 'Mostly dry' : d48 < 10 ? 'A few showers' : d48 < 30 ? 'Showery' : 'Wet';
+ return `<a class="sn w3" href="${deep(BASE + '/vai-web/', r)}" style="--g:linear-gradient(135deg,#1b4a8a,#3f7fd6)"><small>Rain, next ${Math.min(48, (S.rain.length - k) * 3)} h</small>
+  <div class="big">${Math.round(d48)}<u>mm</u></div>
+  <div class="sub"><b>${wet}.</b> ${Math.round(d24)} mm in the next ${Math.min(24, (S.rain.length - k) * 3)} hours.</div>
+  ${spark(S.rain, k, {bars:true, min:2})}<div class="src">vai. ECMWF IFS 9 km, 3-hourly</div></a>`;
+}
+function snapHaze(S, r){
+ if (!S.pm.length || S.pm.every(x => x == null)) return '';
+ const k = nowIdx(S.times), pm = S.pm[k], aqi = S.aqi[k];
+ const band = aqi == null ? (pm < 9 ? 0 : pm < 35.5 ? 1 : pm < 55.5 ? 2 : 3) : (aqi <= 50 ? 0 : aqi <= 100 ? 1 : aqi <= 150 ? 2 : 3);
+ const B = [['Good','#11705a','#22a06b'],['Moderate','#9a6b00','#e0a800'],['Unhealthy for some','#a14400','#e8742a'],['Unhealthy','#9b1c31','#e2445c']][band];
+ return `<a class="sn w3" href="${deep(BASE + '/vai-web/', r)}" style="--g:linear-gradient(135deg,${B[1]},${B[2]})"><small>Air quality</small>
+  <div class="big">${aqi != null ? Math.round(aqi) + '<u>US AQI</u>' : Math.round(pm) + '<u>µg/m³</u>'}</div>
+  <div class="sub"><b>${B[0]}.</b> PM2.5 ${f1(pm)} µg/m³ now.</div>
+  ${spark(S.pm, k, {min:15})}<div class="src">vai. CAMS haze forecast</div></a>`;
+}
+function snapHeat(r){
+ const w = HEAT && HEAT.atolls.find(x => x.id === r[3]); if (!w) return '';
+ const L = LV[Math.min(w.now.level|0, 4)];
+ return `<a class="sn w3" href="${deep(BASE + '/hoonu-web/', r)}" style="--g:linear-gradient(135deg,#b0103f,#ff3d6e)"><small>Sea temperature</small>
+  <div class="big">${w.now.sst.toFixed(1)}<u>°C</u></div>
+  <div class="sub">${w.now.anom >= 0 ? '+' : ''}${w.now.anom.toFixed(1)} °C on normal. <span class="lvlchip" style="background:${L[1]};color:${L[2]}">${L[0]}</span></div>
+  <div class="src" style="margin-top:auto">hoonu. NOAA Coral Reef Watch, atoll average</div></a>`;
+}
+let SNAP_TOKEN = 0;
+async function renderSnap(){
+ const r = PICK; if (!r) return;
+ const my = ++SNAP_TOKEN, box = $('#isSnap');
+ const ph = (t, g, w = 'w4') => `<div class="sn ${w} load" style="--g:${g}"><small>${t}</small><div class="big">···</div><div class="sub">Loading…</div></div>`;
+ const parts = {area: snapArea(r), heat: snapHeat(r), waves: ph('Waves nearby', 'linear-gradient(135deg,#0b4fb3,#1e7bff)'), over: ph('Overwash risk', 'linear-gradient(135deg,#2b3a67,#4c5d99)'),
+  wind: ph('Wind now', 'linear-gradient(135deg,#00708a,#00a9cc)', 'w3'), rain: ph('Rain, next 48 h', 'linear-gradient(135deg,#1b4a8a,#3f7fd6)', 'w3'), haze: ''};
+ const draw = () => { if (my !== SNAP_TOKEN) return;
+  box.innerHTML = parts.area + parts.waves + parts.over + parts.wind + parts.rain + parts.haze + parts.heat;
+  // keep rows full: top row three wide tiles, bottom row whatever is left shares the width
+  const t = [...box.children], top = t.slice(0, 3), rest = t.slice(3), w = rest.length ? Math.max(3, Math.floor(12 / rest.length)) : 4;
+  top.forEach(x => x.style.gridColumn = `span ${top.length < 3 ? 12 / top.length : 4}`); rest.forEach(x => x.style.gridColumn = `span ${w}`);
+ };
+ draw();
+ getRaalhu().then(R => { parts.waves = snapWaves(R, r); parts.over = snapOverwash(R, r); draw(); })
+  .catch(() => { parts.waves = ''; parts.over = ''; draw(); });
+ getVai().then(F => { const S = vaiSeries(F, r[1], r[2]); if (!S) throw 0; parts.wind = snapWind(S, r); parts.rain = snapRain(S, r); parts.haze = snapHaze(S, r); draw(); })
+  .catch(() => { parts.wind = ''; parts.rain = ''; draw(); });
+}
+
 function renderIsland(){
  if (!PICK) return;
  const [name, lat, lon, aid] = PICK, at = ATOLLS[aid];
  $('#isName').textContent = name;
+ if (renderIsland.last !== PICK) { renderIsland.last = PICK; renderSnap(); } else { const h = $('#isSnap .sn[href*="hoonu-web"]'); if (!h && HEAT) renderSnap(); }
  $('#isWhere').textContent = `${at.name} Atoll · ${lat.toFixed(3)}°${lat >= 0 ? 'N' : 'S'}, ${lon.toFixed(3)}°E`;
  const w = HEAT && HEAT.atolls.find(x => x.id === aid);
  const heat = w ? (() => { const L = LV[Math.min(w.now.level|0, 4)];
