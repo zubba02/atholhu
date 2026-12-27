@@ -16,7 +16,7 @@
 :root{
  --abyss:#061638;--deep:#0a2a63;--reef:#1479d4;--lagoon:#19c3c9;--shallow:#b8fff2;--sand:#f6e7c1;
  --paper:#f2f7fc;--panel:#fff;--ink:#0b1c3a;--ink2:#46597b;--ink3:#7b8ba6;--line:#dbe4f0;--link:#1565d8;
- --c-wave:#1e7bff;--c-storm:#7b4dff;--c-rain:#00a9cc;--c-heat:#ff3d6e;--c-shore:#f2a20c;--c-depth:#10b99a;--c-sea:#3f51e8;--c-green:#3fae49;--c-sun:#f5c400;
+ --c-wave:#1e7bff;--c-tide:#0891b2;--c-storm:#7b4dff;--c-rain:#00a9cc;--c-heat:#ff3d6e;--c-shore:#f2a20c;--c-depth:#10b99a;--c-sea:#3f51e8;--c-green:#3fae49;--c-sun:#f5c400;
  --font:'DM Sans',system-ui,-apple-system,"Segoe UI",sans-serif;
  --headfont:'Manrope','DM Sans',system-ui,sans-serif;
 }
@@ -248,6 +248,64 @@ footer b{color:#fff}
  .institution-logo{width:58px;height:49px}.institution-logo--imperial{width:120px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.q{transition:none}}
+
+
+/* ---------- live adverts: raalhu. waves and dhiyavaru. tides, side by side ---------- */
+#seanow{padding:56px 0 0}
+.adhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:18px}
+.adhead .sub{margin-bottom:0}
+.adpick{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--ink2)}
+.adbox{position:relative;width:min(320px,100%)}.adbox svg{position:absolute;left:13px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:var(--ink3);stroke-width:2;pointer-events:none}
+.adbox input{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 14px 0 40px;font-weight:700;font-size:15px}
+.adbox input:focus{outline:2px solid var(--lagoon);outline-offset:1px}
+.adbox .sugg{min-width:280px;left:auto;right:0}
+.adbox .sugg .hd{display:block;padding:9px 16px 4px;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink3)}
+@media(max-width:600px){.adpick{width:100%}.adbox{flex:1}}
+.ads{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ad{position:relative;overflow:hidden;display:flex;flex-direction:column;padding:26px;border-radius:24px;color:#fff}
+.ad.wave{background:radial-gradient(110% 80% at 100% 0%,rgba(110,168,255,.35),transparent 55%),linear-gradient(140deg,#060e1e 0%,#0b2a63 55%,#0b4fb3 100%)}
+.ad.tide{background:radial-gradient(110% 80% at 100% 0%,rgba(25,195,201,.35),transparent 55%),linear-gradient(140deg,#061638 0%,#0a2a63 50%,#065a70 100%)}
+.ad:before{content:'';position:absolute;inset:auto -10% -70px -10%;height:150px;background:repeating-radial-gradient(ellipse at 50% 100%,rgba(255,255,255,.07) 0 2px,transparent 2px 26px);pointer-events:none}
+.ad>*{position:relative;z-index:1}
+.ad .badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:700}
+.ad .badge i{font-style:normal;border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#061638}
+.ad.wave .badge i{background:#a6c9ff}.ad.tide .badge i{background:#19c3c9}
+.ad h3{font:800 clamp(24px,2.5vw,32px)/1.08 var(--headfont);letter-spacing:-.04em;margin:14px 0 8px}
+.ad.wave h3 span{color:#a6c9ff}.ad.tide h3 span{color:#b8fff2}
+.ad .lead{color:#c9dbf2;font-size:15px;max-width:48ch}
+.live2{margin-top:18px;background:rgba(4,14,36,.5);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 16px 14px;backdrop-filter:blur(6px)}
+.live2 .lh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.live2 .lh small{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.ad.wave .live2 .lh small,.ad.wave .ask>small{color:#a6c9ff}.ad.tide .live2 .lh small,.ad.tide .ask>small{color:#9fe9e2}
+.live2 .lh span{font-size:12px;color:#9fbbdc;text-align:right}
+.live2 .now2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 0}
+.live2 .now2 b{font:800 50px/1 var(--headfont);letter-spacing:-.05em;display:inline-flex;align-items:baseline;gap:4px}
+.live2 .now2 b u{text-decoration:none;font-size:19px;opacity:.8}
+.live2 .now2 b .arrow{width:28px;height:28px;align-self:center}
+.live2 .now2 span{font-size:14px;color:#d3e2f6}
+.live2 svg.curve{display:block;width:100%;height:84px;margin:10px 0 4px}
+.live2 .tlab{display:flex;justify-content:space-between;font-size:11px;color:#8fb0d6}
+.live2 .tstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.live2 .tstats div{background:rgba(255,255,255,.07);border-radius:12px;padding:9px 11px;min-width:0}
+.live2 .tstats small{display:block;font-size:11.5px;color:#9fbbdc}
+.live2 .tstats b{font:800 18px/1.2 var(--headfont);letter-spacing:-.03em;white-space:nowrap}
+.live2 .tstats b em{font-style:normal;font-size:12px;font-weight:600;color:#bcd0ea;margin-left:3px}
+.ask{margin-top:16px}
+.ask>small{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.ask .chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.ask .chips button{border:1px solid rgba(255,255,255,.26);background:rgba(255,255,255,.07);color:#eef5ff;border-radius:999px;padding:7px 12px;font-size:13px;font-weight:600}
+.ad.wave .ask .chips button[aria-pressed=true]{background:#a6c9ff;color:#061638;border-color:#a6c9ff}
+.ad.tide .ask .chips button[aria-pressed=true]{background:#b8fff2;color:#061638;border-color:#b8fff2}
+.ask .ans{margin-top:12px;min-height:4.6em;font-size:14.5px;line-height:1.5;color:#fff}
+.ad.wave .ask .ans a{color:#a6c9ff}.ad.tide .ask .ans a{color:#b8fff2}
+.ad .proto{margin-top:6px;font-size:11.5px;color:#8fb0d6}
+.ad .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:18px}
+.ad .cta a{display:inline-flex;align-items:center;height:44px;padding:0 17px;border-radius:999px;font-weight:700;font-size:14.5px;text-decoration:none}
+.ad.wave .cta a.main{background:#a6c9ff;color:#061638}.ad.tide .cta a.main{background:#b8fff2;color:#061638}
+.ad .cta a.alt{border:1px solid rgba(255,255,255,.3);color:#fff}
+.ad .cta a:hover{filter:brightness(1.08)}
+@media(max-width:960px){.ads{grid-template-columns:1fr}}
+@media(max-width:480px){.ad{padding:20px}.live2 .tstats{grid-template-columns:1fr 1fr}.live2 .now2 b{font-size:42px}}
 </style>
 </head>
 <body>
@@ -257,6 +315,7 @@ footer b{color:#fff}
   <a class="brand" href="./">atholhu<i>.</i></a>
   <nav>
    <a href="#ask">What can I do?</a>
+   <a href="#seanow">Waves &amp; tides</a>
    <a href="#live">Right now</a>
    <a href="#research">For researchers</a>
    <a href="#updates">Updates</a>
@@ -270,7 +329,7 @@ footer b{color:#fff}
  <div class="wrap hero-in">
   <div class="hero-copy">
    <h1>Your atoll, <span>above and below the water</span></h1>
-   <p class="lede">Waves, rain, coral heat, shorelines and the seabed for every island in the Maldives. Free to use.</p>
+   <p class="lede">Waves, tides, rain, coral heat, shorelines and the seabed for every island in the Maldives. Free to use.</p>
    <div class="search">
     <label for="isl">Start with your island</label>
     <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg>
@@ -306,6 +365,54 @@ footer b{color:#fff}
   <div class="snap" id="isSnap"></div>
   <h3 class="is-sub">Open it in the tools</h3>
   <div class="is-grid" id="isGrid"></div>
+ </div>
+</section>
+
+<section id="seanow" aria-labelledby="seanowT">
+ <div class="wrap">
+  <div class="adhead">
+   <div><h2 class="eyeq" id="seanowT">The sea at your island, right now</h2>
+   <p class="sub">Waves from the daily raalhu. forecast and tides from the new dhiyavaru. model, side by side. Pick an island, or tap a question.</p></div>
+   <div class="adpick"><label for="adIsl">Island</label><div class="adbox"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 5 5"/></svg><input id="adIsl" type="text" autocomplete="off" placeholder="Type any island" role="combobox" aria-expanded="false" aria-controls="adSugg" aria-autocomplete="list"><div class="sugg" id="adSugg" role="listbox" hidden></div></div></div>
+  </div>
+  <div class="ads">
+   <article class="ad wave" aria-labelledby="awT">
+    <span class="badge"><i>Daily</i> raalhu. waves</span>
+    <h3 id="awT">How rough is the sea, <span>today and tomorrow?</span></h3>
+    <p class="lead">A SWAN wave model of the whole Maldives, run every day, with detailed nests inside the atolls. Swell, wind waves and the chance of overwash for each island.</p>
+    <div class="live2">
+     <div class="lh"><small>Waves now</small><span id="awWhere"></span></div>
+     <div class="now2"><b id="awNow">···</b><span id="awCap">Loading the forecast…</span></div>
+     <svg class="curve" id="awCurve" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"></svg>
+     <div class="tlab" id="awLab"></div>
+     <div class="tstats"><div><small>Biggest</small><b id="awPk">–</b></div><div><small>Swell now</small><b id="awSw">–</b></div><div><small>Overwash</small><b id="awOw">–</b></div></div>
+    </div>
+    <div class="ask"><small>Ask the waves</small>
+     <div class="chips" role="group" aria-label="Wave questions"><button type="button" data-a="now" aria-pressed="true">How big are the waves now?</button><button type="button" data-a="peak" aria-pressed="false">When are they biggest?</button><button type="button" data-a="swell" aria-pressed="false">Is there swell?</button><button type="button" data-a="over" aria-pressed="false">Will waves wash over the island?</button><button type="button" data-a="trip" aria-pressed="false">Thinking of a boat trip?</button></div>
+     <p class="ans" id="awAns" aria-live="polite"></p>
+    </div>
+    <p class="proto">Experimental research forecast. Not for navigation; follow the Maldives Meteorological Service for warnings.</p>
+    <div class="cta"><a class="main" id="awGo" href="https://zubba02.github.io/raalhu-web/forecast.html">Open raalhu →</a><a class="alt" href="https://zubba02.github.io/raalhu-web/forecast.html#planner">Passage planner</a></div>
+   </article>
+   <article class="ad tide" aria-labelledby="atT">
+    <span class="badge"><i>New</i> dhiyavaru. tides and currents</span>
+    <h3 id="atT">Know when the tide turns, <span>at every island.</span></h3>
+    <p class="lead">Not three tide gauges stretched across 800 km, but a tide model of the whole Maldives: tide times for your island, oivaru through the kandus, and where floating things drift.</p>
+    <div class="live2">
+     <div class="lh"><small>Tide now</small><span id="atWhere"></span></div>
+     <div class="now2"><b id="atNow">···</b><span id="atCap">Loading the tide…</span></div>
+     <svg class="curve" id="atCurve" viewBox="0 0 300 84" preserveAspectRatio="none" aria-hidden="true"></svg>
+     <div class="tlab" id="atLab"></div>
+     <div class="tstats"><div><small>Next high</small><b id="atHi">–</b></div><div><small>Next low</small><b id="atLo">–</b></div><div><small>Range today</small><b id="atRg">–</b></div></div>
+    </div>
+    <div class="ask"><small>Ask the tide</small>
+     <div class="chips" role="group" aria-label="Tide questions"><button type="button" data-a="high" aria-pressed="true">When is the next high tide?</button><button type="button" data-a="low" aria-pressed="false">When is low tide?</button><button type="button" data-a="trend" aria-pressed="false">Is the water rising?</button><button type="button" data-a="slack" aria-pressed="false">When is slack water for a kandu dive?</button><button type="button" data-a="drift" aria-pressed="false">Where would a lost float go?</button></div>
+     <p class="ans" id="atAns" aria-live="polite"></p>
+    </div>
+    <p class="proto" id="atProto">Not for navigation.</p>
+    <div class="cta"><a class="main" id="atGo" href="https://zubba02.github.io/dhiyavaru-web/">Open dhiyavaru →</a><a class="alt" id="atDrift" href="https://zubba02.github.io/dhiyavaru-web/?tab=trk">Try the drift tracker</a></div>
+   </article>
+  </div>
  </div>
 </section>
 
@@ -394,7 +501,7 @@ footer b{color:#fff}
      <li><a href="https://zubba02.github.io/hoonu-web/warnings.json">Heat-stress levels by atoll</a> (JSON, daily)</li>
      <li><a href="https://zubba02.github.io/vai-web/forecast_point.csv">Rain and wind point forecast</a> (CSV)</li>
      <li><a href="https://github.com/zubba02/raalhu-web/tree/main/data">Wave forecast archive</a></li>
-     <li>Code: <a href="https://github.com/zubba02/raalhu-web">raalhu</a>, <a href="https://github.com/zubba02/vai-web">vai</a>, <a href="https://github.com/zubba02/hoonu-web">hoonu</a>, <a href="https://github.com/zubba02/vodun-web">vodun</a>, <a href="https://github.com/zubba02/funmin-web">funmin</a>, <a href="https://github.com/zubba02/rei_ali-web">rei_ali</a>, <a href="https://github.com/zubba02/fehikan-web">fehikan</a>, <a href="https://github.com/zubba02/lonugandu_ufulun-web">lonugandu_ufulun</a>, <a href="https://github.com/zubba02/kureege_moosun-web">kureege_moosun</a>, <a href="https://github.com/zubba02/musthaqbalge_moosun-web">musthaqbalge_moosun</a>, <a href="https://github.com/zubba02/gudun-web">gudun</a></li>
+     <li>Code: <a href="https://github.com/zubba02/raalhu-web">raalhu</a>, <a href="https://github.com/zubba02/vai-web">vai</a>, <a href="https://github.com/zubba02/dhiyavaru-web">dhiyavaru</a>, <a href="https://github.com/zubba02/hoonu-web">hoonu</a>, <a href="https://github.com/zubba02/vodun-web">vodun</a>, <a href="https://github.com/zubba02/funmin-web">funmin</a>, <a href="https://github.com/zubba02/rei_ali-web">rei_ali</a>, <a href="https://github.com/zubba02/fehikan-web">fehikan</a>, <a href="https://github.com/zubba02/lonugandu_ufulun-web">lonugandu_ufulun</a>, <a href="https://github.com/zubba02/kureege_moosun-web">kureege_moosun</a>, <a href="https://github.com/zubba02/musthaqbalge_moosun-web">musthaqbalge_moosun</a>, <a href="https://github.com/zubba02/gudun-web">gudun</a></li>
     </ul>
    </div>
    <div class="rbox" style="--c:var(--c-shore)">
@@ -410,6 +517,7 @@ footer b{color:#fff}
  <div class="wrap">
   <h2 class="eyeq">Updates</h2>
   <ul class="log">
+   <li><time datetime="2026-12-27">27 Dec 2026</time><span><b style="background:var(--c-tide)">dhiyavaru</b>Tides and currents for every island from a whole-Maldives Thetis model: tide times, kandu currents, drift and plume tracking. Prototype while the model run is analysed.</span></li>
    <li><time datetime="2026-12-16">16 Dec 2026</time><span><b style="background:#0b1c3a">atholhu.</b>Pick an island for a live snapshot: its size, waves and overwash risk from raalhu., wind, rain and air quality from vai., and sea temperature from hoonu.</span></li>
    <li><time datetime="2026-12-15">15 Dec 2026</time><span><b style="background:#0b1c3a">atholhu.</b>Every tool now shares one look and menu, and opens at your island from here. rei_ali night lights load by themselves, with nothing to upload.</span></li>
    <li><time datetime="2026-12-14">14 Dec 2026</time><span><b style="background:var(--c-wave)">raalhu</b>Wave forecast extended to the whole Maldives, with detailed nests for 11 atolls.</span></li>
@@ -487,6 +595,9 @@ let HEAT = null, RAALHU = null;
 /* ---------- questions ---------- */
 const ART = {
  wave:'<path d="M5 60c15-18 30-18 45 0s30 18 45 0 30-18 45 0"/><path d="M5 85c15-18 30-18 45 0s30 18 45 0 30-18 45 0"/>',
+ drift:'<circle cx="30" cy="80" r="6"/><path d="M36 76q30-30 55-12t50-30" stroke-dasharray="6 8"/><path d="M128 26l13 8-14 6"/>',
+ slack:'<path d="M10 60h130"/><path d="M25 40l15 20-15 20M125 40l-15 20 15 20"/><circle cx="75" cy="60" r="9"/>',
+ tide:'<path d="M5 78c15-16 30-16 45 0s30 16 45 0 30-16 45 0"/><path d="M5 98c15-16 30-16 45 0s30 16 45 0 30-16 45 0"/><path d="M55 52V12M43 24l12-12 12 12M95 12v40M83 40l12 12 12-12"/>',
  rain:'<path d="M30 55a22 22 0 0 1 4-43 30 30 0 0 1 56 8 18 18 0 0 1 0 35Z"/><path d="M45 72l-6 14M70 72l-6 14M95 72l-6 14"/>',
  heat:'<path d="M60 12a10 10 0 0 1 20 0v52a20 20 0 1 1-20 0Z"/><path d="M70 40v32"/>',
  shore:'<path d="M5 85c25-14 50-14 75 0s50 14 70 0"/><path d="M20 70c10-30 30-48 55-48s45 18 55 48"/>',
@@ -503,6 +614,9 @@ const ART = {
 };
 const QS = [
  {k:'wave', c:'var(--c-wave)', tool:'raalhu', q:'Will the sea be rough tomorrow?', p:'Hour-by-hour wave height and direction for the whole Maldives, with detailed atoll nests.', go:'Open the wave forecast', url:BASE+'/raalhu-web/', who:['sea','reef','council']},
+ {k:'tide', c:'var(--c-tide)', tool:'dhiyavaru', q:'When is high tide, and how strong is the oivaru in the kandu?', p:'Tide times, heights and currents for every island, lagoon and kandu from a whole-Maldives model, plus where floating things drift.', go:'Open dhiyavaru', url:BASE+'/dhiyavaru-web/', who:['all','sea','reef','council','research']},
+ {k:'drift', c:'#0e7490', tool:'dhiyavaru', q:'Where would something lost at sea drift?', p:'Drop a boat, a person or an oil slick on the map and follow it with the tide and the wind.', go:'Try the drift tracker', url:BASE+'/dhiyavaru-web/?tab=trk', who:['sea','council','research']},
+ {k:'slack', c:'#155e75', tool:'dhiyavaru', q:'When is slack water for a kandu dive?', p:'When the current through a channel stops before it turns, and how hard it runs at its peak.', go:'Find slack water', url:BASE+'/dhiyavaru-web/', who:['reef','sea']},
  {k:'depth', c:'var(--c-depth)', tool:'funmin', q:'What does the seabed around my atoll look like?', p:'Fly over every atoll in 3D at 10 m detail, a first for the Maldives. Draw depth profiles.', go:'Explore the seabed in 3D', url:BASE+'/funmin-web/', who:['all','reef','research','sea']},
  {k:'shore', c:'var(--c-shore)', tool:'vodun', q:'Is my island\'s beach eroding?', p:'Map shorelines for any island back to 1990, see where it grew or shrank, and download them.', go:'Map and download shorelines', url:BASE+'/vodun-web/', who:['all','council','research'], anywhere:true},
  {k:'heat', c:'var(--c-heat)', tool:'hoonu', q:'Are the corals near me under heat stress?', p:'Bleaching alerts for every atoll, a 10-day outlook and 40 years of sea temperature.', go:'Check coral heat stress', url:BASE+'/hoonu-web/', who:['all','reef','research']},
@@ -576,11 +690,125 @@ let PICK = null;
 function pick(r){
  PICK = r; input.value = r[0]; sugg.hidden = true; input.setAttribute('aria-expanded', 'false');
  renderIsland(); markPin(r);
+ window.__tadPick && window.__tadPick(r);
  window.flyTo && window.flyTo(r[3], r);
  $('#island').classList.add('on');
  setTimeout(() => $('#island').scrollIntoView({behavior:'smooth', block:'start'}), 60);
 }
 $('#isClose').addEventListener('click', () => { PICK = null; $('#island').classList.remove('on'); input.value = ''; markPin(null); window.scrollTo({top:0, behavior:'smooth'}); });
+/* ---------- live adverts: waves (raalhu.) and tides (dhiyavaru.) for one island ---------- */
+(() => {
+ const box = $('#adIsl'), list = $('#adSugg'); if (!box) return;
+ const names = [['Malé','K'],['Fonadhoo','L'],['Hithadhoo','S'],['Fuvahmulah','Gn'],['Hanimaadhoo','HDh'],['Thinadhoo','GDh'],['Eydhafushi','B'],['Maafushi','K'],['Dhigurah','ADh']];
+ const opts = names.map(([n, a]) => ISL.find(r => r[0] === n && r[3] === a)).filter(Boolean);
+ let cur = opts[0], aw = 'now', at = 'high', W = null, T = null, R = null;
+ const MV = 5 * 3600e3, pad = n => String(n).padStart(2, '0');
+ const hm = ms => { const d = new Date(ms + MV); return pad(d.getUTCHours()) + ':' + pad(d.getUTCMinutes()); };
+ const dayOf = ms => { const d = new Date(ms + MV), n = new Date(Date.now() + MV), dd = Math.round((Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate())) / 864e5); return dd === 0 ? 'today' : dd === 1 ? 'tomorrow' : d.toLocaleDateString('en-GB', {weekday: 'long', timeZone: 'UTC'}); };
+ const sg = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2);
+ const fill = () => { box.value = cur[0]; };
+ /* type-ahead over every island, like the main search; an empty box offers a few to start with */
+ let found = [], hi = -1;
+ const row = (r, i) => `<button role="option" data-i="${i}" aria-selected="false">${esc(r[0])}${r[5] ? ` <small>(${esc(r[5])})</small>` : ''} <small>${esc(ATOLLS[r[3]].name)} Atoll</small></button>`;
+ function suggestAd(start){
+  const v = start === true ? '' : norm(box.value);
+  if (!v) { found = PICK && !opts.includes(PICK) ? [PICK, ...opts] : opts.slice(); list.innerHTML = '<span class="hd">Try one of these</span>' + found.map(row).join(''); }
+  else {
+   const hit = x => x.n.startsWith(v) || x.o.some(o => o.startsWith(v));
+   found = NI.filter(hit).concat(NI.filter(x => !hit(x) && (x.n.includes(v) || x.o.some(o => o.includes(v))))).sort((a, b) => (hit(b) - hit(a)) || (b.r[4] || 0) - (a.r[4] || 0)).slice(0, 8).map(x => x.r);
+   list.innerHTML = found.length ? found.map(row).join('') : '<button disabled>No island by that name. Try another spelling.</button>';
+  }
+  hi = -1; list.hidden = false; box.setAttribute('aria-expanded', 'true');
+ }
+ const choose = r => { cur = r; list.hidden = true; box.setAttribute('aria-expanded', 'false'); fill(); box.blur(); both(); };
+ box.addEventListener('focus', () => { box.select(); suggestAd(true); });
+ box.addEventListener('input', suggestAd);
+ box.addEventListener('keydown', e => {
+  if (list.hidden || !found.length) return;
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); hi = (hi + (e.key === 'ArrowDown' ? 1 : -1) + found.length) % found.length; list.querySelectorAll('button[data-i]').forEach((b, i) => b.setAttribute('aria-selected', i === hi)); }
+  if (e.key === 'Enter') { e.preventDefault(); choose(found[Math.max(hi, 0)]); }
+  if (e.key === 'Escape') { list.hidden = true; fill(); box.blur(); }
+ });
+ list.addEventListener('mousedown', e => { const b = e.target.closest('button[data-i]'); if (b) { e.preventDefault(); choose(found[+b.dataset.i]); } });
+ box.addEventListener('blur', () => setTimeout(() => { list.hidden = true; box.setAttribute('aria-expanded', 'false'); if (box.value !== cur[0]) fill(); }, 150));
+ const tideLink = (r, tab) => `${BASE}/dhiyavaru-web/?lat=${r[1]}&lon=${r[2]}&island=${encodeURIComponent(r[0])}${tab ? '&tab=' + tab : ''}`;
+ function curve(svg, vals, k, col, lo0){
+  const lo = lo0 == null ? Math.min(...vals) : lo0, hi = Math.max(...vals), n = vals.length, X = i => i / (n - 1) * 300, Y = v => 78 - (v - lo) / (hi - lo || 1) * 68;
+  const d = vals.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  svg.innerHTML = `<path d="${d}L300,84L0,84Z" fill="${col}" fill-opacity=".16"/><path d="${d}" fill="none" stroke="${col}" stroke-width="2.4" vector-effect="non-scaling-stroke"/><line x1="${X(k)}" x2="${X(k)}" y1="0" y2="84" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke"/><circle cx="${X(k)}" cy="${Y(vals[k])}" r="3.2" fill="#fff"/>`;
+ }
+ const labs = (el, t0, t1) => { const ts = [0, .25, .5, .75, 1].map(f => t0 + f * (t1 - t0)); el.innerHTML = ts.map((t, i) => `<span>${i % 2 ? hm(t) : new Date(t + MV).toLocaleDateString('en-GB', {weekday: 'short', timeZone: 'UTC'}) + ' ' + hm(t)}</span>`).join(''); };
+
+ /* waves */
+ function waves(){
+  if (!R) return; const [name, lat, lon] = cur, M = R.meta, spots = M.spots || [];
+  const s = spots.slice().sort((a, b) => dist2(a.lat, a.lon, lat, lon) - dist2(b.lat, b.lon, lat, lon))[0];
+  if (!s) { $('#awCap').textContent = 'No wave point near this island yet.'; W = null; return; }
+  const t0 = new Date(M.t0).getTime(), times = M.hours.map(h => t0 + h * 3600e3), k = nowIdx(times.map(t => new Date(t).toISOString()));
+  const fut = s.hs.slice(k), mx = Math.max(...fut), km = k + fut.indexOf(mx);   // biggest from now on
+  let ow = null;
+  if (R.isl && R.isl.islands) { const nn = name.toLowerCase(); let best = null, bd = 1e9; for (const i of R.isl.islands) { const d = dist2(i.lat, i.lon, lat, lon) * (i.name && i.name.toLowerCase() === nn ? 0.2 : 1); if (d < bd) { bd = d; best = i; } }
+   if (best && bd <= 0.0004) { const lv = R.isl.levels || (R.isl.counter && R.isl.counter.levels) || [0.05, 0.3], m = best.max_chance || 0; ow = {max: m, now: best.chance[k] || 0, lab: m >= lv[1] ? 'High' : m >= lv[0] ? 'Moderate' : 'Low'}; } }
+  const swf = s.swell ? s.swell.slice(k) : null, swMax = swf ? Math.max(...swf) : null, ksw = swf ? k + swf.indexOf(swMax) : 0;
+  W = {s, times, k, mx, km, ow, swMax, ksw, where: s.name.split(': ').slice(1).join(': ') || s.name};
+  $('#awWhere').textContent = W.where;
+  $('#awNow').innerHTML = `${f1(s.hs[k])}<u>m</u>${s.dir ? arrow(s.dir[k]) : ''}`;
+  $('#awCap').textContent = `${s.dir ? 'From the ' + compass(s.dir[k]) + ', ' : ''}${f1(s.tm01[k])} s period`;
+  $('#awPk').innerHTML = `${f1(mx)} m<em>${hm(times[km])}</em>`;
+  $('#awSw').textContent = s.swell ? f1(s.swell[k]) + ' m' : '–';
+  $('#awOw').textContent = ow ? ow.lab : '–';
+  $('#awGo').href = waveLink(cur);
+  curve($('#awCurve'), s.hs, k, '#a6c9ff', 0); labs($('#awLab'), times[0], times[times.length - 1]);
+  waveAns();
+ }
+ function waveAns(){
+  if (!W) return; const {s, k, mx, km, times, ow, swMax, ksw} = W, n = esc(cur[0]);
+  const A = {
+   now: `Around ${n} the waves are about <b>${f1(s.hs[k])} m</b> now${s.dir ? `, coming from the ${compass(s.dir[k])}` : ''}, with a ${f1(s.tm01[k])} s period.`,
+   peak: `The biggest waves near ${n} from now to the end of this forecast are about <b>${f1(mx)} m</b>, ${dayOf(times[km])} around ${hm(times[km])}.`,
+   swell: s.swell ? `Swell near ${n} is about <b>${f1(s.swell[k])} m</b> now${swMax > s.swell[k] + 0.05 ? `, building to ${f1(swMax)} m ${dayOf(times[ksw])} around ${hm(times[ksw])}` : ', and stays about the same through the forecast'}.` : `This point has no separate swell figure.`,
+   over: ow ? `The screening puts the chance that waves and tide wash over the edge of ${n} at <b>${Math.round(ow.max * 100)}%</b> at most in the next 48 hours (${ow.lab.toLowerCase()}), ${Math.round(ow.now * 100)}% now. It is a screening estimate, not a flood warning.` : `${n} is not in the island overwash check yet. <a href="${waveLink(cur)}">See the waves around it in raalhu.</a>`,
+   trip: `Compare wave height along your route, hour by hour, in the <a href="${BASE}/raalhu-web/forecast.html#planner">passage planner</a>. It is an experimental research forecast, so do not rely on it for navigation or safety, and check the Maldives Meteorological Service before you go.`
+  };
+  $('#awAns').innerHTML = A[aw] || '';
+ }
+
+ /* tides */
+ function tides(){
+  if (!window.TIDES) return; T = window.TIDES.at(cur[1], cur[2]); if (!T) { $('#atCap').textContent = 'No tide point near this island.'; return; }
+  $('#atWhere').textContent = cur[0];
+  $('#atNow').innerHTML = `${sg(T.level)}<u>m</u>`; $('#atCap').textContent = T.rising ? 'Rising, flood tide' : 'Falling, ebb tide';
+  $('#atHi').textContent = T.nextHigh ? hm(T.nextHigh.time) : '–'; $('#atLo').textContent = T.nextLow ? hm(T.nextLow.time) : '–'; $('#atRg').textContent = T.range.toFixed(2) + ' m';
+  $('#atGo').href = tideLink(cur); $('#atDrift').href = tideLink(cur, 'trk');
+  $('#atProto').textContent = T.placeholder ? 'Prototype: placeholder tides until the model run is analysed. Not for navigation.' : 'From the dhiyavaru. Thetis model. Not for navigation.';
+  const ts = T.series.times; curve($('#atCurve'), T.series.level, 0, '#b8fff2'); labs($('#atLab'), ts[0], ts[ts.length - 1]);
+  tideAns();
+ }
+ function tideAns(){
+  const t = T, n = esc(cur[0]); if (!t) return;
+  const A = {
+   high: t.nextHigh ? `High tide at ${n} is at <b>${hm(t.nextHigh.time)}</b> ${dayOf(t.nextHigh.time)}, about ${sg(t.nextHigh.height)} m above mean sea level.` : '',
+   low: t.nextLow ? `Low tide at ${n} is at <b>${hm(t.nextLow.time)}</b> ${dayOf(t.nextLow.time)}, about ${sg(t.nextLow.height)} m.` : '',
+   trend: `${t.rising ? '<b>Rising.</b> The tide is coming in' : '<b>Falling.</b> The tide is going out'} at ${n}, now ${sg(t.level)} m. Today it moves through about ${t.range.toFixed(1)} m from low to high.`,
+   slack: t.nextSlack ? `Near ${n} the current next goes slack at about <b>${hm(t.nextSlack.time)}</b>${t.nextPeak ? `, and runs hardest at about ${t.nextPeak.speed.toFixed(1)} m/s around ${hm(t.nextPeak.time)}` : ''}. For a particular kandu, pick it on the <a href="${tideLink(cur)}">dhiyavaru map</a>.` : '',
+   drift: `It depends on the tide, the wind and what it is. <a href="${tideLink(cur, 'trk')}">Drop it off ${n} in the drift tracker</a> and watch where the tide and wind take it.`
+  };
+  $('#atAns').innerHTML = A[at] || '';
+ }
+
+ const both = () => { waves(); tides(); };
+ fill();
+ for (const [box, set] of [['.ad.wave', v => { aw = v; waveAns(); }], ['.ad.tide', v => { at = v; tideAns(); }]])
+  $(box).querySelector('.chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.a); $(box).querySelectorAll('.chips button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
+ const go = () => {
+  getRaalhu().then(x => { R = x; waves(); }).catch(() => { $('#awCap').textContent = 'The wave forecast could not load. Open raalhu to see it.'; $('#awNow').textContent = '–'; });
+  getTides().then(tides).catch(() => { $('#atCap').textContent = 'The tide could not load. Open dhiyavaru to see it.'; $('#atNow').textContent = '–'; });
+ };
+ if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, {rootMargin: '300px'}); io.observe(box.closest('section')); } else go();
+ window.__tadPick = r => { cur = r; fill(); both(); };
+ setInterval(() => { if (T) tides(); if (R) waves(); }, 10 * 60e3);
+})();
+
 
 /* ---------- island snapshot: live numbers from raalhu. (waves, overwash) and vai. (wind, rain, haze) ---------- */
 const SNAP = {raalhu:null, vai:null};
@@ -596,6 +824,22 @@ function getRaalhu(){
   const D = window.RAALHU_DATA;
   return {meta: D[`maldives/${date}/meta`], isl: D[`maldives/${date}/islands`] || null, date};
  })().catch(e => { SNAP.raalhu = null; throw e; });
+}
+function getTides(){
+ if (SNAP.tides) return SNAP.tides;
+ const T = BASE + '/dhiyavaru-web/';
+ return SNAP.tides = (window.TIDES ? Promise.resolve() : loadJS(T + 'tide_data.js').then(() => loadJS(T + 'tidecore.js')).then(() => loadJS(T + 'tide_lookup.js')))
+  .then(() => window.TIDES).catch(e => { SNAP.tides = null; throw e; });
+}
+function snapTide(r){
+ const t = window.TIDES && window.TIDES.at(r[1], r[2]); if (!t) return '';
+ const hm = ms => window.TIDES.fmtT(ms), sg = x => (x >= 0 ? '+' : '−') + Math.abs(x).toFixed(2);
+ const lo = Math.min(...t.series.level);
+ return `<a class="sn w4" href="${deep(BASE + '/dhiyavaru-web/', r)}" style="--g:linear-gradient(135deg,#065a70,#0891b2)"><small>Tide now</small>
+  <div class="big">${sg(t.level)}<u>m</u></div>
+  <div class="sub">${t.rising ? 'Rising' : 'Falling'}. ${t.nextHigh ? `High at <b>${hm(t.nextHigh.time)}</b> (${sg(t.nextHigh.height)} m)` : ''}${t.nextLow ? `, low at <b>${hm(t.nextLow.time)}</b>` : ''}.${t.current >= 0.05 ? ` Current ${t.current.toFixed(1)} m/s.` : ""}</div>
+  ${spark(t.series.level.map(x => x - lo + 0.02), 0)}
+  <div class="src">dhiyavaru.${t.placeholder ? ' prototype, placeholder tides' : ' Thetis model, next 48 h'}</div></a>`;
 }
 function getVai(){
  if (SNAP.vai) return SNAP.vai;
@@ -735,10 +979,10 @@ async function renderSnap(){
  const r = PICK; if (!r) return;
  const my = ++SNAP_TOKEN, box = $('#isSnap');
  const ph = (t, g, w = 'w4') => `<div class="sn ${w} load" style="--g:${g}"><small>${t}</small><div class="big">···</div><div class="sub">Loading…</div></div>`;
- const parts = {area: snapArea(r), pop: snapPop(r), heat: snapHeat(r), waves: ph('Waves nearby', 'linear-gradient(135deg,#0b4fb3,#1e7bff)'), over: ph('Overwash risk', 'linear-gradient(135deg,#2b3a67,#4c5d99)'),
+ const parts = {area: snapArea(r), pop: snapPop(r), heat: snapHeat(r), waves: ph('Waves nearby', 'linear-gradient(135deg,#0b4fb3,#1e7bff)'), tide: ph('Tide now', 'linear-gradient(135deg,#065a70,#0891b2)'), over: ph('Overwash risk', 'linear-gradient(135deg,#2b3a67,#4c5d99)'),
   wind: ph('Wind now', 'linear-gradient(135deg,#00708a,#00a9cc)', 'w3'), rain: ph('Rain, next 48 h', 'linear-gradient(135deg,#1b4a8a,#3f7fd6)', 'w3'), haze: ''};
  const draw = () => { if (my !== SNAP_TOKEN) return;
-  box.innerHTML = parts.area + parts.pop + parts.waves + parts.over + parts.wind + parts.rain + parts.haze + parts.heat;
+  box.innerHTML = parts.area + parts.pop + parts.waves + parts.tide + parts.over + parts.wind + parts.rain + parts.haze + parts.heat;
   // keep rows full: four tiles per row, a short last row shares the width
   const t = [...box.children], full = t.length - t.length % 4, last = t.slice(full);
   t.slice(0, full).forEach(x => x.style.gridColumn = 'span 3'); last.forEach(x => x.style.gridColumn = `span ${12 / last.length}`);
@@ -746,6 +990,7 @@ async function renderSnap(){
  draw();
  getRaalhu().then(R => { parts.waves = snapWaves(R, r); parts.over = snapOverwash(R, r); draw(); })
   .catch(() => { parts.waves = ''; parts.over = ''; draw(); });
+ getTides().then(() => { parts.tide = snapTide(r); draw(); }).catch(() => { parts.tide = ''; draw(); });
  getVai().then(F => { const S = vaiSeries(F, r[1], r[2]); if (!S) throw 0; parts.wind = snapWind(S, r); parts.rain = snapRain(S, r); parts.haze = snapHaze(S, r); draw(); })
   .catch(() => { parts.wind = ''; parts.rain = ''; draw(); });
 }
@@ -768,6 +1013,7 @@ function renderIsland(){
   {c:'var(--c-depth)', s:'Depth explorer', b:`Depths around ${name}`, p:'Depth profiles, areas and volumes in funmin., opened at the island.', url:deep(BASE+'/funmin-web/', R), go:'Open funmin →'},
   {c:'var(--c-heat)', s:'Coral heat stress', b:'Corals near ' + name, p:heat, url:deep(BASE+'/hoonu-web/', R), go:'Open hoonu →', raw:true},
   {c:'var(--c-wave)', s:'Waves', b:`Waves around ${name}`, p:wave.t, url:waveLink(R), go:'Open raalhu →'},
+  {c:'var(--c-tide)', s:'Tides', b:`Tides at ${name}`, p:`High and low water, currents through the nearby kandus, and where floating things drift from ${name}.`, url:deep(BASE+'/dhiyavaru-web/', R), go:'Open dhiyavaru →'},
   {c:'var(--c-shore)', s:'Shoreline', b:`Has ${name} grown or shrunk?`, p:`Opens vodun. zoomed on ${name}: draw round the island to trace its coastline since 1990.`, url:deep(BASE+'/vodun-web/', R), go:'Open vodun →'},
   {c:'var(--c-rain)', s:'Rain and wind', b:'The next 48 hours', p:`Rain, wind, gusts and haze over ${esc(at.name)}.`, url:deep(BASE+'/vai-web/', R), go:'Open vai →'},
   {c:'#5b4fd0', s:'Night lights', b:`${name} after dark`, p:'How bright the island is at night, month by month, from NASA VIIRS.', url:deep(BASE+'/rei_ali-web/', R), go:'Open rei_ali →'},
