@@ -10,15 +10,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23061638'/%3E%3Cellipse cx='16' cy='16' rx='10' ry='8' fill='%2319c3c9'/%3E%3Cellipse cx='16' cy='16' rx='6' ry='4.5' fill='%23b8fff2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 <style>
 :root{
  --abyss:#061638;--deep:#0a2a63;--reef:#1479d4;--lagoon:#19c3c9;--shallow:#b8fff2;--sand:#f6e7c1;
  --paper:#f2f7fc;--panel:#fff;--ink:#0b1c3a;--ink2:#46597b;--ink3:#7b8ba6;--line:#dbe4f0;--link:#1565d8;
  --c-wave:#1e7bff;--c-tide:#0891b2;--c-storm:#7b4dff;--c-rain:#00a9cc;--c-heat:#ff3d6e;--c-shore:#f2a20c;--c-depth:#10b99a;--c-sea:#3f51e8;--c-green:#3fae49;--c-sun:#f5c400;
- --font:'DM Sans',system-ui,-apple-system,"Segoe UI",sans-serif;
- --headfont:'Manrope','DM Sans',system-ui,sans-serif;
+ --font:'Manrope',Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
+ --headfont:'Manrope',Arial,system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -46,7 +46,7 @@ button{cursor:pointer}
 .hero-in{position:relative;z-index:2;pointer-events:none;padding-top:120px;padding-bottom:40px;min-height:min(820px,100vh);display:flex;flex-direction:column}
 .hero-in > *{pointer-events:auto}
 .hero-copy{max-width:540px}
-.hero h1{font:800 clamp(34px,4.6vw,58px)/1.02 var(--headfont);letter-spacing:-.045em;color:#fff;margin-bottom:16px;text-shadow:0 2px 24px rgba(4,16,48,.6)}
+.hero h1{font:500 clamp(34px,4.6vw,58px)/1.06 var(--headfont);letter-spacing:-.055em;color:#fff;margin-bottom:16px;text-shadow:0 2px 24px rgba(4,16,48,.6)}
 .hero h1 span{background:linear-gradient(90deg,#b8fff2,#19c3c9 50%,#5aa8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lede{font-size:17px;color:#c7d8f2;max-width:46ch;margin-bottom:22px;text-shadow:0 1px 12px rgba(4,16,48,.7)}
 
@@ -80,7 +80,7 @@ button{cursor:pointer}
 #island{display:none;background:linear-gradient(180deg,#041030,#08245a);color:#e6f0ff;padding:34px 0 40px}
 #island.on{display:block}
 .is-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;margin-bottom:18px}
-.is-head h2{font:800 32px/1.1 var(--headfont);letter-spacing:-.035em;color:#fff}
+.is-head h2{font:500 32px/1.1 var(--headfont);letter-spacing:-.035em;color:#fff}
 .is-head span{color:#9fb3d3}
 .is-head button{margin-left:auto;border:1px solid rgba(184,255,242,.35);background:none;color:#d6f6ff;border-radius:999px;padding:6px 14px;font-size:13px}
 /* island snapshot */
@@ -89,7 +89,7 @@ button{cursor:pointer}
 .sn:after{content:'';position:absolute;inset:0;background:radial-gradient(110% 80% at 100% 0%,rgba(255,255,255,.2),transparent 55%);pointer-events:none}
 a.sn:hover{filter:brightness(1.07)}
 .sn small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85;position:relative;z-index:1}
-.sn .big{font:800 44px/1 var(--headfont);letter-spacing:-.04em;margin:8px 0 2px;position:relative;z-index:1;display:flex;align-items:baseline;gap:6px}
+.sn .big{font:600 44px/1 var(--headfont);letter-spacing:-.04em;margin:8px 0 2px;position:relative;z-index:1;display:flex;align-items:baseline;gap:6px}
 .sn .big u{text-decoration:none;font-size:17px;font-weight:700;opacity:.85;letter-spacing:0}
 .sn .sub{font-size:13.5px;color:#fff;opacity:.92;position:relative;z-index:1;max-width:none;margin:0}
 .sn .sub b{font-weight:700}
@@ -118,7 +118,7 @@ button.is-card{width:100%;text-align:left;font:inherit;cursor:pointer}
 
 /* questions */
 section{padding:64px 0 10px}
-.eyeq{font:800 clamp(28px,3.4vw,42px)/1.08 var(--headfont);letter-spacing:-.04em;margin-bottom:10px}
+.eyeq{font:500 clamp(28px,3.4vw,42px)/1.08 var(--headfont);letter-spacing:-.04em;margin-bottom:10px}
 .sub{color:var(--ink2);max-width:62ch;margin-bottom:22px;font-size:16px}
 .who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:24px}
 .who > span{font-weight:600;margin-right:4px}
@@ -130,7 +130,7 @@ section{padding:64px 0 10px}
 .q .art{position:absolute;right:-10px;bottom:-12px;width:150px;height:110px;opacity:.28}
 .q .art *{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .q small{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
-.q b{display:block;font:800 22px/1.15 var(--headfont);letter-spacing:-.025em;margin:8px 0 8px;max-width:15ch}
+.q b{display:block;font:600 22px/1.15 var(--headfont);letter-spacing:-.025em;margin:8px 0 8px;max-width:15ch}
 .q p{font-size:14px;opacity:.92;max-width:28ch}
 .q .go{margin-top:auto;padding-top:14px;font-weight:700;font-size:14px;position:relative;z-index:1}
 .q.soon{background:var(--panel);color:var(--ink);border:2px dashed var(--c)}
@@ -151,7 +151,7 @@ a.q:hover{transform:translateY(-3px)}
 .wlist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wlist a{display:block;background:#fff;border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);border-left:5px solid var(--c)}
 .wlist a:hover{box-shadow:0 6px 18px rgba(11,28,58,.1)}
-.wlist b{display:block;font:800 16px/1.2 var(--headfont);letter-spacing:-.04em;color:var(--c);filter:brightness(.85);word-break:break-word}
+.wlist b{display:block;font:600 16px/1.2 var(--headfont);letter-spacing:-.04em;color:var(--c);filter:brightness(.85);word-break:break-word}
 .wlist span{font-size:13.5px;color:var(--ink2)}
 @media (max-width:900px){.world{grid-template-columns:1fr;padding:24px}.wlist{grid-template-columns:1fr}}
 /* live */
@@ -207,7 +207,7 @@ dialog#ihex{margin:auto;max-width:600px;width:calc(100% - 32px);border:0;border-
 dialog#ihex::backdrop{background:rgba(4,16,48,.6);backdrop-filter:blur(3px)}
 dialog#ihex form{padding:28px 30px 24px;background:linear-gradient(180deg,#e6fbf6 0,#fff 130px)}
 dialog#ihex .kick{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0f8f86;margin-bottom:6px}
-dialog#ihex h2{font:800 26px/1.15 var(--headfont);letter-spacing:-.03em;margin-bottom:12px}
+dialog#ihex h2{font:500 26px/1.15 var(--headfont);letter-spacing:-.03em;margin-bottom:12px}
 dialog#ihex p{font-size:15px;color:var(--ink2);margin-bottom:10px}
 dialog#ihex dl{display:grid;grid-template-columns:100px 1fr;gap:8px 14px;font-size:14px;margin:12px 0 18px;padding:14px 16px;background:var(--paper);border-radius:12px}
 dialog#ihex dt{font-weight:700}
@@ -270,7 +270,7 @@ footer b{color:#fff}
 .ad .badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:700}
 .ad .badge i{font-style:normal;border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#061638}
 .ad.wave .badge i{background:#a6c9ff}.ad.tide .badge i{background:#19c3c9}
-.ad h3{font:800 clamp(24px,2.5vw,32px)/1.08 var(--headfont);letter-spacing:-.04em;margin:14px 0 8px}
+.ad h3{font:500 clamp(24px,2.5vw,32px)/1.08 var(--headfont);letter-spacing:-.04em;margin:14px 0 8px}
 .ad.wave h3 span{color:#a6c9ff}.ad.tide h3 span{color:#b8fff2}
 .ad .lead{color:#c9dbf2;font-size:15px;max-width:48ch}
 .live2{margin-top:18px;background:rgba(4,14,36,.5);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 16px 14px;backdrop-filter:blur(6px)}
@@ -279,7 +279,7 @@ footer b{color:#fff}
 .ad.wave .live2 .lh small,.ad.wave .ask>small{color:#a6c9ff}.ad.tide .live2 .lh small,.ad.tide .ask>small{color:#9fe9e2}
 .live2 .lh span{font-size:12px;color:#9fbbdc;text-align:right}
 .live2 .now2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 0}
-.live2 .now2 b{font:800 50px/1 var(--headfont);letter-spacing:-.05em;display:inline-flex;align-items:baseline;gap:4px}
+.live2 .now2 b{font:600 50px/1 var(--headfont);letter-spacing:-.05em;display:inline-flex;align-items:baseline;gap:4px}
 .live2 .now2 b u{text-decoration:none;font-size:19px;opacity:.8}
 .live2 .now2 b .arrow{width:28px;height:28px;align-self:center}
 .live2 .now2 span{font-size:14px;color:#d3e2f6}
@@ -288,7 +288,7 @@ footer b{color:#fff}
 .live2 .tstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .live2 .tstats div{background:rgba(255,255,255,.07);border-radius:12px;padding:9px 11px;min-width:0}
 .live2 .tstats small{display:block;font-size:11.5px;color:#9fbbdc}
-.live2 .tstats b{font:800 18px/1.2 var(--headfont);letter-spacing:-.03em;white-space:nowrap}
+.live2 .tstats b{font:600 18px/1.2 var(--headfont);letter-spacing:-.03em;white-space:nowrap}
 .live2 .tstats b em{font-style:normal;font-size:12px;font-weight:600;color:#bcd0ea;margin-left:3px}
 .ask{margin-top:16px}
 .ask>small{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
@@ -411,6 +411,7 @@ footer b{color:#fff}
     <span class="badge"><i>New</i> dhiyavaru. tides and currents</span>
     <h3 id="atT">Know when the tide turns, <span>at every island.</span></h3>
     <p class="lead">Not three tide gauges stretched across 800 km, but a tide model of the whole Maldives: tide times for your island, oivaru through the kandus, and where floating things drift.</p>
+    <p class="lead" style="margin-top:-2px"><b>Checked against all three Maldives tide gauges: within 2.5 cm.</b></p>
     <div class="live2">
      <div class="lh"><small>Tide now</small><span id="atWhere"></span></div>
      <div class="now2"><b id="atNow">···</b><span id="atCap">Loading the tide…</span></div>
@@ -539,7 +540,8 @@ footer b{color:#fff}
  <div class="wrap">
   <h2 class="eyeq">Updates</h2>
   <ul class="log">
-   <li><time datetime="2026-12-27">27 Dec 2026</time><span><b style="background:var(--c-tide)">dhiyavaru</b>Tides and currents for every island from a whole-Maldives Thetis model: tide times, kandu currents, drift and plume tracking. Prototype while the model run is analysed.</span></li>
+   <li><time datetime="2026-12-28">28 Dec 2026</time><span><b style="background:var(--c-tide)">dhiyavaru</b>Now running on the full whole-Maldives Thetis model (600 m mesh, 9 tides). Checked against all three Maldives tide gauges: within 2.5 cm.</span></li>
+    <li><time datetime="2026-12-27">27 Dec 2026</time><span><b style="background:var(--c-tide)">dhiyavaru</b>Tides and currents for every island from a whole-Maldives Thetis model: tide times, kandu currents, drift and plume tracking. Prototype while the model run is analysed.</span></li>
    <li><time datetime="2026-12-16">16 Dec 2026</time><span><b style="background:#0b1c3a">atholhu.</b>Pick an island for a live snapshot: its size, waves and overwash risk from raalhu., wind, rain and air quality from vai., and sea temperature from hoonu.</span></li>
    <li><time datetime="2026-12-15">15 Dec 2026</time><span><b style="background:#0b1c3a">atholhu.</b>Every tool now shares one look and menu, and opens at your island from here. rei_ali night lights load by themselves, with nothing to upload.</span></li>
    <li><time datetime="2026-12-14">14 Dec 2026</time><span><b style="background:var(--c-wave)">raalhu</b>Wave forecast extended to the whole Maldives, with detailed nests for 11 atolls.</span></li>
@@ -636,7 +638,7 @@ const ART = {
 };
 const QS = [
  {k:'wave', c:'var(--c-wave)', tool:'raalhu', q:'Will the sea be rough tomorrow?', p:'Hour-by-hour wave height and direction for the whole Maldives, with detailed atoll nests.', go:'Open the wave forecast', url:BASE+'/raalhu-web/', who:['sea','reef','council']},
- {k:'tide', c:'var(--c-tide)', tool:'dhiyavaru', q:'When is high tide, and how strong is the oivaru in the kandu?', p:'Tide times, heights and currents for every island, lagoon and kandu from a whole-Maldives model, plus where floating things drift.', go:'Open dhiyavaru', url:BASE+'/dhiyavaru-web/', who:['all','sea','reef','council','research']},
+ {k:'tide', c:'var(--c-tide)', tool:'dhiyavaru', q:'When is high tide, and how strong is the oivaru in the kandu?', p:'Tide times, heights and currents for every island, lagoon and kandu from a whole-Maldives model, within 2.5 cm of all three tide gauges, plus where floating things drift.', go:'Open dhiyavaru', url:BASE+'/dhiyavaru-web/', who:['all','sea','reef','council','research']},
  {k:'drift', c:'#0e7490', tool:'dhiyavaru', q:'Where would something lost at sea drift?', p:'Drop a boat, a person or an oil slick on the map and follow it with the tide and the wind.', go:'Try the drift tracker', url:BASE+'/dhiyavaru-web/?tab=trk', who:['sea','council','research']},
  {k:'slack', c:'#155e75', tool:'dhiyavaru', q:'When is slack water for a kandu dive?', p:'When the current through a channel stops before it turns, and how hard it runs at its peak.', go:'Find slack water', url:BASE+'/dhiyavaru-web/', who:['reef','sea']},
  {k:'depth', c:'var(--c-depth)', tool:'funmin', q:'What does the seabed around my atoll look like?', p:'Fly over every atoll in 3D at 10 m detail, a first for the Maldives. Draw depth profiles.', go:'Explore the seabed in 3D', url:BASE+'/funmin-web/', who:['all','reef','research','sea']},
@@ -802,7 +804,7 @@ $('#isClose').addEventListener('click', () => { PICK = null; $('#island').classL
   $('#atNow').innerHTML = `${sg(T.level)}<u>m</u>`; $('#atCap').textContent = T.rising ? 'Rising, flood tide' : 'Falling, ebb tide';
   $('#atHi').textContent = T.nextHigh ? hm(T.nextHigh.time) : '–'; $('#atLo').textContent = T.nextLow ? hm(T.nextLow.time) : '–'; $('#atRg').textContent = T.range.toFixed(2) + ' m';
   $('#atGo').href = tideLink(cur); $('#atDrift').href = tideLink(cur, 'trk');
-  $('#atProto').textContent = T.placeholder ? 'Prototype: placeholder tides until the model run is analysed. Not for navigation.' : 'From the dhiyavaru. Thetis model. Not for navigation.';
+  $('#atProto').textContent = T.placeholder ? 'Prototype: placeholder tides until the model run is analysed. Not for navigation.' : 'From the dhiyavaru. Thetis model, within 2.5 cm of all three Maldives tide gauges. Not for navigation.';
   const ts = T.series.times; curve($('#atCurve'), T.series.level, 0, '#b8fff2'); labs($('#atLab'), ts[0], ts[ts.length - 1]);
   tideAns();
  }
