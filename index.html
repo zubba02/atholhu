@@ -10,15 +10,15 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23061638'/%3E%3Cellipse cx='16' cy='16' rx='10' ry='8' fill='%2319c3c9'/%3E%3Cellipse cx='16' cy='16' rx='6' ry='4.5' fill='%23b8fff2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
 <style>
 :root{
  --abyss:#061638;--deep:#0a2a63;--reef:#1479d4;--lagoon:#19c3c9;--shallow:#b8fff2;--sand:#f6e7c1;
  --paper:#f2f7fc;--panel:#fff;--ink:#0b1c3a;--ink2:#46597b;--ink3:#7b8ba6;--line:#dbe4f0;--link:#1565d8;
  --c-wave:#1e7bff;--c-tide:#0891b2;--c-storm:#7b4dff;--c-rain:#00a9cc;--c-heat:#ff3d6e;--c-shore:#f2a20c;--c-depth:#10b99a;--c-sea:#3f51e8;--c-green:#3fae49;--c-sun:#f5c400;
- --font:'Manrope',Arial,system-ui,-apple-system,"Segoe UI",sans-serif;
- --headfont:'Manrope',Arial,system-ui,sans-serif;
+ --font:'DM Sans',system-ui,-apple-system,"Segoe UI",sans-serif;
+ --headfont:'Manrope','DM Sans',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
@@ -46,7 +46,7 @@ button{cursor:pointer}
 .hero-in{position:relative;z-index:2;pointer-events:none;padding-top:120px;padding-bottom:40px;min-height:min(820px,100vh);display:flex;flex-direction:column}
 .hero-in > *{pointer-events:auto}
 .hero-copy{max-width:540px}
-.hero h1{font:500 clamp(34px,4.6vw,58px)/1.06 var(--headfont);letter-spacing:-.055em;color:#fff;margin-bottom:16px;text-shadow:0 2px 24px rgba(4,16,48,.6)}
+.hero h1{font:800 clamp(34px,4.6vw,58px)/1.02 var(--headfont);letter-spacing:-.045em;color:#fff;margin-bottom:16px;text-shadow:0 2px 24px rgba(4,16,48,.6)}
 .hero h1 span{background:linear-gradient(90deg,#b8fff2,#19c3c9 50%,#5aa8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p.lede{font-size:17px;color:#c7d8f2;max-width:46ch;margin-bottom:22px;text-shadow:0 1px 12px rgba(4,16,48,.7)}
 
@@ -80,7 +80,7 @@ button{cursor:pointer}
 #island{display:none;background:linear-gradient(180deg,#041030,#08245a);color:#e6f0ff;padding:34px 0 40px}
 #island.on{display:block}
 .is-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 18px;margin-bottom:18px}
-.is-head h2{font:500 32px/1.1 var(--headfont);letter-spacing:-.035em;color:#fff}
+.is-head h2{font:800 32px/1.1 var(--headfont);letter-spacing:-.035em;color:#fff}
 .is-head span{color:#9fb3d3}
 .is-head button{margin-left:auto;border:1px solid rgba(184,255,242,.35);background:none;color:#d6f6ff;border-radius:999px;padding:6px 14px;font-size:13px}
 /* island snapshot */
@@ -89,7 +89,7 @@ button{cursor:pointer}
 .sn:after{content:'';position:absolute;inset:0;background:radial-gradient(110% 80% at 100% 0%,rgba(255,255,255,.2),transparent 55%);pointer-events:none}
 a.sn:hover{filter:brightness(1.07)}
 .sn small{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.85;position:relative;z-index:1}
-.sn .big{font:600 44px/1 var(--headfont);letter-spacing:-.04em;margin:8px 0 2px;position:relative;z-index:1;display:flex;align-items:baseline;gap:6px}
+.sn .big{font:800 44px/1 var(--headfont);letter-spacing:-.04em;margin:8px 0 2px;position:relative;z-index:1;display:flex;align-items:baseline;gap:6px}
 .sn .big u{text-decoration:none;font-size:17px;font-weight:700;opacity:.85;letter-spacing:0}
 .sn .sub{font-size:13.5px;color:#fff;opacity:.92;position:relative;z-index:1;max-width:none;margin:0}
 .sn .sub b{font-weight:700}
@@ -118,7 +118,7 @@ button.is-card{width:100%;text-align:left;font:inherit;cursor:pointer}
 
 /* questions */
 section{padding:64px 0 10px}
-.eyeq{font:500 clamp(28px,3.4vw,42px)/1.08 var(--headfont);letter-spacing:-.04em;margin-bottom:10px}
+.eyeq{font:800 clamp(28px,3.4vw,42px)/1.08 var(--headfont);letter-spacing:-.04em;margin-bottom:10px}
 .sub{color:var(--ink2);max-width:62ch;margin-bottom:22px;font-size:16px}
 .who{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:24px}
 .who > span{font-weight:600;margin-right:4px}
@@ -130,7 +130,7 @@ section{padding:64px 0 10px}
 .q .art{position:absolute;right:-10px;bottom:-12px;width:150px;height:110px;opacity:.28}
 .q .art *{fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .q small{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;opacity:.85}
-.q b{display:block;font:600 22px/1.15 var(--headfont);letter-spacing:-.025em;margin:8px 0 8px;max-width:15ch}
+.q b{display:block;font:800 22px/1.15 var(--headfont);letter-spacing:-.025em;margin:8px 0 8px;max-width:15ch}
 .q p{font-size:14px;opacity:.92;max-width:28ch}
 .q .go{margin-top:auto;padding-top:14px;font-weight:700;font-size:14px;position:relative;z-index:1}
 .q.soon{background:var(--panel);color:var(--ink);border:2px dashed var(--c)}
@@ -151,7 +151,7 @@ a.q:hover{transform:translateY(-3px)}
 .wlist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .wlist a{display:block;background:#fff;border-radius:14px;padding:14px 16px;text-decoration:none;color:var(--ink);border-left:5px solid var(--c)}
 .wlist a:hover{box-shadow:0 6px 18px rgba(11,28,58,.1)}
-.wlist b{display:block;font:600 16px/1.2 var(--headfont);letter-spacing:-.04em;color:var(--c);filter:brightness(.85);word-break:break-word}
+.wlist b{display:block;font:800 16px/1.2 var(--headfont);letter-spacing:-.04em;color:var(--c);filter:brightness(.85);word-break:break-word}
 .wlist span{font-size:13.5px;color:var(--ink2)}
 @media (max-width:900px){.world{grid-template-columns:1fr;padding:24px}.wlist{grid-template-columns:1fr}}
 /* live */
@@ -207,7 +207,7 @@ dialog#ihex{margin:auto;max-width:600px;width:calc(100% - 32px);border:0;border-
 dialog#ihex::backdrop{background:rgba(4,16,48,.6);backdrop-filter:blur(3px)}
 dialog#ihex form{padding:28px 30px 24px;background:linear-gradient(180deg,#e6fbf6 0,#fff 130px)}
 dialog#ihex .kick{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#0f8f86;margin-bottom:6px}
-dialog#ihex h2{font:500 26px/1.15 var(--headfont);letter-spacing:-.03em;margin-bottom:12px}
+dialog#ihex h2{font:800 26px/1.15 var(--headfont);letter-spacing:-.03em;margin-bottom:12px}
 dialog#ihex p{font-size:15px;color:var(--ink2);margin-bottom:10px}
 dialog#ihex dl{display:grid;grid-template-columns:100px 1fr;gap:8px 14px;font-size:14px;margin:12px 0 18px;padding:14px 16px;background:var(--paper);border-radius:12px}
 dialog#ihex dt{font-weight:700}
@@ -270,7 +270,7 @@ footer b{color:#fff}
 .ad .badge{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:700}
 .ad .badge i{font-style:normal;border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#061638}
 .ad.wave .badge i{background:#a6c9ff}.ad.tide .badge i{background:#19c3c9}
-.ad h3{font:500 clamp(24px,2.5vw,32px)/1.08 var(--headfont);letter-spacing:-.04em;margin:14px 0 8px}
+.ad h3{font:800 clamp(24px,2.5vw,32px)/1.08 var(--headfont);letter-spacing:-.04em;margin:14px 0 8px}
 .ad.wave h3 span{color:#a6c9ff}.ad.tide h3 span{color:#b8fff2}
 .ad .lead{color:#c9dbf2;font-size:15px;max-width:48ch}
 .live2{margin-top:18px;background:rgba(4,14,36,.5);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px 16px 14px;backdrop-filter:blur(6px)}
@@ -279,7 +279,7 @@ footer b{color:#fff}
 .ad.wave .live2 .lh small,.ad.wave .ask>small{color:#a6c9ff}.ad.tide .live2 .lh small,.ad.tide .ask>small{color:#9fe9e2}
 .live2 .lh span{font-size:12px;color:#9fbbdc;text-align:right}
 .live2 .now2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:8px 0 0}
-.live2 .now2 b{font:600 50px/1 var(--headfont);letter-spacing:-.05em;display:inline-flex;align-items:baseline;gap:4px}
+.live2 .now2 b{font:800 50px/1 var(--headfont);letter-spacing:-.05em;display:inline-flex;align-items:baseline;gap:4px}
 .live2 .now2 b u{text-decoration:none;font-size:19px;opacity:.8}
 .live2 .now2 b .arrow{width:28px;height:28px;align-self:center}
 .live2 .now2 span{font-size:14px;color:#d3e2f6}
@@ -288,7 +288,7 @@ footer b{color:#fff}
 .live2 .tstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .live2 .tstats div{background:rgba(255,255,255,.07);border-radius:12px;padding:9px 11px;min-width:0}
 .live2 .tstats small{display:block;font-size:11.5px;color:#9fbbdc}
-.live2 .tstats b{font:600 18px/1.2 var(--headfont);letter-spacing:-.03em;white-space:nowrap}
+.live2 .tstats b{font:800 18px/1.2 var(--headfont);letter-spacing:-.03em;white-space:nowrap}
 .live2 .tstats b em{font-style:normal;font-size:12px;font-weight:600;color:#bcd0ea;margin-left:3px}
 .ask{margin-top:16px}
 .ask>small{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
@@ -305,6 +305,19 @@ footer b{color:#fff}
 .ad .cta a.alt{border:1px solid rgba(255,255,255,.3);color:#fff}
 .ad .cta a:hover{filter:brightness(1.08)}
 @media(max-width:960px){.ads{grid-template-columns:1fr}}
+.hw{position:relative;margin-top:18px;padding:24px 26px;border-radius:24px;color:#fff;background:radial-gradient(90% 120% at 100% 0%,rgba(255,178,122,.22),transparent 60%),linear-gradient(140deg,#060e1e 0%,#0b2a63 60%,#0a465c 100%)}
+.hwh{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;flex-wrap:wrap}
+.hw .badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;background:rgba(255,255,255,.12);font-size:12.5px;font-weight:700}
+.hw .badge i{font-style:normal;border-radius:999px;padding:2px 9px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#061638;background:#ffb27a}
+.hw h3{font:800 clamp(24px,2.5vw,32px)/1.08 var(--headfont);letter-spacing:-.04em;margin:12px 0 8px}.hw h3 span{color:#ffb27a}
+.hw .lead{color:#c9dbf2;font-size:15px;max-width:62ch;margin:0}
+.hwv{min-width:220px;padding:14px 16px;border-radius:16px;background:rgba(4,14,36,.5);border:1px solid rgba(255,255,255,.14)}
+.hwv b{display:block;font:800 26px/1.1 var(--headfont);letter-spacing:-.03em}.hwv span{font-size:13px;color:#c9dbf2}
+.hwc{display:block;width:100%;height:220px;margin-top:18px}
+.hwl{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:12.5px;color:#c9dbf2;margin-top:6px}.hwl i{display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.hw .ans{margin-top:12px;font-size:15px;line-height:1.5}.hw .ans a{color:#ffb27a}
+.hw .proto{margin-top:6px;font-size:11.5px;color:#8fb0d6}
+@media(max-width:600px){.hw{padding:20px}.hwc{height:180px}}
 @media(max-width:480px){.ad{padding:20px}.live2 .tstats{grid-template-columns:1fr 1fr}.live2 .now2 b{font-size:42px}}
 </style>
 </head>
@@ -413,6 +426,15 @@ footer b{color:#fff}
     <div class="cta"><a class="main" id="atGo" href="https://zubba02.github.io/dhiyavaru-web/">Open dhiyavaru →</a><a class="alt" id="atDrift" href="https://zubba02.github.io/dhiyavaru-web/?tab=trk">Try the drift tracker</a></div>
    </article>
   </div>
+  <article class="hw" aria-labelledby="hwT">
+   <div class="hwh"><div><span class="badge"><i>New</i> waves + tides</span><h3 id="hwT">High water watch <span id="hwWhere"></span></h3>
+   <p class="lead">When does high tide meet the biggest waves? Those are the hours when the sea reaches furthest up the beach and over the reef flat. The tide comes from dhiyavaru, the waves from the raalhu forecast.</p></div>
+   <div class="hwv" id="hwVerdict"><b>…</b><span>Loading</span></div></div>
+   <svg class="hwc" id="hwChart" viewBox="0 0 900 220" preserveAspectRatio="none" aria-hidden="true"></svg>
+   <div class="hwl"><span><i style="background:#b8fff2"></i>Tide (m)</span><span><i style="background:#a6c9ff"></i>Wave height (m)</span><span><i style="background:rgba(255,178,122,.5)"></i>Watch: high tide with big waves</span></div>
+   <p class="ans" id="hwText"></p>
+   <p class="proto">An indicative screening, not a flood or swell warning. Follow the Maldives Meteorological Service and NDMA for warnings.</p>
+  </article>
  </div>
 </section>
 
@@ -796,13 +818,43 @@ $('#isClose').addEventListener('click', () => { PICK = null; $('#island').classL
   $('#atAns').innerHTML = A[at] || '';
  }
 
- const both = () => { waves(); tides(); };
+ function hw(){
+  if (!W || !T || !window.TIDES) return;
+  const t0 = Date.now(), t1 = t0 + 48 * 3600e3, N = 97, ts = Array.from({length: N}, (_, i) => t0 + i * 1800e3);
+  const lev = ts.map(t => window.TIDES.at(cur[1], cur[2], t).level);
+  const wt = W.times, hs = W.s.hs, hsAt = t => { if (t <= wt[0]) return hs[0]; for (let k = 1; k < wt.length; k++) if (t <= wt[k]) { const f = (t - wt[k - 1]) / (wt[k] - wt[k - 1]); return hs[k - 1] + (hs[k] - hs[k - 1]) * f; } return hs[hs.length - 1]; };
+  const wav = ts.map(hsAt), covered = wt[wt.length - 1] > t0;
+  const lmin = Math.min(...lev), lmax = Math.max(...lev), wmax = Math.max(...wav, 0.3);
+  // watch: the top quarter of the tide's range, at hours when waves are within 80% of their 48 h peak (and at least 0.8 m)
+  const watch = ts.map((_, i) => covered && lev[i] >= lmin + 0.75 * (lmax - lmin) && wav[i] >= Math.max(0.8, 0.8 * wmax));
+  const X = i => i / (N - 1) * 900, YL = v => 200 - (v - lmin) / (lmax - lmin || 1) * 170, YW = v => 200 - v / (wmax * 1.1) * 170;
+  let g = '';
+  for (let i = 0; i < N - 1; i++) if (watch[i]) g += `<rect x="${X(i)}" y="10" width="${X(i + 1) - X(i) + 0.5}" height="190" fill="rgba(255,178,122,.28)"/>`;
+  for (let d = 0; d <= 4; d++) { const x = d / 4 * 900; g += `<line x1="${x}" x2="${x}" y1="10" y2="200" stroke="rgba(255,255,255,.12)" vector-effect="non-scaling-stroke"/><text x="${Math.min(x + 4, 830)}" y="216" font-size="12" fill="#9fbbdc">${d === 0 ? 'now' : '+' + d * 12 + ' h · ' + hm(t0 + d * 12 * 3600e3)}</text>`; }
+  const path = (a, Y) => a.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join('');
+  g += `<path d="${path(wav, YW)}L900,200L0,200Z" fill="rgba(166,201,255,.16)"/><path d="${path(wav, YW)}" fill="none" stroke="#a6c9ff" stroke-width="2.2" vector-effect="non-scaling-stroke"/>`;
+  g += `<path d="${path(lev, YL)}" fill="none" stroke="#b8fff2" stroke-width="2.6" vector-effect="non-scaling-stroke"/>`;
+  $('#hwChart').innerHTML = g; $('#hwWhere').textContent = 'at ' + cur[0];
+  // verdict: the highest tide inside a watch window, else the highest tide with the waves at that time
+  let best = -1; for (let i = 0; i < N; i++) if (watch[i] && (best < 0 || lev[i] > lev[best])) best = i;
+  let pk = 0; for (let i = 1; i < N; i++) if (lev[i] > lev[pk]) pk = i;
+  const n = esc(cur[0]);
+  if (!covered) { $('#hwVerdict').innerHTML = '<b>No wave forecast</b><span>for these hours yet</span>'; $('#hwText').innerHTML = `The wave forecast does not cover the next two days yet. The highest tide at ${n} is at <b>${hm(ts[pk])}</b> ${dayOf(ts[pk])}.`; return; }
+  if (best >= 0) {
+    $('#hwVerdict').innerHTML = `<b>${hm(ts[best])} ${dayOf(ts[best])}</b><span>high tide with the biggest waves</span>`;
+    $('#hwText').innerHTML = `Around <b>${hm(ts[best])}</b> ${dayOf(ts[best])} at ${n}, the tide is near its high (${sg(lev[best])} m) while waves nearby are about <b>${f1(wav[best])} m</b>. That is when water will reach furthest up the shore in the next two days${W.ow ? `; the raalhu overwash screening for ${n} is <b>${W.ow.lab.toLowerCase()}</b>` : ''}.`;
+  } else {
+    $('#hwVerdict').innerHTML = `<b>Nothing stands out</b><span>big waves and high tide don't meet</span>`;
+    $('#hwText').innerHTML = `In the next two days the biggest waves near ${n} (about ${f1(wmax)} m) do not line up with high tide. The highest tide is at <b>${hm(ts[pk])}</b> ${dayOf(ts[pk])} (${sg(lev[pk])} m), with waves of about ${f1(wav[pk])} m then.`;
+  }
+ }
+ const both = () => { waves(); tides(); hw(); };
  fill();
  for (const [box, set] of [['.ad.wave', v => { aw = v; waveAns(); }], ['.ad.tide', v => { at = v; tideAns(); }]])
   $(box).querySelector('.chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; set(b.dataset.a); $(box).querySelectorAll('.chips button').forEach(x => x.setAttribute('aria-pressed', x === b)); });
  const go = () => {
-  getRaalhu().then(x => { R = x; waves(); }).catch(() => { $('#awCap').textContent = 'The wave forecast could not load. Open raalhu to see it.'; $('#awNow').textContent = '–'; });
-  getTides().then(tides).catch(() => { $('#atCap').textContent = 'The tide could not load. Open dhiyavaru to see it.'; $('#atNow').textContent = '–'; });
+  getRaalhu().then(x => { R = x; waves(); hw(); }).catch(() => { $('#awCap').textContent = 'The wave forecast could not load. Open raalhu to see it.'; $('#awNow').textContent = '–'; });
+  getTides().then(() => { tides(); hw(); }).catch(() => { $('#atCap').textContent = 'The tide could not load. Open dhiyavaru to see it.'; $('#atNow').textContent = '–'; });
  };
  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, {rootMargin: '300px'}); io.observe(box.closest('section')); } else go();
  window.__tadPick = r => { cur = r; fill(); both(); };
